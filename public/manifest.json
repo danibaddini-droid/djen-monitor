@@ -1,17 +1,17 @@
 {
-  "name": "DJEN Monitor • Hub Jurídico IA",
-  "short_name": "DJEN Monitor",
-  "start_url": "/index.html",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F7F2E8",
-  "theme_color": "#9C5438",
-  "icons": [
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23F7F2E8'/%3E%3Crect x='96' y='96' width='320' height='320' rx='72' fill='%239C5438'/%3E%3Ctext x='256' y='310' font-size='180' text-anchor='middle' fill='%23FAF6EE' font-family='sans-serif' font-weight='bold'%3E%C2%A7%3C/text%3E%3C/svg%3E",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+    "name": "DJEN Monitor • Hub Jurídico IA",
+    "short_name": "DJEN Monitor",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#F7F2E8",
+    "theme_color": "#9C5438",
+    "icons": [
+      {
+        "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23F7F2E8'/%3E%3Crect x='96' y='96' width='320' height='320' rx='72' fill='%239C5438'/%3E%3Ctext x='256' y='310' font-size='180' text-anchor='middle' fill='%23FAF6EE' font-family='sans-serif' font-weight='bold'%3E%C2%A7%3C/text%3E%3C/svg%3E",
+        "sizes": "512x512",
+        "type": "image/svg+xml",
+        "purpose": "any maskable"
+      }
+    ]
+  }
