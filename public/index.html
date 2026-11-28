@@ -1,4 +1,4 @@
-       <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -1992,8 +1992,26 @@ ${JSON.stringify(compactItems)}`;
           });
 
           // Chama a rota Serverless /api/djen na Vercel (contorna CORS do CNJ)
-          const res = await fetch(`/api/djen?${params.toString()}`);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          let res;
+          try {
+            res = await fetch(`/api/djen?${params.toString()}`);
+            if (res.status === 404) throw new Error('Rota /api/djen não encontrada neste servidor');
+          } catch (_) {
+            // Fallback: consulta direta à API pública do CNJ caso esteja rodando sem backend Vercel
+            res = await fetch(`https://comunicaapi.pje.jus.br/api/v1/comunicacao?${params.toString()}`, {
+              headers: { 'Accept': 'application/json' }
+            });
+          }
+
+          if (!res.ok) {
+            let errDetail = `HTTP ${res.status}`;
+            try {
+              const errJson = await res.json();
+              if (errJson.error) errDetail = errJson.error;
+            } catch (_) {}
+            throw new Error(errDetail);
+          }
+
           const data = await res.json();
           const rawItems = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
 
@@ -2029,7 +2047,7 @@ ${JSON.stringify(compactItems)}`;
             currentPublications = summarizeLocally(mockItems);
           }
           document.getElementById('demoBanner').classList.remove('hidden');
-          document.getElementById('demoBannerReason').textContent = 'Consulta direta ao CNJ bloqueada por CORS do navegador; exibindo publicações simuladas para teste.';
+          document.getElementById('demoBannerReason').textContent = `Não foi possível acessar o CNJ diretamente (${err.message}). Para consultas reais, publique a pasta com o arquivo api/djen.js na Vercel.`;
           renderResultsView(inicio, fim);
         } finally {
           btnSubmit.disabled = false;
