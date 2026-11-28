@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+       <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -17,7 +17,7 @@
   <!-- Fontes Dinâmicas: Plus Jakarta Sans (Títulos), Inter (Leitura), JetBrains Mono (Processos/OAB) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -222,17 +222,27 @@
                 DJEN Monitor
               </h1>
               <span class="text-[9px] font-display font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#9C5438]/15 text-[#9C5438] dark:text-[#E29A76]">
-                Hub
+                IA
               </span>
             </div>
-            <p id="headerLawyerName" class="text-[11px] opacity-75 truncate mt-1 font-medium">
-              Hub Jurídico • CNJ
+            <p id="headerLawyerName" class="text-[11px] opacity-70 truncate mt-0.5">
+              Perfil Principal • OAB/SP
             </p>
           </div>
         </div>
 
-        <!-- Botões do Cabeçalho: Setup Multi-Usuário + Modo Escuro -->
-        <div class="flex items-center gap-2 shrink-0">
+        <!-- Botões do Cabeçalho: Visual + Setup Multi-Usuário + Modo Escuro -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btnOpenVisualStudio"
+            type="button"
+            title="Editar Cores, Fontes e Arredondamento do Layout"
+            class="neu-well px-2.5 py-2 rounded-xl font-display font-extrabold text-[11px] flex items-center gap-1 hover:scale-105 active:scale-95 transition cursor-pointer"
+          >
+            <span>🎨</span>
+            <span>Visual</span>
+          </button>
+
           <button
             id="btnOpenConfigHub"
             type="button"
@@ -268,12 +278,12 @@
     <!-- =====================================================================
          CORPO PRINCIPAL ROLÁVEL: BENTO GRID ASSIMÉTRICO (7+5 e 5+7)
          ===================================================================== -->
-    <main class="flex-1 overflow-y-auto clean-scroll px-4 pt-1.5 pb-16 bento-stream">
+    <main id="bentoMainStream" class="flex-1 overflow-y-auto clean-scroll px-4 pt-1.5 pb-16 bento-stream">
 
       <!-- ===================================================================
            BLOCO 1: BENTO ASSIMÉTRICO 7 + 5 (MOTOR IA ATIVO + WHATSAPP)
            =================================================================== -->
-      <section class="grid grid-cols-12 bento-grid-row">
+      <section data-bento-block="engines" data-block-title="1. Motor IA & WhatsApp" class="grid grid-cols-12 bento-grid-row">
         <!-- Célula 7 Colunas: Provedor de IA Selecionado -->
         <div class="col-span-7 bento-card p-3.5 flex flex-col justify-between">
           <div class="flex items-center justify-between gap-1.5">
@@ -339,7 +349,7 @@
       <!-- ===================================================================
            BLOCO 2: SELETOR RÁPIDO DE PERFIS DE OAB SALVOS
            =================================================================== -->
-      <section class="bento-card px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <section data-bento-block="profiles" data-block-title="2. Barra de Perfis OAB" class="bento-card px-3.5 py-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 overflow-x-auto clean-scroll py-0.5" id="savedProfilesBar">
           <!-- Pills de perfis OAB renderizados via JS -->
         </div>
@@ -356,11 +366,11 @@
       <!-- ===================================================================
            BLOCO 3: CONSULTA DJEN + CAMPO DE ALERTA DE PRAZOS INTEGRADO
            =================================================================== -->
-      <section class="bento-card p-4 space-y-3.5">
+      <section data-bento-block="search" data-block-title="3. Quadro de Pesquisa DJEN" class="bento-card p-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-5 rounded-full bg-[#9C5438]"></span>
-            <h2 class="font-display font-extrabold text-sm tracking-tight">
+            <h2 id="searchCardTitle" class="font-display font-extrabold text-sm tracking-tight">
               Pesquisa DJEN &amp; Alerta de Prazos
             </h2>
           </div>
@@ -486,7 +496,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
             </svg>
-            <span>Consultar &amp; Resumir DJEN</span>
+            <span id="submitBtnLabel">Consultar &amp; Resumir DJEN</span>
           </button>
         </form>
       </section>
@@ -494,7 +504,7 @@
       <!-- ===================================================================
            BLOCO 4: RADAR DE PRAZOS FATAIS (CARD BENTO EM DESTAQUE BURGUNDY)
            =================================================================== -->
-      <section id="deadlineRadarSection" class="tile-burgundy p-4 space-y-3">
+      <section data-bento-block="radar" data-block-title="4. Radar de Prazos Fatais" id="deadlineRadarSection" class="tile-burgundy p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <div class="w-7 h-7 rounded-xl bg-black/20 flex items-center justify-center shrink-0">
@@ -503,7 +513,7 @@
               </svg>
             </div>
             <div>
-              <h3 class="font-display font-extrabold text-xs uppercase tracking-wider text-[#FAF6EE]">
+              <h3 id="radarCardTitle" class="font-display font-extrabold text-xs uppercase tracking-wider text-[#FAF6EE]">
                 Radar de Prazos Monitorados
               </h3>
               <p class="text-[10px] text-[#FAF6EE]/80">
@@ -556,7 +566,7 @@
       <!-- ===================================================================
            SEÇÃO DE RESULTADOS: BENTO ASSIMÉTRICO 5 + 7 & PUBLICAÇÕES
            =================================================================== -->
-      <div id="resultsContainer" class="hidden bento-stream">
+      <div data-bento-block="results" data-block-title="5. Resultados & Boletim" id="resultsContainer" class="hidden bento-stream">
 
         <!-- Mosaico Assimétrico 5 + 7: Resumo de Prazos + Boletim WhatsApp -->
         <section class="grid grid-cols-12 bento-grid-row">
@@ -651,15 +661,14 @@
     </footer>
 
     <!-- =====================================================================
-         MODAL: CENTRAL DE CONFIGURAÇÃO MULTI-USUÁRIO (OAB | PROVEDOR IA | WHATSAPP)
+         TELA COMPLETA DE EDIÇÃO DO LAYOUT, QUADROS BENTO, TEXTOS E CORES
          ===================================================================== -->
-    <div id="modalConfigHub" class="hidden fixed inset-0 z-50 bg-[#1E2F42]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bento-card w-full sm:max-w-[470px] max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
-        
+    <div id="modalVisualStudio" class="hidden fixed inset-0 z-50 bg-[#1E2F42]/65 backdrop-blur-xs flex items-center justify-center p-0 sm:p-3">
+      <div class="bento-card w-full h-full sm:max-w-[480px] sm:max-h-[92vh] rounded-none sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
         <div class="px-5 pt-4 pb-3 border-b border-[#1E2F42]/10 dark:border-white/10 flex items-center justify-between shrink-0">
           <div>
-            <h3 class="font-display font-extrabold text-base">Central Multi-Usuário</h3>
-            <p class="text-[11px] opacity-70">Configure perfis de OAB, provedor de IA e WhatsApp</p>
+            <h3 class="font-display font-extrabold text-base">🎨 Editor Completo de Layout &amp; Quadros</h3>
+            <p class="text-[11px] opacity-70">Reorganize quadros, edite títulos, cores e proporções</p>
           </div>
           <button type="button" class="close-modal neu-well p-2 rounded-xl opacity-80 hover:opacity-100 cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -668,14 +677,200 @@
           </button>
         </div>
 
-        <!-- Abas de Configuração -->
+        <!-- Abas da Tela de Edição -->
         <div class="px-5 pt-3 shrink-0">
           <div class="neu-well p-1 rounded-2xl grid grid-cols-3 gap-1">
-            <button type="button" data-tab="tab-profile" class="hub-tab py-2 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer">
-              1. Perfis OAB
+            <button type="button" data-editor-tab="ed-quadros" class="editor-tab py-2 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer">
+              1. Quadros &amp; Textos
             </button>
-            <button type="button" data-tab="tab-ai" class="hub-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
-              2. Provedor IA
+            <button type="button" data-editor-tab="ed-cores" class="editor-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
+              2. Cores &amp; Tema
+            </button>
+            <button type="button" data-editor-tab="ed-estrutura" class="editor-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
+              3. Fontes &amp; Medidas
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 overflow-y-auto clean-scroll flex-1 space-y-4 text-xs">
+
+          <!-- ABA 1: ORDEM DOS QUADROS BENTO + VISIBILIDADE + TÍTULOS -->
+          <div id="ed-quadros" class="editor-panel space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Ordem &amp; Exibição dos Quadros</span>
+                <span class="text-[10px] opacity-60">Use ↑ ↓ para mover</span>
+              </div>
+              <div id="bentoBlocksManager" class="space-y-2"></div>
+            </div>
+
+            <div class="neu-well rounded-2xl p-3.5 space-y-2.5">
+              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76]">
+                Editar Títulos e Rótulos do App
+              </span>
+              <div>
+                <label class="block text-[10px] font-display font-bold opacity-75 mb-1">Nome do Aplicativo (Topo)</label>
+                <input id="editBrandTitle" type="text" value="DJEN Monitor" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-display font-bold opacity-75 mb-1">Título do Quadro de Pesquisa</label>
+                <input id="editSearchTitle" type="text" value="Pesquisa DJEN & Alerta de Prazos" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-display font-bold opacity-75 mb-1">Texto do Botão Principal</label>
+                <input id="editSubmitLabel" type="text" value="Consultar & Resumir DJEN" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-display font-bold opacity-75 mb-1">Título do Radar de Prazos</label>
+                <input id="editRadarTitle" type="text" value="Radar de Prazos Monitorados" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ABA 2: PALETAS & CORES -->
+          <div id="ed-cores" class="editor-panel hidden space-y-4">
+            <div class="space-y-1.5">
+              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Paletas Prontas (1 Clique)</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-theme-preset="ivory" class="theme-preset-btn neu-well py-2 px-3 font-display font-extrabold text-[11px] text-left flex items-center justify-between cursor-pointer">
+                  <span>Ivory &amp; Rust</span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#9C5438] border border-white"></span>
+                </button>
+                <button type="button" data-theme-preset="navy" class="theme-preset-btn neu-well py-2 px-3 font-display font-extrabold text-[11px] text-left flex items-center justify-between cursor-pointer">
+                  <span>Navy Executivo</span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#1E2F42] border border-white"></span>
+                </button>
+                <button type="button" data-theme-preset="sage" class="theme-preset-btn neu-well py-2 px-3 font-display font-extrabold text-[11px] text-left flex items-center justify-between cursor-pointer">
+                  <span>Sage &amp; Terracota</span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#515F4E] border border-white"></span>
+                </button>
+                <button type="button" data-theme-preset="burgundy" class="theme-preset-btn neu-well py-2 px-3 font-display font-extrabold text-[11px] text-left flex items-center justify-between cursor-pointer">
+                  <span>Ivory &amp; Burgundy</span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#682527] border border-white"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Ajuste Fino de Todas as Cores</span>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
+                  <span class="font-display font-bold text-[11px]">Fundo App</span>
+                  <input type="color" data-css-var="--bg-base" value="#F7F2E8" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
+                  <span class="font-display font-bold text-[11px]">Cards Bento</span>
+                  <input type="color" data-css-var="--bg-card" value="#FAF6EE" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
+                  <span class="font-display font-bold text-[11px]">Campos Input</span>
+                  <input type="color" data-css-var="--bg-well" value="#E8DFCE" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
+                  <span class="font-display font-bold text-[11px]">Botão Principal</span>
+                  <input type="color" data-css-var="--accent-primary" value="#9C5438" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
+                  <span class="font-display font-bold text-[11px]">Acento Navy</span>
+                  <input type="color" data-css-var="--navy" value="#1E2F42" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
+                  <span class="font-display font-bold text-[11px]">Radar Prazos</span>
+                  <input type="color" data-css-var="--burgundy" value="#682527" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
+                  <span class="font-display font-bold text-[11px]">WhatsApp</span>
+                  <input type="color" data-css-var="--sage" value="#515F4E" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
+                  <span class="font-display font-bold text-[11px]">Cor do Texto</span>
+                  <input type="color" data-css-var="--text-main" value="#1E2F42" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ABA 3: TIPOGRAFIA, ESPAÇAMENTO E BORDAS -->
+          <div id="ed-estrutura" class="editor-panel hidden space-y-4">
+            <div>
+              <label for="selectVisualFontPair" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
+                Combinação Tipográfica
+              </label>
+              <select id="selectVisualFontPair" class="neu-well w-full px-3 py-2.5 font-display font-bold text-xs cursor-pointer">
+                <option value="jakarta">Plus Jakarta Sans + Inter (Editorial)</option>
+                <option value="playfair">Playfair Display + Inter (Clássico Jurídico)</option>
+                <option value="space">Space Grotesk + DM Sans (Moderno)</option>
+                <option value="montserrat">Montserrat + Inter (Geométrico)</option>
+              </select>
+            </div>
+
+            <div class="neu-well rounded-2xl p-3.5 space-y-3">
+              <div>
+                <div class="flex justify-between text-[10px] font-display font-extrabold uppercase mb-1">
+                  <span>Arredondamento dos Quadros</span>
+                  <span id="labelBentoRadius">22px</span>
+                </div>
+                <input id="rangeBentoRadius" type="range" min="6" max="34" step="2" value="22" class="w-full accent-[#9C5438] cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[10px] font-display font-extrabold uppercase mb-1">
+                  <span>Espaçamento entre Quadros</span>
+                  <span id="labelBentoGap">14px</span>
+                </div>
+                <input id="rangeBentoGap" type="range" min="6" max="26" step="2" value="14" class="w-full accent-[#9C5438] cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[10px] font-display font-extrabold uppercase mb-1">
+                  <span>Tamanho Global da Fonte</span>
+                  <span id="labelFontScale">100%</span>
+                </div>
+                <input id="rangeFontScale" type="range" min="90" max="115" step="2" value="100" class="w-full accent-[#9C5438] cursor-pointer" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rodapé fixo da Tela de Edição -->
+        <div class="px-5 py-3.5 border-t border-[#1E2F42]/10 dark:border-white/10 grid grid-cols-12 gap-2 shrink-0">
+          <button id="btnResetVisualTheme" type="button" class="col-span-4 neu-well py-2.5 px-2 font-display font-extrabold text-[11px] cursor-pointer">
+            Restaurar
+          </button>
+          <button id="btnCopyThemeCss" type="button" class="col-span-4 neu-well py-2.5 px-2 font-display font-extrabold text-[11px] cursor-pointer">
+            Copiar CSS
+          </button>
+          <button type="button" class="close-modal col-span-4 btn-rust py-2.5 px-2 rounded-xl font-display font-extrabold text-[11px] cursor-pointer">
+            Aplicar &amp; Ver
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL: CENTRAL DE CONFIGURAÇÃO MULTI-USUÁRIO (OAB + IA + WHATSAPP)
+         ===================================================================== -->
+    <div id="modalConfigHub" class="hidden fixed inset-0 z-50 bg-[#1E2F42]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bento-card w-full sm:max-w-[460px] max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="px-5 pt-4 pb-3 border-b border-[#1E2F42]/10 dark:border-white/10 flex items-center justify-between shrink-0">
+          <div>
+            <h3 class="font-display font-extrabold text-base">⚙️ Central Multi-Usuário</h3>
+            <p class="text-[11px] opacity-70">Configure Perfis OAB, Motores de IA e WhatsApp</p>
+          </div>
+          <button type="button" class="close-modal neu-well p-2 rounded-xl opacity-80 hover:opacity-100 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="px-5 pt-3 shrink-0">
+          <div class="neu-well p-1 rounded-2xl grid grid-cols-3 gap-1">
+            <button type="button" data-tab="tab-ai" class="hub-tab py-2 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer">
+              1. Motor IA
+            </button>
+            <button type="button" data-tab="tab-profile" class="hub-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
+              2. Perfis OAB
             </button>
             <button type="button" data-tab="tab-whatsapp" class="hub-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
               3. WhatsApp
@@ -683,201 +878,101 @@
           </div>
         </div>
 
-        <div class="p-5 overflow-y-auto clean-scroll flex-1 space-y-4">
-
-          <!-- ABA 1: PERFIS OAB -->
-          <div id="tab-profile" class="hub-panel space-y-4">
-            <div class="neu-well rounded-2xl p-3.5 space-y-3">
-              <p class="font-display font-extrabold text-xs text-[#9C5438] dark:text-[#E29A76]">
-                Cadastrar Novo Perfil de OAB
-              </p>
-              <div>
-                <label class="block text-[10px] font-display font-bold uppercase tracking-wider opacity-75 mb-1">
-                  Nome do Advogado(a) ou Escritório
-                </label>
-                <input
-                  id="newProfileName"
-                  type="text"
-                  placeholder="Ex.: Dra. Helena Martins • Cível"
-                  class="w-full rounded-xl px-3 py-2 text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none focus:border-[#B06841]"
-                />
-              </div>
-
-              <div class="grid grid-cols-12 gap-2">
-                <div class="col-span-8">
-                  <label class="block text-[10px] font-display font-bold uppercase tracking-wider opacity-75 mb-1">
-                    Número OAB
-                  </label>
-                  <input
-                    id="newProfileOab"
-                    type="text"
-                    inputmode="numeric"
-                    placeholder="180166"
-                    class="w-full rounded-xl px-3 py-2 font-mono font-bold text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none focus:border-[#B06841]"
-                  />
-                </div>
-                <div class="col-span-4">
-                  <label class="block text-[10px] font-display font-bold uppercase tracking-wider opacity-75 mb-1">
-                    UF
-                  </label>
-                  <select
-                    id="newProfileUf"
-                    class="w-full rounded-xl px-2.5 py-2 font-display font-extrabold text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none"
-                  ></select>
-                </div>
-              </div>
-
-              <button
-                id="btnAddProfile"
-                type="button"
-                class="btn-rust w-full py-2.5 rounded-xl font-display font-extrabold text-xs cursor-pointer"
-              >
-                + Salvar Perfil na Lista
-              </button>
-            </div>
-
-            <div class="space-y-2">
-              <p class="text-[11px] font-display font-extrabold uppercase tracking-wider opacity-70">
-                Perfis Cadastrados
-              </p>
-              <div id="profilesManageList" class="space-y-2"></div>
-            </div>
-          </div>
-
-          <!-- ABA 2: PROVEDOR IA -->
-          <div id="tab-ai" class="hub-panel hidden space-y-3.5">
+        <div class="p-5 overflow-y-auto clean-scroll flex-1 space-y-4 text-xs">
+          <!-- ABA 1: PROVEDORES DE IA -->
+          <div id="tab-ai" class="hub-panel space-y-3">
             <div>
-              <label for="selectAiProvider" class="block text-[11px] font-display font-extrabold uppercase tracking-wider opacity-75 mb-1">
-                1. Provedor de Inteligência Artificial
+              <label for="selectAiProvider" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
+                Provedor de Inteligência Artificial
               </label>
-              <select
-                id="selectAiProvider"
-                class="neu-well w-full px-3.5 py-2.5 font-display font-bold text-xs cursor-pointer"
-              >
+              <select id="selectAiProvider" class="neu-well w-full px-3 py-2.5 font-display font-bold text-xs cursor-pointer">
                 <option value="gemini">Google Gemini (AI Studio)</option>
-                <option value="openai">OpenAI (ChatGPT API)</option>
-                <option value="anthropic">Anthropic Claude</option>
-                <option value="groq">Groq Cloud (Llama 3.3)</option>
-                <option value="custom">Endpoint Compatível com OpenAI</option>
+                <option value="openai">OpenAI (ChatGPT / GPT-4o)</option>
+                <option value="anthropic">Anthropic (Claude Sonnet / Haiku)</option>
+                <option value="groq">Groq Cloud (Llama 3.3 Ultra-Rápido)</option>
+                <option value="custom">Endpoint Compatível OpenAI (Custom)</option>
               </select>
             </div>
 
             <div>
-              <label for="selectAiModel" class="block text-[11px] font-display font-extrabold uppercase tracking-wider opacity-75 mb-1">
-                2. Modelo
+              <label for="selectAiModel" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
+                Modelo
               </label>
-              <select
-                id="selectAiModel"
-                class="neu-well w-full px-3.5 py-2.5 font-mono font-bold text-xs cursor-pointer"
-              ></select>
+              <select id="selectAiModel" class="neu-well w-full px-3 py-2.5 font-mono font-bold text-xs cursor-pointer"></select>
             </div>
 
-            <div id="customEndpointWrapper" class="hidden space-y-2">
+            <div id="customEndpointWrapper" class="hidden space-y-2.5 neu-well p-3 rounded-2xl">
               <div>
-                <label for="inputCustomEndpoint" class="block text-[11px] font-display font-extrabold uppercase tracking-wider opacity-75 mb-1">
-                  URL do Endpoint (Chat Completions)
-                </label>
-                <input
-                  id="inputCustomEndpoint"
-                  type="url"
-                  placeholder="https://api.seuprovedor.com/v1/chat/completions"
-                  class="neu-well w-full px-3.5 py-2 font-mono text-xs"
-                />
+                <label for="inputCustomEndpoint" class="block text-[10px] font-display font-bold opacity-75 mb-1">URL do Endpoint</label>
+                <input id="inputCustomEndpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" class="w-full rounded-xl px-3 py-2 font-mono text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
               </div>
               <div>
-                <label for="inputCustomModelName" class="block text-[11px] font-display font-extrabold uppercase tracking-wider opacity-75 mb-1">
-                  Nome do Modelo
-                </label>
-                <input
-                  id="inputCustomModelName"
-                  type="text"
-                  placeholder="ex: deepseek-chat"
-                  class="neu-well w-full px-3.5 py-2 font-mono text-xs"
-                />
+                <label for="inputCustomModelName" class="block text-[10px] font-display font-bold opacity-75 mb-1">Nome do Modelo</label>
+                <input id="inputCustomModelName" type="text" placeholder="deepseek-chat" class="w-full rounded-xl px-3 py-2 font-mono text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
               </div>
             </div>
 
             <div>
-              <label for="inputAiApiKey" class="block text-[11px] font-display font-extrabold uppercase tracking-wider opacity-75 mb-1">
-                3. Chave API (Salva apenas no seu navegador)
+              <label for="inputAiApiKey" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
+                Chave de API (Salva apenas neste dispositivo)
               </label>
-              <input
-                id="inputAiApiKey"
-                type="password"
-                placeholder="Cole aqui sua API Key..."
-                class="neu-well w-full px-3.5 py-2.5 font-mono text-xs"
-              />
-              <div id="providerHelpBox" class="mt-2 rounded-xl bg-[#EFE8DA] dark:bg-[#131F2C] p-2.5 text-[11px] leading-relaxed border border-[#1E2F42]/10"></div>
+              <input id="inputAiApiKey" type="password" placeholder="Cole sua API Key (ex: AIza... ou sk-...)" class="neu-well w-full px-3 py-2.5 font-mono text-xs" />
             </div>
 
-            <div id="connectionTestFeedback" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+            <div id="providerHelpBox" class="neu-well rounded-xl p-3 text-[11px] leading-relaxed opacity-85"></div>
+
+            <div id="connectionTestFeedback" class="hidden"></div>
 
             <div class="grid grid-cols-12 gap-2 pt-1">
-              <button
-                id="btnTestAiConnection"
-                type="button"
-                class="col-span-5 neu-well py-2.5 px-3 font-display font-extrabold text-xs hover:opacity-100 cursor-pointer"
-              >
+              <button id="btnTestAiConnection" type="button" class="col-span-5 neu-well py-2.5 px-3 font-display font-extrabold text-xs cursor-pointer">
                 Testar Conexão
               </button>
-              <button
-                id="btnSaveAiConfig"
-                type="button"
-                class="col-span-7 btn-rust py-2.5 px-3 rounded-xl font-display font-extrabold text-xs cursor-pointer"
-              >
-                Salvar Provedor IA
+              <button id="btnSaveAiConfig" type="button" class="col-span-7 btn-rust py-2.5 px-3 rounded-xl font-display font-extrabold text-xs cursor-pointer">
+                Salvar Motor IA
               </button>
             </div>
           </div>
 
-          <!-- ABA 3: DESTINATÁRIOS WHATSAPP -->
-          <div id="tab-whatsapp" class="hub-panel hidden space-y-4">
-            <div class="neu-well rounded-2xl p-3.5 space-y-3">
-              <p class="font-display font-extrabold text-xs text-[#515F4E] dark:text-[#96B59E]">
-                Cadastrar Destinatário WhatsApp
-              </p>
+          <!-- ABA 2: PERFIS OAB -->
+          <div id="tab-profile" class="hub-panel hidden space-y-3">
+            <div class="neu-well rounded-2xl p-3.5 space-y-2.5">
+              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76]">
+                Cadastrar Novo Perfil OAB
+              </span>
+              <input id="newProfileName" type="text" placeholder="Nome / Área (ex: Dra. Ana • Cível)" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
               <div class="grid grid-cols-12 gap-2">
-                <div class="col-span-5">
-                  <label class="block text-[10px] font-display font-bold uppercase tracking-wider opacity-75 mb-1">
-                    Rótulo
-                  </label>
-                  <input
-                    id="newWaLabel"
-                    type="text"
-                    placeholder="Ex.: Sócio Cível"
-                    class="w-full rounded-xl px-3 py-2 text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none focus:border-[#515F4E]"
-                  />
-                </div>
-                <div class="col-span-7">
-                  <label class="block text-[10px] font-display font-bold uppercase tracking-wider opacity-75 mb-1">
-                    Número (DDI + DDD + Tel)
-                  </label>
-                  <input
-                    id="newWaPhone"
-                    type="tel"
-                    placeholder="+55 13 99999-9999"
-                    class="w-full rounded-xl px-3 py-2 font-mono font-bold text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none focus:border-[#515F4E]"
-                  />
-                </div>
+                <input id="newProfileOab" type="text" inputmode="numeric" placeholder="Número OAB" class="col-span-8 rounded-xl px-3 py-2 font-mono text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
+                <select id="newProfileUf" class="col-span-4 rounded-xl px-2 py-2 font-display font-extrabold text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 cursor-pointer"></select>
               </div>
-
-              <button
-                id="btnAddWhatsapp"
-                type="button"
-                class="tile-sage !rounded-xl w-full py-2.5 font-display font-extrabold text-xs cursor-pointer"
-              >
-                + Adicionar Número à Lista
+              <button id="btnAddProfile" type="button" class="btn-rust w-full py-2.5 rounded-xl font-display font-extrabold text-xs cursor-pointer">
+                + Adicionar Perfil OAB
               </button>
             </div>
 
             <div class="space-y-2">
-              <p class="text-[11px] font-display font-extrabold uppercase tracking-wider opacity-70">
-                Destinatários Cadastrados
-              </p>
-              <div id="whatsappRecipientsList" class="space-y-2"></div>
+              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Perfis Cadastrados</span>
+              <div id="profilesManageList" class="space-y-2"></div>
             </div>
           </div>
 
+          <!-- ABA 3: DESTINATÁRIOS WHATSAPP -->
+          <div id="tab-whatsapp" class="hub-panel hidden space-y-3">
+            <div class="neu-well rounded-2xl p-3.5 space-y-2.5">
+              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider text-[#515F4E] dark:text-[#96B59E]">
+                Novo Destinatário WhatsApp
+              </span>
+              <input id="newWaLabel" type="text" placeholder="Nome / Setor (ex: Controladoria Prazos)" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
+              <input id="newWaPhone" type="tel" placeholder="+55 13 99999-9999" class="w-full rounded-xl px-3 py-2 font-mono text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
+              <button id="btnAddWhatsapp" type="button" class="tile-sage !rounded-xl w-full py-2.5 font-display font-extrabold text-xs cursor-pointer">
+                + Cadastrar Número
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Destinatários Ativos para Envio</span>
+              <div id="whatsappRecipientsList" class="space-y-2"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1405,9 +1500,12 @@
 
       function updateDashboardIndicators() {
         const activeProf = profiles.find(p => p.id === activeProfileId);
-        document.getElementById('headerLawyerName').textContent = activeProf
-          ? `${activeProf.name} • OAB/${activeProf.uf} ${activeProf.oab}`
-          : `OAB/${selectUf.value} ${inputOab.value}`;
+        const headerLawyerEl = document.getElementById('headerLawyerName');
+        if (headerLawyerEl) {
+          headerLawyerEl.textContent = activeProf
+            ? `${activeProf.name} • OAB/${activeProf.uf} ${activeProf.oab}`
+            : `OAB/${selectUf.value} ${inputOab.value}`;
+        }
 
         const meta = AI_PROVIDERS[aiConfig.provider] || AI_PROVIDERS.gemini;
         document.getElementById('badgeProviderName').textContent = meta.label.replace('Google ', '').replace(' Cloud', '');
@@ -2373,11 +2471,241 @@ ${JSON.stringify(compactItems)}`;
           document.getElementById('modalInstall').classList.remove('hidden');
         });
 
+        document.getElementById('btnOpenVisualStudio').addEventListener('click', () => {
+          renderBentoBlocksManager();
+          document.getElementById('modalVisualStudio').classList.remove('hidden');
+        });
+
+        // Abas da Tela Completa de Edição
+        document.querySelectorAll('.editor-tab').forEach(tabBtn => {
+          tabBtn.addEventListener('click', () => {
+            document.querySelectorAll('.editor-tab').forEach(b => {
+              b.className = 'editor-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer';
+            });
+            tabBtn.className = 'editor-tab py-2 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer';
+            document.querySelectorAll('.editor-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(tabBtn.dataset.editorTab);
+            if (target) target.classList.remove('hidden');
+          });
+        });
+
+        // Gerenciador de Ordem e Visibilidade dos Quadros Bento
+        function renderBentoBlocksManager() {
+          const stream = document.getElementById('bentoMainStream');
+          const manager = document.getElementById('bentoBlocksManager');
+          if (!stream || !manager) return;
+
+          const blocks = Array.from(stream.querySelectorAll('[data-bento-block]'));
+          manager.innerHTML = blocks.map((el, idx) => {
+            const key = el.dataset.bentoBlock;
+            const title = el.dataset.blockTitle || key;
+            const isHiddenByUser = el.dataset.userHidden === 'true';
+            return `
+              <div class="neu-well rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 cursor-pointer min-w-0">
+                  <input type="checkbox" data-toggle-block="${key}" ${!isHiddenByUser ? 'checked' : ''} class="accent-[#9C5438] w-4 h-4 rounded" />
+                  <span class="font-display font-extrabold text-xs truncate">${escapeHtml(title)}</span>
+                </label>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-move-block="${key}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-[#FAF6EE] dark:bg-[#1E2F42] font-bold text-xs disabled:opacity-30 cursor-pointer">↑</button>
+                  <button type="button" data-move-block="${key}" data-dir="1" ${idx === blocks.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-[#FAF6EE] dark:bg-[#1E2F42] font-bold text-xs disabled:opacity-30 cursor-pointer">↓</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          manager.querySelectorAll('[data-toggle-block]').forEach(chk => {
+            chk.addEventListener('change', () => {
+              const blockEl = stream.querySelector(`[data-bento-block="${chk.dataset.toggleBlock}"]`);
+              if (!blockEl) return;
+              blockEl.dataset.userHidden = chk.checked ? 'false' : 'true';
+              if (chk.checked) {
+                blockEl.style.display = '';
+              } else {
+                blockEl.style.display = 'none';
+              }
+              saveLayoutPreferences();
+            });
+          });
+
+          manager.querySelectorAll('[data-move-block]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const blockEl = stream.querySelector(`[data-bento-block="${btn.dataset.moveBlock}"]`);
+              const dir = Number(btn.dataset.dir);
+              if (!blockEl) return;
+              if (dir === -1 && blockEl.previousElementSibling) {
+                stream.insertBefore(blockEl, blockEl.previousElementSibling);
+              } else if (dir === 1 && blockEl.nextElementSibling) {
+                stream.insertBefore(blockEl.nextElementSibling, blockEl);
+              }
+              saveLayoutPreferences();
+              renderBentoBlocksManager();
+            });
+          });
+        }
+
+        function saveLayoutPreferences() {
+          const stream = document.getElementById('bentoMainStream');
+          if (!stream) return;
+          const blocks = Array.from(stream.querySelectorAll('[data-bento-block]')).map(el => ({
+            key: el.dataset.bentoBlock,
+            hidden: el.dataset.userHidden === 'true'
+          }));
+          const texts = {
+            brand: document.getElementById('editBrandTitle')?.value || 'DJEN Monitor',
+            search: document.getElementById('editSearchTitle')?.value || 'Pesquisa DJEN & Alerta de Prazos',
+            submit: document.getElementById('editSubmitLabel')?.value || 'Consultar & Resumir DJEN',
+            radar: document.getElementById('editRadarTitle')?.value || 'Radar de Prazos Monitorados'
+          };
+          localStorage.setItem('djen_layout_prefs', JSON.stringify({ blocks, texts }));
+        }
+
+        function applySavedLayoutPreferences() {
+          try {
+            const prefs = JSON.parse(localStorage.getItem('djen_layout_prefs') || 'null');
+            if (!prefs) return;
+            const stream = document.getElementById('bentoMainStream');
+            if (stream && Array.isArray(prefs.blocks)) {
+              prefs.blocks.forEach(item => {
+                const el = stream.querySelector(`[data-bento-block="${item.key}"]`);
+                if (el) {
+                  el.dataset.userHidden = item.hidden ? 'true' : 'false';
+                  if (item.hidden) el.style.display = 'none';
+                  stream.appendChild(el);
+                }
+              });
+            }
+            if (prefs.texts) {
+              const h1 = document.querySelector('header h1');
+              if (h1 && prefs.texts.brand) { h1.textContent = prefs.texts.brand; document.getElementById('editBrandTitle').value = prefs.texts.brand; }
+              if (prefs.texts.search) { document.getElementById('searchCardTitle').textContent = prefs.texts.search; document.getElementById('editSearchTitle').value = prefs.texts.search; }
+              if (prefs.texts.submit) { document.getElementById('submitBtnLabel').textContent = prefs.texts.submit; document.getElementById('editSubmitLabel').value = prefs.texts.submit; }
+              if (prefs.texts.radar) { document.getElementById('radarCardTitle').textContent = prefs.texts.radar; document.getElementById('editRadarTitle').value = prefs.texts.radar; }
+            }
+          } catch (e) {}
+        }
+
+        document.getElementById('editBrandTitle').addEventListener('input', (e) => {
+          const h1 = document.querySelector('header h1');
+          if (h1) h1.textContent = e.target.value;
+          saveLayoutPreferences();
+        });
+        document.getElementById('editSearchTitle').addEventListener('input', (e) => {
+          document.getElementById('searchCardTitle').textContent = e.target.value;
+          saveLayoutPreferences();
+        });
+        document.getElementById('editSubmitLabel').addEventListener('input', (e) => {
+          document.getElementById('submitBtnLabel').textContent = e.target.value;
+          saveLayoutPreferences();
+        });
+        document.getElementById('editRadarTitle').addEventListener('input', (e) => {
+          document.getElementById('radarCardTitle').textContent = e.target.value;
+          saveLayoutPreferences();
+        });
+
+        document.getElementById('rangeBentoGap').addEventListener('input', (e) => {
+          const val = e.target.value + 'px';
+          document.getElementById('labelBentoGap').textContent = val;
+          document.documentElement.style.setProperty('--gap-bento', val);
+        });
+
+        document.getElementById('rangeFontScale').addEventListener('input', (e) => {
+          document.getElementById('labelFontScale').textContent = e.target.value + '%';
+          document.documentElement.style.fontSize = (16 * (Number(e.target.value) / 100)) + 'px';
+        });
+
+        applySavedLayoutPreferences();
+
+        // Controles ao vivo do Estúdio Visual
+        const VISUAL_PRESETS = {
+          ivory: { '--bg-base': '#F7F2E8', '--bg-card': '#FAF6EE', '--bg-surface': '#EFE8DA', '--bg-well': '#E8DFCE', '--accent-primary': '#9C5438', '--accent-secondary': '#B06841', '--navy': '#1E2F42', '--burgundy': '#682527', '--sage': '#515F4E', '--text-main': '#1E2F42' },
+          navy: { '--bg-base': '#EDF2F7', '--bg-card': '#F8FAFC', '--bg-surface': '#E2E8F0', '--bg-well': '#D8E1EB', '--accent-primary': '#1E2F42', '--accent-secondary': '#334E68', '--navy': '#102A43', '--burgundy': '#742A2A', '--sage': '#3B5249', '--text-main': '#102A43' },
+          sage: { '--bg-base': '#F2F5EF', '--bg-card': '#FAFBF8', '--bg-surface': '#E5EAE0', '--bg-well': '#DCE2D5', '--accent-primary': '#515F4E', '--accent-secondary': '#9C5438', '--navy': '#243328', '--burgundy': '#682527', '--sage': '#515F4E', '--text-main': '#1F2922' },
+          burgundy: { '--bg-base': '#F8F1EE', '--bg-card': '#FCF8F6', '--bg-surface': '#EFE3DE', '--bg-well': '#E6D6CF', '--accent-primary': '#682527', '--accent-secondary': '#9C5438', '--navy': '#1E2F42', '--burgundy': '#682527', '--sage': '#515F4E', '--text-main': '#23191A' }
+        };
+
+        document.querySelectorAll('.theme-preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyTheme('light');
+            const vars = VISUAL_PRESETS[btn.dataset.themePreset] || VISUAL_PRESETS.ivory;
+            Object.entries(vars).forEach(([k, v]) => {
+              document.documentElement.style.setProperty(k, v);
+              const picker = document.querySelector(`input[data-css-var="${k}"]`);
+              if (picker) picker.value = v;
+            });
+            localStorage.setItem('djen_custom_vars', JSON.stringify(vars));
+            showToast('Paleta aplicada!');
+          });
+        });
+
+        document.querySelectorAll('input[data-css-var]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            document.documentElement.style.setProperty(inp.dataset.cssVar, inp.value);
+            const saved = JSON.parse(localStorage.getItem('djen_custom_vars') || '{}');
+            saved[inp.dataset.cssVar] = inp.value;
+            localStorage.setItem('djen_custom_vars', JSON.stringify(saved));
+          });
+        });
+
+        document.getElementById('selectVisualFontPair').addEventListener('change', (e) => {
+          const pairs = {
+            jakarta: ["'Plus Jakarta Sans', sans-serif", "'Inter', sans-serif"],
+            playfair: ["'Playfair Display', serif", "'Inter', sans-serif"],
+            space: ["'Space Grotesk', sans-serif", "'DM Sans', sans-serif"],
+            montserrat: ["'Montserrat', sans-serif", "'Inter', sans-serif"]
+          };
+          const [disp, body] = pairs[e.target.value] || pairs.jakarta;
+          document.documentElement.style.setProperty('--font-display', disp);
+          document.documentElement.style.setProperty('--font-body', body);
+        });
+
+        document.getElementById('rangeBentoRadius').addEventListener('input', (e) => {
+          const val = e.target.value + 'px';
+          document.getElementById('labelBentoRadius').textContent = val;
+          document.documentElement.style.setProperty('--radius-bento', val);
+        });
+
+        document.getElementById('btnResetVisualTheme').addEventListener('click', () => {
+          localStorage.removeItem('djen_custom_vars');
+          localStorage.removeItem('djen_layout_prefs');
+          document.documentElement.removeAttribute('style');
+          document.getElementById('rangeBentoRadius').value = '22';
+          document.getElementById('labelBentoRadius').textContent = '22px';
+          document.getElementById('rangeBentoGap').value = '14';
+          document.getElementById('labelBentoGap').textContent = '14px';
+          document.getElementById('rangeFontScale').value = '100';
+          document.getElementById('labelFontScale').textContent = '100%';
+          document.querySelectorAll('[data-bento-block]').forEach(el => {
+            el.dataset.userHidden = 'false';
+            el.style.display = '';
+          });
+          renderBentoBlocksManager();
+          showToast('Layout e cores padrão restaurados!');
+        });
+
+        document.getElementById('btnCopyThemeCss').addEventListener('click', () => {
+          const cs = getComputedStyle(document.documentElement);
+          const snippet = `:root {\n  --bg-base: ${cs.getPropertyValue('--bg-base').trim()};\n  --bg-card: ${cs.getPropertyValue('--bg-card').trim()};\n  --accent-primary: ${cs.getPropertyValue('--accent-primary').trim()};\n  --navy: ${cs.getPropertyValue('--navy').trim()};\n  --burgundy: ${cs.getPropertyValue('--burgundy').trim()};\n  --sage: ${cs.getPropertyValue('--sage').trim()};\n  --radius-bento: ${cs.getPropertyValue('--radius-bento').trim()};\n}`;
+          copyTextToClipboard(snippet);
+        });
+
+        try {
+          const savedVars = JSON.parse(localStorage.getItem('djen_custom_vars') || 'null');
+          if (savedVars) {
+            Object.entries(savedVars).forEach(([k, v]) => {
+              document.documentElement.style.setProperty(k, v);
+              const picker = document.querySelector(`input[data-css-var="${k}"]`);
+              if (picker) picker.value = v;
+            });
+          }
+        } catch (e) {}
+
         document.querySelectorAll('.close-modal').forEach(btn => {
           btn.addEventListener('click', () => {
             document.getElementById('modalConfigHub').classList.add('hidden');
             document.getElementById('modalWhatsappDispatch').classList.add('hidden');
             document.getElementById('modalInstall').classList.add('hidden');
+            document.getElementById('modalVisualStudio').classList.add('hidden');
           });
         });
 
