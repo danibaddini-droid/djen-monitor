@@ -1,0 +1,8 @@
+djen-monitor/
+├── vercel.json
+├── api/
+│   └── djen.js
+└── public/
+    ├── index.html      <-- (O código do editor à direita, com 2 ajustes abaixo)
+    ├── manifest.json
+    └── sw.js
