@@ -1994,7 +1994,7 @@ ${JSON.stringify(compactItems)}`;
           // Chama a rota Serverless /api/djen na Vercel (contorna CORS do CNJ)
           let res;
           try {
-            res = await fetch(`/api/djen?${params.toString()}`);
+            res = const res = await fetch(\https://djen-monitor.danibaddiniadv.workers.dev/?${params.toString()}`);`
             if (res.status === 404) throw new Error('Rota /api/djen não encontrada neste servidor');
           } catch (_) {
             // Fallback: consulta direta à API pública do CNJ caso esteja rodando sem backend Vercel
