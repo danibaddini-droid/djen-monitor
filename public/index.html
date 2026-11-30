@@ -3,2875 +3,948 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DJEN Monitor • Hub Jurídico Multi-Usuário</title>
-  <meta name="theme-color" content="#F7F2E8" />
+  <meta name="theme-color" content="#9C5438" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="DJEN Monitor" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>DJEN Monitor • Hub Jurídico IA</title>
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23F7F2E8'/%3E%3Crect x='96' y='96' width='320' height='320' rx='72' fill='%239C5438'/%3E%3Ctext x='256' y='310' font-size='180' text-anchor='middle' fill='%23FAF6EE' font-family='sans-serif' font-weight='bold'%3E%C2%A7%3C/text%3E%3C/svg%3E" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fontes Dinâmicas: Plus Jakarta Sans (Títulos), Inter (Leitura), JetBrains Mono (Processos/OAB) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['var(--font-display)', 'sans-serif'],
-            sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
-            mono: ['var(--font-mono)', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* =========================================================================
-       1. VARIÁVEIS DE LAYOUT, CORES E TIPOGRAFIA (EDITE AQUI ANTES DO DEPLOY)
-       ========================================================================= */
     :root {
-      /* --- Paleta Base Clara: Ivory Luminoso + Acentos Editoriais --- */
-      --bg-viewport: #E8DFCE;         /* Fundo externo ao redor da moldura mobile */
-      --bg-base: #F7F2E8;             /* Ivory Principal (fundo do aplicativo) */
-      --bg-card: #FAF6EE;             /* Ivory Elevado (superfície dos blocos Bento) */
-      --bg-surface: #EFE8DA;          /* Ivory Suave (caixas internas e abas) */
-      --bg-well: #E8DFCE;             /* Cavidade Neomórfica (campos de input) */
-
-      /* --- Cores de Destaque e Status --- */
-      --navy: #1E2F42;                /* Navy Blue (detalhes pontuais e contraste) */
-      --accent-primary: #9C5438;      /* Rust (botão principal e destaques) */
-      --accent-secondary: #B06841;    /* Terracota (degradê quente) */
-      --burgundy: #682527;            /* Burgundy (Radar e alertas de prazos fatais) */
-      --sage: #515F4E;                /* Sage Green (WhatsApp e status concluído) */
-
-      /* --- Tipografia e Textos --- */
-      --text-main: #1E2F42;
-      --text-muted: #5C6670;
-      --font-display: 'Plus Jakarta Sans', sans-serif;
-      --font-body: 'Inter', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-
-      /* --- Geometria Modular Bento & Relevo Neomórfico --- */
-      --radius-bento: 22px;           /* Arredondamento dos cards Bento */
-      --radius-input: 14px;           /* Arredondamento dos campos de formulário */
-      --gap-bento: 14px;              /* Espaçamento entre os blocos Bento */
-      --border-light: rgba(255, 255, 255, 0.90);
-      --border-subtle: rgba(30, 47, 66, 0.12);
-      --shadow-raised: 6px 6px 14px rgba(166, 151, 128, 0.32), -5px -5px 12px rgba(255, 255, 255, 0.88);
-      --shadow-inset: inset 3px 3px 6px rgba(166, 151, 128, 0.34), inset -2px -2px 5px rgba(255, 255, 255, 0.92);
+      --bg-page: #F7F2E8;
+      --bg-card: #FAF6EE;
+      --bg-input: #F0E9DC;
+      --text-main: #1A2332;
+      --text-muted: #5C6675;
+      --border-subtle: rgba(26, 35, 50, 0.08);
+      --accent-rust: #9C5438;
+      --accent-terracotta: #B86544;
+      --accent-navy: #1E2D42;
+      --accent-burgundy: #7D2E3B;
+      --accent-sage: #4A6B5D;
+      --accent-whatsapp: #258A52;
+      --shadow-neo: 6px 6px 14px rgba(166, 152, 128, 0.25), -6px -6px 14px rgba(255, 255, 255, 0.85);
+      --shadow-inset: inset 3px 3px 7px rgba(166, 152, 128, 0.22), inset -3px -3px 7px rgba(255, 255, 255, 0.8);
+      --radius-bento: 22px;
+      --gap-bento: 16px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
 
-    /* =========================================================================
-       2. MODO ESCURO (NAVY BLUE EDITORIAL) - ATIVADO PELO BOTÃO LUA/SOL
-       ========================================================================= */
-    html.dark {
-      --bg-viewport: #0D151E;
-      --bg-base: #14202C;
-      --bg-card: #1E2F42;
-      --bg-surface: #192737;
-      --bg-well: #111B26;
-
-      --navy: #F7F2E8;
-      --accent-primary: #B06841;
-      --accent-secondary: #9C5438;
-      --burgundy: #8E3336;
-      --sage: #5E735A;
-
-      --text-main: #F7F2E8;
-      --text-muted: #A3B0BD;
-      --border-light: rgba(247, 242, 232, 0.08);
-      --border-subtle: rgba(8, 13, 19, 0.55);
-      --shadow-raised: 7px 7px 16px rgba(8, 13, 19, 0.52), -4px -4px 12px rgba(42, 65, 90, 0.24);
-      --shadow-inset: inset 3px 3px 7px rgba(8, 13, 19, 0.62), inset -2px -2px 5px rgba(42, 65, 90, 0.20);
+    body.dark-mode {
+      --bg-page: #0F1724;
+      --bg-card: #162133;
+      --bg-input: #1E2C42;
+      --text-main: #F2EFE9;
+      --text-muted: #9BA6B8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-rust: #C86D4B;
+      --accent-terracotta: #D97E5B;
+      --accent-navy: #2B4162;
+      --accent-burgundy: #A33F50;
+      --accent-sage: #5E8775;
+      --shadow-neo: 6px 6px 16px rgba(6, 10, 17, 0.65), -4px -4px 12px rgba(32, 47, 71, 0.35);
+      --shadow-inset: inset 3px 3px 8px rgba(6, 10, 17, 0.6), inset -3px -3px 8px rgba(32, 47, 71, 0.3);
     }
 
-    /* =========================================================================
-       3. ESTILOS BASE E COMPONENTES TÁTEIS
-       ========================================================================= */
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background-color: var(--bg-viewport);
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
       color: var(--text-main);
-      font-family: var(--font-body);
+      min-height: 100vh;
+      padding: 16px 16px 90px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .app-shell {
-      background-color: var(--bg-base);
-      background-image: radial-gradient(rgba(156, 84, 56, 0.045) 1px, transparent 0);
-      background-size: 18px 18px;
-      transition: background-color 0.25s ease;
-    }
+    .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--gap-bento); }
 
-    .bento-stream {
-      display: flex;
-      flex-direction: column;
-      gap: var(--gap-bento);
+    /* Header */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--bg-card); padding: 14px 18px; border-radius: var(--radius-bento);
+      box-shadow: var(--shadow-neo); border: 1px solid var(--border-subtle);
     }
-
-    .bento-grid-row {
-      gap: var(--gap-bento);
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 14px; background: var(--accent-rust);
+      color: #FAF6EE; display: grid; place-items: center; font-family: var(--font-display);
+      font-weight: 800; font-size: 20px; box-shadow: 0 4px 10px rgba(156, 84, 56, 0.3);
     }
+    .brand-text h1 { font-family: var(--font-display); font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-text p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-main);
+      padding: 9px 13px; border-radius: 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+    .icon-btn.primary { background: var(--accent-navy); color: #FAF6EE; border: none; }
+
+    /* Bento Grid */
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap-bento); }
     .bento-card {
-      background-color: var(--bg-card);
-      border-radius: var(--radius-bento);
-      border-top: 1px solid var(--border-light);
-      border-left: 1px solid var(--border-light);
-      border-right: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-raised);
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+      background: var(--bg-card); border-radius: var(--radius-bento); padding: 18px;
+      box-shadow: var(--shadow-neo); border: 1px solid var(--border-subtle);
+    }
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+
+    @media (max-width: 768px) {
+      .col-6, .col-4, .col-8 { grid-column: span 12; }
     }
 
-    .neu-well {
-      background-color: var(--bg-well);
-      border-radius: var(--radius-input);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-inset);
-      color: var(--text-main);
-      transition: border-color 0.2s ease, background-color 0.25s ease;
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+    .card-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      background: var(--bg-input); color: var(--text-muted);
     }
-    .neu-well:focus-within,
-    .neu-well:focus {
-      border-color: var(--accent-primary);
-      outline: none;
+    .badge.sage { background: rgba(74, 107, 93, 0.16); color: var(--accent-sage); }
+    .badge.rust { background: rgba(156, 84, 56, 0.16); color: var(--accent-rust); }
+    .badge.burgundy { background: rgba(125, 46, 59, 0.16); color: var(--accent-burgundy); }
+
+    /* Form Controls */
+    .form-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .input, select, textarea {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle);
+      color: var(--text-main); padding: 11px 13px; border-radius: 14px; font-size: 14px;
+      font-family: inherit; box-shadow: var(--shadow-inset); outline: none;
+    }
+    .input:focus, select:focus, textarea:focus { border-color: var(--accent-rust); }
+
+    .btn {
+      border: none; border-radius: 14px; padding: 12px 18px; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-rust { background: var(--accent-rust); color: #FAF6EE; box-shadow: 0 6px 16px rgba(156, 84, 56, 0.28); }
+    .btn-navy { background: var(--accent-navy); color: #FAF6EE; }
+    .btn-burgundy { background: var(--accent-burgundy); color: #FAF6EE; }
+    .btn-sage { background: var(--accent-sage); color: #FAF6EE; }
+    .btn-wa { background: var(--accent-whatsapp); color: #FFFFFF; }
+    .btn-ghost { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-subtle); }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 11px; }
+
+    /* Profile Pills */
+    .profile-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .profile-pill {
+      padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: var(--bg-input); color: var(--text-muted); border: 1px solid var(--border-subtle);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .profile-pill.active { background: var(--accent-navy); color: #FAF6EE; border-color: var(--accent-navy); }
+
+    /* Radar Card */
+    .radar-card { border-left: 5px solid var(--accent-burgundy); }
+    .deadline-list { display: flex; flex-direction: column; gap: 10px; }
+    .deadline-item {
+      background: var(--bg-input); border-radius: 16px; padding: 12px 14px;
+      border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px;
+    }
+    .deadline-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .deadline-days {
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px;
+      background: var(--accent-burgundy); color: #FAF6EE; white-space: nowrap;
     }
 
-    .btn-rust {
-      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
-      color: #FAF6EE;
-      border-top: 1px solid rgba(255, 255, 255, 0.30);
-      box-shadow: 0 8px 18px -4px rgba(156, 84, 56, 0.36);
-      transition: transform 0.15s ease, filter 0.15s ease;
+    /* Results */
+    .banner-demo {
+      background: rgba(156, 84, 56, 0.13); border: 1px solid rgba(156, 84, 56, 0.35);
+      color: var(--text-main); padding: 12px 14px; border-radius: 14px; font-size: 12px;
+      margin-bottom: 14px; display: none; line-height: 1.45;
     }
-    .btn-rust:hover { filter: brightness(1.05); }
-    .btn-rust:active { transform: scale(0.985); }
+    .pub-list { display: flex; flex-direction: column; gap: 14px; }
+    .pub-card {
+      background: var(--bg-input); border-radius: 18px; padding: 16px;
+      border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px;
+    }
+    .pub-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+    .pub-proc { font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--accent-rust); }
+    .pub-meta { font-size: 12px; color: var(--text-muted); }
+    .ai-box {
+      background: var(--bg-card); border-radius: 14px; padding: 13px;
+      border-left: 4px solid var(--accent-sage); font-size: 13px; line-height: 1.55;
+    }
+    .prov-box {
+      background: var(--bg-card); border-radius: 14px; padding: 13px;
+      border-left: 4px solid var(--accent-burgundy); display: flex; flex-direction: column; gap: 8px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 99px;
+      background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-main);
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent-burgundy); }
+    .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .tile-burgundy {
-      background: linear-gradient(145deg, color-mix(in srgb, var(--burgundy) 88%, white) 0%, var(--burgundy) 100%);
-      color: #FAF6EE;
-      border-radius: var(--radius-bento);
-      border-top: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 8px 18px -5px rgba(104, 37, 39, 0.34);
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 15, 25, 0.65); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+      border-radius: 24px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 16px;
+    }
+    .tabs { display: flex; gap: 6px; background: var(--bg-input); padding: 5px; border-radius: 14px; }
+    .tab-btn {
+      flex: 1; padding: 9px; border: none; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: transparent; color: var(--text-muted); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--bg-card); color: var(--text-main); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .tab-panel { display: none; flex-direction: column; gap: 12px; }
+    .tab-panel.active { display: flex; }
+
+    .list-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--bg-input); padding: 10px 13px; border-radius: 12px; font-size: 13px;
     }
 
-    .tile-sage {
-      background: linear-gradient(145deg, color-mix(in srgb, var(--sage) 88%, white) 0%, var(--sage) 100%);
-      color: #FAF6EE;
-      border-radius: var(--radius-bento);
-      border-top: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 8px 18px -5px rgba(81, 95, 78, 0.30);
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--accent-navy); color: #FAF6EE; padding: 12px 20px; border-radius: 99px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease; z-index: 200; white-space: nowrap;
     }
-
-    .pill-navy {
-      background-color: var(--navy);
-      color: var(--bg-card);
-    }
-
-    .clean-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
-    .clean-scroll::-webkit-scrollbar-track { background: transparent; }
-    .clean-scroll::-webkit-scrollbar-thumb { background: rgba(156, 84, 56, 0.30); border-radius: 9999px; }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-    .dot-live { animation: pulse-dot 2s infinite ease-in-out; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center sm:p-4 md:p-6 antialiased selection:bg-[#9C5438] selection:text-[#FAF6EE]">
-
-  <!-- =======================================================================
-       MOLDURA PRINCIPAL MOBILE-FIRST (BASE LUMINOSA IVORY)
-       ======================================================================= -->
-  <div class="app-shell w-full sm:max-w-[500px] h-screen sm:h-[900px] sm:max-h-[95vh] sm:rounded-[2.5rem] sm:shadow-[0_24px_60px_-15px_rgba(30,47,66,0.22)] sm:border-[5px] border-[#1E2F42]/15 dark:border-[#F7F2E8]/10 flex flex-col overflow-hidden relative">
-
-    <!-- =====================================================================
-         CABEÇALHO TOP BAR: MARCA + SETUP MULTI-USUÁRIO + MODO ESCURO (LUA/SOL)
-         ===================================================================== -->
-    <header class="px-4 pt-3.5 pb-2 shrink-0 z-20">
-      <div class="bento-card !rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-        <!-- Identidade Visual -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl pill-navy flex items-center justify-center shrink-0 shadow-xs">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-              <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
-              <path d="M7 21h10"/>
-              <path d="M12 3v18"/>
-              <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 class="font-display font-extrabold text-[15px] tracking-tight leading-none truncate">
-                DJEN Monitor
-              </h1>
-              <span class="text-[9px] font-display font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#9C5438]/15 text-[#9C5438] dark:text-[#E29A76]">
-                IA
-              </span>
-            </div>
-            <p id="headerLawyerName" class="text-[11px] opacity-70 truncate mt-0.5">
-              Perfil Principal • OAB/SP
-            </p>
-          </div>
+<body>
+  <div class="container">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">§</div>
+        <div class="brand-text">
+          <h1>DJEN Monitor</h1>
+          <p id="headerLawyerName">Nenhum perfil selecionado</p>
         </div>
-
-        <!-- Botões do Cabeçalho: Visual + Setup Multi-Usuário + Modo Escuro -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            id="btnOpenVisualStudio"
-            type="button"
-            title="Editar Cores, Fontes e Arredondamento do Layout"
-            class="neu-well px-2.5 py-2 rounded-xl font-display font-extrabold text-[11px] flex items-center gap-1 hover:scale-105 active:scale-95 transition cursor-pointer"
-          >
-            <span>🎨</span>
-            <span>Visual</span>
-          </button>
-
-          <button
-            id="btnOpenConfigHub"
-            type="button"
-            title="Configurar Provedores de IA, Perfis OAB e WhatsApp"
-            class="btn-rust px-3 py-2 rounded-xl font-display font-extrabold text-[11px] flex items-center gap-1.5 cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
-            <span>Setup</span>
-          </button>
-
-          <!-- Botão Modo Escuro (Navy) / Modo Claro (Ivory) -->
-          <button
-            id="btnToggleTheme"
-            type="button"
-            title="Alternar Modo Claro (Ivory) e Modo Escuro (Navy)"
-            aria-label="Alternar tema"
-            class="neu-well w-9 h-9 rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer"
-          >
-            <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-            </svg>
-            <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-            </svg>
-          </button>
-        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnDarkMode" title="Alternar Tema">🌓</button>
+        <button class="icon-btn primary" id="btnOpenSetup">⚙️ Setup</button>
       </div>
     </header>
 
-    <!-- =====================================================================
-         CORPO PRINCIPAL ROLÁVEL: BENTO GRID ASSIMÉTRICO (7+5 e 5+7)
-         ===================================================================== -->
-    <main id="bentoMainStream" class="flex-1 overflow-y-auto clean-scroll px-4 pt-1.5 pb-16 bento-stream">
-
-      <!-- ===================================================================
-           BLOCO 1: BENTO ASSIMÉTRICO 7 + 5 (MOTOR IA ATIVO + WHATSAPP)
-           =================================================================== -->
-      <section data-bento-block="engines" data-block-title="1. Motor IA & WhatsApp" class="grid grid-cols-12 bento-grid-row">
-        <!-- Célula 7 Colunas: Provedor de IA Selecionado -->
-        <div class="col-span-7 bento-card p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-1.5">
-            <span class="text-[10px] font-display font-extrabold uppercase tracking-wider opacity-65">
-              Motor IA Ativo
-            </span>
-            <span id="badgeProviderName" class="text-[10px] font-display font-extrabold px-2 py-0.5 rounded-md pill-navy">
-              Gemini
-            </span>
-          </div>
-
-          <div class="my-2">
-            <p id="badgeModelName" class="font-mono font-bold text-xs tracking-tight truncate">
-              gemini-3.7-flash
-            </p>
-            <p id="badgeKeyStatus" class="text-[11px] mt-1 flex items-center gap-1.5 font-medium">
-              <span class="w-2 h-2 rounded-full bg-[#B06841] inline-block dot-live"></span>
-              <span>Modo Demonstração</span>
-            </p>
-          </div>
-
-          <button
-            type="button"
-            data-open-tab="tab-ai"
-            class="quick-tab-trigger self-start text-[10px] font-display font-extrabold uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76] hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>Configurar IA / Chave</span>
-            <span>→</span>
-          </button>
+    <!-- Bento Grid -->
+    <main class="bento-grid">
+      <!-- Status & Perfis -->
+      <section class="bento-card col-12">
+        <div class="card-header">
+          <div class="card-title">👩‍⚖️ Perfis OAB Monitorados</div>
+          <span class="badge sage" id="aiStatusBadge">IA: Resumo Local</span>
         </div>
+        <div class="profile-bar" id="profileBar"></div>
+      </section>
 
-        <!-- Célula 5 Colunas: Destinatários WhatsApp (Sage Green) -->
-        <div class="col-span-5 tile-sage p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#FAF6EE]/85">
-              WhatsApp
-            </span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#FAF6EE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
+      <!-- Pesquisa DJEN -->
+      <section class="bento-card col-8">
+        <div class="card-header">
+          <div class="card-title">🔍 Consulta Diário de Justiça (CNJ)</div>
+          <span class="badge rust">Túnel Brasil Ativo</span>
+        </div>
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 5;">
+            <label>Inscrição OAB</label>
+            <input type="text" id="inputOab" class="input" placeholder="Ex: 180166" />
           </div>
-
-          <div class="my-1">
-            <div class="flex items-baseline gap-1">
-              <span id="statWhatsappCount" class="font-display font-extrabold text-3xl text-[#FAF6EE]">2</span>
-              <span class="text-[11px] font-medium text-[#FAF6EE]/85">ativos</span>
-            </div>
-            <p id="statWhatsappPreview" class="text-[10px] text-[#FAF6EE]/80 truncate mt-0.5">
-              Meu WhatsApp, Sócio...
-            </p>
+          <div class="field" style="grid-column: span 3;">
+            <label>UF</label>
+            <select id="inputUf">
+              <option value="SP" selected>SP</option><option value="RJ">RJ</option><option value="MG">MG</option>
+              <option value="RS">RS</option><option value="PR">PR</option><option value="SC">SC</option>
+              <option value="BA">BA</option><option value="DF">DF</option><option value="GO">GO</option>
+              <option value="PE">PE</option><option value="CE">CE</option><option value="ES">ES</option>
+              <option value="MT">MT</option><option value="MS">MS</option><option value="PA">PA</option>
+              <option value="AM">AM</option><option value="MA">MA</option><option value="PB">PB</option>
+              <option value="RN">RN</option><option value="AL">AL</option><option value="SE">SE</option>
+              <option value="PI">PI</option><option value="TO">TO</option><option value="RO">RO</option>
+              <option value="AC">AC</option><option value="AP">AP</option><option value="RR">RR</option>
+            </select>
           </div>
-
-          <button
-            type="button"
-            data-open-tab="tab-whatsapp"
-            class="quick-tab-trigger text-left text-[10px] font-display font-extrabold uppercase tracking-wider text-[#FAF6EE] underline decoration-white/50 hover:decoration-white cursor-pointer"
-          >
-            + Gerenciar Números
-          </button>
+          <div class="field" style="grid-column: span 4;">
+            <label>Antecedência Alerta</label>
+            <select id="alertLeadDays">
+              <option value="0">No dia fatal</option>
+              <option value="1">1 dia antes</option>
+              <option value="2" selected>2 dias antes</option>
+              <option value="3">3 dias antes</option>
+              <option value="5">5 dias antes</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 6;">
+            <label>Data Início</label>
+            <input type="date" id="inputDateStart" class="input" />
+          </div>
+          <div class="field" style="grid-column: span 6;">
+            <label>Data Fim</label>
+            <input type="date" id="inputDateEnd" class="input" />
+          </div>
+          <div class="col-12" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+            <button class="btn btn-rust" id="btnSearch" style="flex:1;">🔎 Consultar & Resumir DJEN</button>
+            <button class="btn btn-wa" id="btnSendAllWa">📲 Boletim WhatsApp</button>
+          </div>
         </div>
       </section>
 
-      <!-- ===================================================================
-           BLOCO 2: SELETOR RÁPIDO DE PERFIS DE OAB SALVOS
-           =================================================================== -->
-      <section data-bento-block="profiles" data-block-title="2. Barra de Perfis OAB" class="bento-card px-3.5 py-2.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 overflow-x-auto clean-scroll py-0.5" id="savedProfilesBar">
-          <!-- Pills de perfis OAB renderizados via JS -->
+      <!-- Radar de Prazos -->
+      <section class="bento-card col-4 radar-card">
+        <div class="card-header">
+          <div class="card-title">⏳ Radar de Prazos</div>
+          <span class="badge burgundy" id="deadlineCount">0 ativos</span>
         </div>
-        <button
-          type="button"
-          data-open-tab="tab-profile"
-          title="Adicionar ou editar perfis de OAB"
-          class="quick-tab-trigger shrink-0 neu-well px-2.5 py-1.5 rounded-xl text-[10px] font-display font-extrabold text-[#9C5438] dark:text-[#E29A76] hover:scale-105 transition cursor-pointer"
-        >
-          + Perfil OAB
-        </button>
-      </section>
-
-      <!-- ===================================================================
-           BLOCO 3: CONSULTA DJEN + CAMPO DE ALERTA DE PRAZOS INTEGRADO
-           =================================================================== -->
-      <section data-bento-block="search" data-block-title="3. Quadro de Pesquisa DJEN" class="bento-card p-4 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-1.5 h-5 rounded-full bg-[#9C5438]"></span>
-            <h2 id="searchCardTitle" class="font-display font-extrabold text-sm tracking-tight">
-              Pesquisa DJEN &amp; Alerta de Prazos
-            </h2>
-          </div>
-
-          <!-- Chips Rápidos de Período -->
-          <div class="flex items-center gap-1">
-            <button type="button" data-days="0" class="period-chip text-[10px] font-display font-bold px-2 py-1 rounded-lg neu-well opacity-80 hover:opacity-100 cursor-pointer">Hoje</button>
-            <button type="button" data-days="3" class="period-chip text-[10px] font-display font-bold px-2 py-1 rounded-lg neu-well opacity-80 hover:opacity-100 cursor-pointer">3d</button>
-            <button type="button" data-days="7" class="period-chip text-[10px] font-display font-extrabold px-2 py-1 rounded-lg pill-navy cursor-pointer">7d</button>
-          </div>
-        </div>
-
-        <form id="searchForm" class="space-y-3">
-          <!-- Linha Assimétrica: OAB (8 colunas) + UF (4 colunas) -->
-          <div class="grid grid-cols-12 gap-2.5">
-            <div class="col-span-8">
-              <label for="inputOab" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                Inscrição OAB
-              </label>
-              <div class="neu-well px-3 py-2 flex items-center justify-between">
-                <input
-                  id="inputOab"
-                  type="text"
-                  inputmode="numeric"
-                  pattern="[0-9]*"
-                  placeholder="180166"
-                  required
-                  class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none"
-                />
-                <span class="text-[10px] font-mono opacity-45 ml-1">OAB</span>
-              </div>
-            </div>
-
-            <div class="col-span-4">
-              <label for="selectUf" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                Seccional (UF)
-              </label>
-              <select
-                id="selectUf"
-                class="neu-well w-full px-2.5 py-2 font-display font-extrabold text-sm cursor-pointer"
-              ></select>
-            </div>
-          </div>
-
-          <!-- Linha Datas: Data Inicial + Data Final -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="inputDataInicio" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                Data Inicial
-              </label>
-              <input
-                id="inputDataInicio"
-                type="date"
-                required
-                class="neu-well w-full px-3 py-2 font-mono text-xs font-semibold"
-              />
-            </div>
-
-            <div>
-              <label for="inputDataFim" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                Data Final
-              </label>
-              <input
-                id="inputDataFim"
-                type="date"
-                required
-                class="neu-well w-full px-3 py-2 font-mono text-xs font-semibold"
-              />
-            </div>
-          </div>
-
-          <!-- CAMPO DE ALERTA DE PRAZOS (ANTECEDÊNCIA + NOTIFICAÇÃO SONORA/PUSH) -->
-          <div class="rounded-2xl p-3 bg-[#EFE8DA]/80 dark:bg-[#131F2C]/85 border border-[#682527]/20 space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="selectAlertLeadDays" class="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#682527] dark:text-[#E28A8C] flex items-center gap-1.5">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-                </svg>
-                <span>Alerta de Prazos Fatais</span>
-              </label>
-
-              <button
-                id="btnToggleAlertSound"
-                type="button"
-                class="px-2.5 py-1 rounded-lg text-[10px] font-display font-extrabold bg-[#682527] text-[#FAF6EE] flex items-center gap-1 cursor-pointer transition"
-              >
-                <span id="alertSoundIcon">🔔</span>
-                <span id="alertSoundLabel">Alertas Ativos</span>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-12 gap-2 items-center">
-              <div class="col-span-7">
-                <select
-                  id="selectAlertLeadDays"
-                  class="neu-well w-full px-2.5 py-2 font-display font-bold text-xs cursor-pointer"
-                >
-                  <option value="0">Avisar no dia do vencimento</option>
-                  <option value="1">Avisar 1 dia antes do prazo</option>
-                  <option value="2" selected>Avisar 2 dias antes do prazo</option>
-                  <option value="3">Avisar 3 dias antes do prazo</option>
-                  <option value="5">Avisar 5 dias antes do prazo</option>
-                </select>
-              </div>
-              <div class="col-span-5">
-                <button
-                  id="btnRequestPushPermission"
-                  type="button"
-                  class="neu-well w-full py-2 px-2 font-display font-extrabold text-[10px] text-center hover:opacity-100 cursor-pointer truncate"
-                >
-                  Permitir Push
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Botão Principal Rust / Terracota -->
-          <button
-            id="btnSubmit"
-            type="submit"
-            class="btn-rust w-full rounded-2xl py-3.5 px-4 font-display font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <span id="submitBtnLabel">Consultar &amp; Resumir DJEN</span>
-          </button>
-        </form>
-      </section>
-
-      <!-- ===================================================================
-           BLOCO 4: RADAR DE PRAZOS FATAIS (CARD BENTO EM DESTAQUE BURGUNDY)
-           =================================================================== -->
-      <section data-bento-block="radar" data-block-title="4. Radar de Prazos Fatais" id="deadlineRadarSection" class="tile-burgundy p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-xl bg-black/20 flex items-center justify-center shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#FAF6EE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-              </svg>
-            </div>
-            <div>
-              <h3 id="radarCardTitle" class="font-display font-extrabold text-xs uppercase tracking-wider text-[#FAF6EE]">
-                Radar de Prazos Monitorados
-              </h3>
-              <p class="text-[10px] text-[#FAF6EE]/80">
-                Contagem regressiva de vencimentos ativos
-              </p>
-            </div>
-          </div>
-          <span id="radarCountBadge" class="font-mono font-bold text-xs px-2.5 py-1 rounded-xl bg-black/25 text-[#FAF6EE]">
-            0 ativos
-          </span>
-        </div>
-
-        <div id="deadlineRadarList" class="space-y-2">
-          <!-- Renderizado dinamicamente via JS -->
+        <div class="deadline-list" id="deadlineList">
+          <p style="font-size:12px; color:var(--text-muted);">Nenhum prazo monitorado ainda. Ative um alerta nas intimações abaixo.</p>
         </div>
       </section>
 
-      <!-- ===================================================================
-           ESTADO DE CARREGAMENTO
-           =================================================================== -->
-      <section id="loadingBox" class="hidden bento-card p-6 text-center space-y-3">
-        <div class="w-12 h-12 mx-auto rounded-2xl btn-rust flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#FAF6EE] animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
-          </svg>
+      <!-- Resultados -->
+      <section class="bento-card col-12">
+        <div class="card-header">
+          <div class="card-title">📄 Intimações & Providências Cabíveis</div>
+          <span class="badge" id="resultsCount">0 publicações</span>
         </div>
-        <div>
-          <p id="loadingStepText" class="font-display font-extrabold text-sm">
-            Consultando base nacional do CNJ...
-          </p>
-          <p class="text-xs opacity-75 mt-1">
-            Calculando datas fatais e resumindo intimações
-          </p>
+        <div class="banner-demo" id="demoBanner"></div>
+        <div class="pub-list" id="pubList">
+          <p style="font-size:13px; color:var(--text-muted);">Preencha sua OAB/UF e clique em <strong>Consultar & Resumir DJEN</strong> para carregar as publicações.</p>
         </div>
       </section>
-
-      <!-- ===================================================================
-           AVISO DISCRETO DE MODO DEMONSTRAÇÃO
-           =================================================================== -->
-      <div id="demoBanner" class="hidden bento-card p-3 border-l-4 border-l-[#9C5438] flex items-start gap-2.5">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#9C5438] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
-        </svg>
-        <p class="text-[11px] leading-relaxed opacity-90">
-          <strong class="font-display font-bold text-[#9C5438] dark:text-[#E29A76]">Modo Demonstração:</strong>
-          <span id="demoBannerReason">Exibindo publicações simuladas para visualização interativa.</span>
-        </p>
-      </div>
-
-      <!-- ===================================================================
-           SEÇÃO DE RESULTADOS: BENTO ASSIMÉTRICO 5 + 7 & PUBLICAÇÕES
-           =================================================================== -->
-      <div data-bento-block="results" data-block-title="5. Resultados & Boletim" id="resultsContainer" class="hidden bento-stream">
-
-        <!-- Mosaico Assimétrico 5 + 7: Resumo de Prazos + Boletim WhatsApp -->
-        <section class="grid grid-cols-12 bento-grid-row">
-          <!-- Célula 5 Colunas: Prazos na Consulta -->
-          <div class="col-span-5 tile-burgundy p-3.5 flex flex-col justify-between">
-            <span class="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#FAF6EE]/80">
-              Com Prazo
-            </span>
-            <div class="my-1">
-              <div class="flex items-baseline gap-1">
-                <span id="statPrazos" class="font-display font-extrabold text-3xl text-[#FAF6EE]">0</span>
-                <span class="text-[11px] text-[#FAF6EE]/85">urgentes</span>
-              </div>
-              <p id="statTotalText" class="text-[10px] text-[#FAF6EE]/75 mt-0.5">
-                de 0 publicações
-              </p>
-            </div>
-            <span id="resultPeriodBadge" class="font-mono text-[9px] bg-black/20 text-[#FAF6EE]/90 px-2 py-0.5 rounded-md truncate">
-              Período
-            </span>
-          </div>
-
-          <!-- Célula 7 Colunas: Boletim Consolidado WhatsApp -->
-          <div class="col-span-7 bento-card p-3.5 flex flex-col justify-between space-y-2">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76]">
-                  Boletim Consolidado
-                </span>
-                <button
-                  id="btnCopyAllSummary"
-                  type="button"
-                  class="text-[10px] font-display font-bold px-2 py-0.5 rounded-md neu-well hover:opacity-100 cursor-pointer"
-                >
-                  Copiar Tudo
-                </button>
-              </div>
-              <p class="text-[11px] opacity-80 leading-snug mt-1">
-                Envie todas as publicações e datas fatais para seus contatos:
-              </p>
-            </div>
-
-            <button
-              id="btnOpenBatchWhatsapp"
-              type="button"
-              class="tile-sage !rounded-xl w-full py-2 px-3 font-display font-extrabold text-[11px] flex items-center justify-center gap-1.5 hover:brightness-105 active:scale-95 transition cursor-pointer"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
-              </svg>
-              <span>Enviar Boletim WhatsApp (<span id="batchCountBadge">2</span>)</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Barra Tátil de Filtro -->
-        <div class="neu-well p-1 rounded-2xl grid grid-cols-3 gap-1">
-          <button type="button" data-filter="all" class="filter-tab py-1.5 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer">
-            Todas (<span id="tabCountAll">0</span>)
-          </button>
-          <button type="button" data-filter="with-deadline" class="filter-tab py-1.5 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
-            Com Prazo (<span id="tabCountUrgent">0</span>)
-          </button>
-          <button type="button" data-filter="no-deadline" class="filter-tab py-1.5 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
-            Ciência (<span id="tabCountInfo">0</span>)
-          </button>
-        </div>
-
-        <!-- Lista de Publicações -->
-        <div id="publicationsList" class="bento-stream">
-          <!-- Renderizado via JS -->
-        </div>
-      </div>
-
     </main>
-
-    <!-- =====================================================================
-         RODAPÉ PWA
-         ===================================================================== -->
-    <footer class="px-4 py-2.5 shrink-0 z-10 border-t border-[#1E2F42]/10 dark:border-white/10 flex items-center justify-between text-[11px]">
-      <div class="flex items-center gap-2 opacity-80">
-        <span class="w-2 h-2 rounded-full bg-[#515F4E]"></span>
-        <span>PWA Mobile • Alerta de Prazos &amp; IA</span>
-      </div>
-      <button
-        id="btnOpenInstall"
-        type="button"
-        class="font-display font-extrabold text-[#9C5438] dark:text-[#E29A76] hover:underline cursor-pointer"
-      >
-        Instalar no Celular
-      </button>
-    </footer>
-
-    <!-- =====================================================================
-         TELA COMPLETA DE EDIÇÃO DO LAYOUT, QUADROS BENTO, TEXTOS E CORES
-         ===================================================================== -->
-    <div id="modalVisualStudio" class="hidden fixed inset-0 z-50 bg-[#1E2F42]/65 backdrop-blur-xs flex items-center justify-center p-0 sm:p-3">
-      <div class="bento-card w-full h-full sm:max-w-[480px] sm:max-h-[92vh] rounded-none sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
-        <div class="px-5 pt-4 pb-3 border-b border-[#1E2F42]/10 dark:border-white/10 flex items-center justify-between shrink-0">
-          <div>
-            <h3 class="font-display font-extrabold text-base">🎨 Editor Completo de Layout &amp; Quadros</h3>
-            <p class="text-[11px] opacity-70">Reorganize quadros, edite títulos, cores e proporções</p>
-          </div>
-          <button type="button" class="close-modal neu-well p-2 rounded-xl opacity-80 hover:opacity-100 cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Abas da Tela de Edição -->
-        <div class="px-5 pt-3 shrink-0">
-          <div class="neu-well p-1 rounded-2xl grid grid-cols-3 gap-1">
-            <button type="button" data-editor-tab="ed-quadros" class="editor-tab py-2 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer">
-              1. Quadros &amp; Textos
-            </button>
-            <button type="button" data-editor-tab="ed-cores" class="editor-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
-              2. Cores &amp; Tema
-            </button>
-            <button type="button" data-editor-tab="ed-estrutura" class="editor-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
-              3. Fontes &amp; Medidas
-            </button>
-          </div>
-        </div>
-
-        <div class="p-5 overflow-y-auto clean-scroll flex-1 space-y-4 text-xs">
-
-          <!-- ABA 1: ORDEM DOS QUADROS BENTO + VISIBILIDADE + TÍTULOS -->
-          <div id="ed-quadros" class="editor-panel space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Ordem &amp; Exibição dos Quadros</span>
-                <span class="text-[10px] opacity-60">Use ↑ ↓ para mover</span>
-              </div>
-              <div id="bentoBlocksManager" class="space-y-2"></div>
-            </div>
-
-            <div class="neu-well rounded-2xl p-3.5 space-y-2.5">
-              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76]">
-                Editar Títulos e Rótulos do App
-              </span>
-              <div>
-                <label class="block text-[10px] font-display font-bold opacity-75 mb-1">Nome do Aplicativo (Topo)</label>
-                <input id="editBrandTitle" type="text" value="DJEN Monitor" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-display font-bold opacity-75 mb-1">Título do Quadro de Pesquisa</label>
-                <input id="editSearchTitle" type="text" value="Pesquisa DJEN & Alerta de Prazos" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-display font-bold opacity-75 mb-1">Texto do Botão Principal</label>
-                <input id="editSubmitLabel" type="text" value="Consultar & Resumir DJEN" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-display font-bold opacity-75 mb-1">Título do Radar de Prazos</label>
-                <input id="editRadarTitle" type="text" value="Radar de Prazos Monitorados" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-              </div>
-            </div>
-          </div>
-
-          <!-- ABA 2: PALETAS & CORES -->
-          <div id="ed-cores" class="editor-panel hidden space-y-4">
-            <div class="space-y-1.5">
-              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Paletas Prontas (1 Clique)</span>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-theme-preset="ivory" class="theme-preset-btn neu-well py-2 px-3 font-display font-extrabold text-[11px] text-left flex items-center justify-between cursor-pointer">
-                  <span>Ivory &amp; Rust</span>
-                  <span class="w-3.5 h-3.5 rounded-full bg-[#9C5438] border border-white"></span>
-                </button>
-                <button type="button" data-theme-preset="navy" class="theme-preset-btn neu-well py-2 px-3 font-display font-extrabold text-[11px] text-left flex items-center justify-between cursor-pointer">
-                  <span>Navy Executivo</span>
-                  <span class="w-3.5 h-3.5 rounded-full bg-[#1E2F42] border border-white"></span>
-                </button>
-                <button type="button" data-theme-preset="sage" class="theme-preset-btn neu-well py-2 px-3 font-display font-extrabold text-[11px] text-left flex items-center justify-between cursor-pointer">
-                  <span>Sage &amp; Terracota</span>
-                  <span class="w-3.5 h-3.5 rounded-full bg-[#515F4E] border border-white"></span>
-                </button>
-                <button type="button" data-theme-preset="burgundy" class="theme-preset-btn neu-well py-2 px-3 font-display font-extrabold text-[11px] text-left flex items-center justify-between cursor-pointer">
-                  <span>Ivory &amp; Burgundy</span>
-                  <span class="w-3.5 h-3.5 rounded-full bg-[#682527] border border-white"></span>
-                </button>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Ajuste Fino de Todas as Cores</span>
-              <div class="grid grid-cols-2 gap-2">
-                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
-                  <span class="font-display font-bold text-[11px]">Fundo App</span>
-                  <input type="color" data-css-var="--bg-base" value="#F7F2E8" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
-                </label>
-                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
-                  <span class="font-display font-bold text-[11px]">Cards Bento</span>
-                  <input type="color" data-css-var="--bg-card" value="#FAF6EE" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
-                </label>
-                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
-                  <span class="font-display font-bold text-[11px]">Campos Input</span>
-                  <input type="color" data-css-var="--bg-well" value="#E8DFCE" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
-                </label>
-                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
-                  <span class="font-display font-bold text-[11px]">Botão Principal</span>
-                  <input type="color" data-css-var="--accent-primary" value="#9C5438" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
-                </label>
-                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
-                  <span class="font-display font-bold text-[11px]">Acento Navy</span>
-                  <input type="color" data-css-var="--navy" value="#1E2F42" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
-                </label>
-                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
-                  <span class="font-display font-bold text-[11px]">Radar Prazos</span>
-                  <input type="color" data-css-var="--burgundy" value="#682527" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
-                </label>
-                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
-                  <span class="font-display font-bold text-[11px]">WhatsApp</span>
-                  <input type="color" data-css-var="--sage" value="#515F4E" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
-                </label>
-                <label class="neu-well px-3 py-2 flex items-center justify-between cursor-pointer">
-                  <span class="font-display font-bold text-[11px]">Cor do Texto</span>
-                  <input type="color" data-css-var="--text-main" value="#1E2F42" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- ABA 3: TIPOGRAFIA, ESPAÇAMENTO E BORDAS -->
-          <div id="ed-estrutura" class="editor-panel hidden space-y-4">
-            <div>
-              <label for="selectVisualFontPair" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                Combinação Tipográfica
-              </label>
-              <select id="selectVisualFontPair" class="neu-well w-full px-3 py-2.5 font-display font-bold text-xs cursor-pointer">
-                <option value="jakarta">Plus Jakarta Sans + Inter (Editorial)</option>
-                <option value="playfair">Playfair Display + Inter (Clássico Jurídico)</option>
-                <option value="space">Space Grotesk + DM Sans (Moderno)</option>
-                <option value="montserrat">Montserrat + Inter (Geométrico)</option>
-              </select>
-            </div>
-
-            <div class="neu-well rounded-2xl p-3.5 space-y-3">
-              <div>
-                <div class="flex justify-between text-[10px] font-display font-extrabold uppercase mb-1">
-                  <span>Arredondamento dos Quadros</span>
-                  <span id="labelBentoRadius">22px</span>
-                </div>
-                <input id="rangeBentoRadius" type="range" min="6" max="34" step="2" value="22" class="w-full accent-[#9C5438] cursor-pointer" />
-              </div>
-
-              <div>
-                <div class="flex justify-between text-[10px] font-display font-extrabold uppercase mb-1">
-                  <span>Espaçamento entre Quadros</span>
-                  <span id="labelBentoGap">14px</span>
-                </div>
-                <input id="rangeBentoGap" type="range" min="6" max="26" step="2" value="14" class="w-full accent-[#9C5438] cursor-pointer" />
-              </div>
-
-              <div>
-                <div class="flex justify-between text-[10px] font-display font-extrabold uppercase mb-1">
-                  <span>Tamanho Global da Fonte</span>
-                  <span id="labelFontScale">100%</span>
-                </div>
-                <input id="rangeFontScale" type="range" min="90" max="115" step="2" value="100" class="w-full accent-[#9C5438] cursor-pointer" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Rodapé fixo da Tela de Edição -->
-        <div class="px-5 py-3.5 border-t border-[#1E2F42]/10 dark:border-white/10 grid grid-cols-12 gap-2 shrink-0">
-          <button id="btnResetVisualTheme" type="button" class="col-span-4 neu-well py-2.5 px-2 font-display font-extrabold text-[11px] cursor-pointer">
-            Restaurar
-          </button>
-          <button id="btnCopyThemeCss" type="button" class="col-span-4 neu-well py-2.5 px-2 font-display font-extrabold text-[11px] cursor-pointer">
-            Copiar CSS
-          </button>
-          <button type="button" class="close-modal col-span-4 btn-rust py-2.5 px-2 rounded-xl font-display font-extrabold text-[11px] cursor-pointer">
-            Aplicar &amp; Ver
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- =====================================================================
-         MODAL: CENTRAL DE CONFIGURAÇÃO MULTI-USUÁRIO (OAB + IA + WHATSAPP)
-         ===================================================================== -->
-    <div id="modalConfigHub" class="hidden fixed inset-0 z-50 bg-[#1E2F42]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bento-card w-full sm:max-w-[460px] max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
-        <div class="px-5 pt-4 pb-3 border-b border-[#1E2F42]/10 dark:border-white/10 flex items-center justify-between shrink-0">
-          <div>
-            <h3 class="font-display font-extrabold text-base">⚙️ Central Multi-Usuário</h3>
-            <p class="text-[11px] opacity-70">Configure Perfis OAB, Motores de IA e WhatsApp</p>
-          </div>
-          <button type="button" class="close-modal neu-well p-2 rounded-xl opacity-80 hover:opacity-100 cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="px-5 pt-3 shrink-0">
-          <div class="neu-well p-1 rounded-2xl grid grid-cols-3 gap-1">
-            <button type="button" data-tab="tab-ai" class="hub-tab py-2 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer">
-              1. Motor IA
-            </button>
-            <button type="button" data-tab="tab-profile" class="hub-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
-              2. Perfis OAB
-            </button>
-            <button type="button" data-tab="tab-whatsapp" class="hub-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer">
-              3. WhatsApp
-            </button>
-          </div>
-        </div>
-
-        <div class="p-5 overflow-y-auto clean-scroll flex-1 space-y-4 text-xs">
-          <!-- ABA 1: PROVEDORES DE IA -->
-          <div id="tab-ai" class="hub-panel space-y-3">
-            <div>
-              <label for="selectAiProvider" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                Provedor de Inteligência Artificial
-              </label>
-              <select id="selectAiProvider" class="neu-well w-full px-3 py-2.5 font-display font-bold text-xs cursor-pointer">
-                <option value="gemini">Google Gemini (AI Studio)</option>
-                <option value="openai">OpenAI (ChatGPT / GPT-4o)</option>
-                <option value="anthropic">Anthropic (Claude Sonnet / Haiku)</option>
-                <option value="groq">Groq Cloud (Llama 3.3 Ultra-Rápido)</option>
-                <option value="custom">Endpoint Compatível OpenAI (Custom)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="selectAiModel" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                Modelo
-              </label>
-              <select id="selectAiModel" class="neu-well w-full px-3 py-2.5 font-mono font-bold text-xs cursor-pointer"></select>
-            </div>
-
-            <div id="customEndpointWrapper" class="hidden space-y-2.5 neu-well p-3 rounded-2xl">
-              <div>
-                <label for="inputCustomEndpoint" class="block text-[10px] font-display font-bold opacity-75 mb-1">URL do Endpoint</label>
-                <input id="inputCustomEndpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" class="w-full rounded-xl px-3 py-2 font-mono text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-              </div>
-              <div>
-                <label for="inputCustomModelName" class="block text-[10px] font-display font-bold opacity-75 mb-1">Nome do Modelo</label>
-                <input id="inputCustomModelName" type="text" placeholder="deepseek-chat" class="w-full rounded-xl px-3 py-2 font-mono text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-              </div>
-            </div>
-
-            <div>
-              <label for="inputAiApiKey" class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                Chave de API (Salva apenas neste dispositivo)
-              </label>
-              <input id="inputAiApiKey" type="password" placeholder="Cole sua API Key (ex: AIza... ou sk-...)" class="neu-well w-full px-3 py-2.5 font-mono text-xs" />
-            </div>
-
-            <div id="providerHelpBox" class="neu-well rounded-xl p-3 text-[11px] leading-relaxed opacity-85"></div>
-
-            <div id="connectionTestFeedback" class="hidden"></div>
-
-            <div class="grid grid-cols-12 gap-2 pt-1">
-              <button id="btnTestAiConnection" type="button" class="col-span-5 neu-well py-2.5 px-3 font-display font-extrabold text-xs cursor-pointer">
-                Testar Conexão
-              </button>
-              <button id="btnSaveAiConfig" type="button" class="col-span-7 btn-rust py-2.5 px-3 rounded-xl font-display font-extrabold text-xs cursor-pointer">
-                Salvar Motor IA
-              </button>
-            </div>
-          </div>
-
-          <!-- ABA 2: PERFIS OAB -->
-          <div id="tab-profile" class="hub-panel hidden space-y-3">
-            <div class="neu-well rounded-2xl p-3.5 space-y-2.5">
-              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76]">
-                Cadastrar Novo Perfil OAB
-              </span>
-              <input id="newProfileName" type="text" placeholder="Nome / Área (ex: Dra. Ana • Cível)" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-              <div class="grid grid-cols-12 gap-2">
-                <input id="newProfileOab" type="text" inputmode="numeric" placeholder="Número OAB" class="col-span-8 rounded-xl px-3 py-2 font-mono text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-                <select id="newProfileUf" class="col-span-4 rounded-xl px-2 py-2 font-display font-extrabold text-xs bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 cursor-pointer"></select>
-              </div>
-              <button id="btnAddProfile" type="button" class="btn-rust w-full py-2.5 rounded-xl font-display font-extrabold text-xs cursor-pointer">
-                + Adicionar Perfil OAB
-              </button>
-            </div>
-
-            <div class="space-y-2">
-              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Perfis Cadastrados</span>
-              <div id="profilesManageList" class="space-y-2"></div>
-            </div>
-          </div>
-
-          <!-- ABA 3: DESTINATÁRIOS WHATSAPP -->
-          <div id="tab-whatsapp" class="hub-panel hidden space-y-3">
-            <div class="neu-well rounded-2xl p-3.5 space-y-2.5">
-              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider text-[#515F4E] dark:text-[#96B59E]">
-                Novo Destinatário WhatsApp
-              </span>
-              <input id="newWaLabel" type="text" placeholder="Nome / Setor (ex: Controladoria Prazos)" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-              <input id="newWaPhone" type="tel" placeholder="+55 13 99999-9999" class="w-full rounded-xl px-3 py-2 font-mono text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E2F42] border border-[#1E2F42]/15 focus:outline-none" />
-              <button id="btnAddWhatsapp" type="button" class="tile-sage !rounded-xl w-full py-2.5 font-display font-extrabold text-xs cursor-pointer">
-                + Cadastrar Número
-              </button>
-            </div>
-
-            <div class="space-y-2">
-              <span class="block text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Destinatários Ativos para Envio</span>
-              <div id="whatsappRecipientsList" class="space-y-2"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- =====================================================================
-         MODAL: DISPARO ASSISTIDO DE WHATSAPP
-         ===================================================================== -->
-    <div id="modalWhatsappDispatch" class="hidden fixed inset-0 z-50 bg-[#1E2F42]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bento-card w-full sm:max-w-[440px] max-h-[88vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
-        <div class="px-5 pt-4 pb-3 border-b border-[#1E2F42]/10 dark:border-white/10 flex items-center justify-between">
-          <div>
-            <h3 id="dispatchModalTitle" class="font-display font-extrabold text-base">Enviar para WhatsApp</h3>
-            <p class="text-[11px] opacity-70">Toque no destinatário para abrir a mensagem pronta</p>
-          </div>
-          <button type="button" class="close-modal neu-well p-2 rounded-xl opacity-80 hover:opacity-100 cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="p-5 overflow-y-auto clean-scroll space-y-4">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-display font-extrabold uppercase tracking-wider opacity-70">Prévia da Mensagem</span>
-              <button id="btnCopyDispatchPreview" type="button" class="text-[10px] font-display font-bold text-[#9C5438] dark:text-[#E29A76] hover:underline cursor-pointer">
-                Copiar Texto
-              </button>
-            </div>
-            <div id="dispatchMessagePreview" class="neu-well rounded-2xl p-3 text-[11px] leading-relaxed max-h-36 overflow-y-auto clean-scroll whitespace-pre-line font-sans"></div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-display font-extrabold uppercase tracking-wider opacity-75">Destinatários Ativos</span>
-              <button type="button" data-open-tab="tab-whatsapp" class="quick-tab-trigger text-[10px] font-display font-bold text-[#515F4E] dark:text-[#96B59E] hover:underline cursor-pointer">
-                + Editar Números
-              </button>
-            </div>
-            <div id="dispatchRecipientsButtons" class="space-y-2"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- =====================================================================
-         MODAL: INSTRUÇÕES DE INSTALAÇÃO NO CELULAR (PWA)
-         ===================================================================== -->
-    <div id="modalInstall" class="hidden fixed inset-0 z-50 bg-[#1E2F42]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bento-card w-full sm:max-w-[420px] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
-        <div class="flex items-center justify-between pb-3 border-b border-[#1E2F42]/10 dark:border-white/10">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl pill-navy flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-display font-extrabold text-sm">Instalar App no Celular</h3>
-              <p class="text-[11px] opacity-70">Adicione à tela inicial como app nativo</p>
-            </div>
-          </div>
-          <button type="button" class="close-modal neu-well p-2 rounded-xl opacity-80 hover:opacity-100 cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="space-y-3 text-xs">
-          <div class="neu-well p-3.5 rounded-2xl space-y-1">
-            <p class="font-display font-extrabold text-[#9C5438] dark:text-[#E29A76]">iPhone (Safari)</p>
-            <p class="opacity-85 leading-relaxed">Toque em <strong>Compartilhar</strong> na barra inferior e escolha <strong>Adicionar à Tela de Início</strong>.</p>
-          </div>
-          <div class="neu-well p-3.5 rounded-2xl space-y-1">
-            <p class="font-display font-extrabold text-[#515F4E] dark:text-[#96B59E]">Android (Chrome)</p>
-            <p class="opacity-85 leading-relaxed">Toque no menu <strong>(⋮)</strong> no canto superior direito e selecione <strong>Instalar aplicativo</strong>.</p>
-          </div>
-        </div>
-
-        <button type="button" class="close-modal btn-rust w-full py-2.5 rounded-xl font-display font-extrabold text-xs cursor-pointer">
-          Concluir
-        </button>
-      </div>
-    </div>
-
-    <!-- Toast Flutuante -->
-    <div id="toastBox" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 bg-[#1E2F42] text-[#FAF6EE] text-xs font-display font-bold px-4 py-2.5 rounded-full shadow-xl border border-[#B06841]/50 flex items-center gap-2 whitespace-nowrap">
-      <span class="w-2 h-2 rounded-full bg-[#B06841]"></span>
-      <span id="toastMessage">Salvo!</span>
-    </div>
-
   </div>
 
-  <!-- =======================================================================
-       LÓGICA JAVASCRIPT: DJEN + IA MULTI-PROVEDOR + RADAR DE PRAZOS + WHATSAPP
-       ======================================================================= -->
+  <!-- Modal Setup Multi-Usuário -->
+  <div class="modal-backdrop" id="modalSetup">
+    <div class="modal">
+      <div class="card-header" style="margin-bottom:0;">
+        <div class="card-title">⚙️ Central de Configuração</div>
+        <button class="icon-btn" id="btnCloseSetup">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabProfiles">1. Perfis OAB</button>
+        <button class="tab-btn" data-tab="tabAi">2. Motor IA</button>
+        <button class="tab-btn" data-tab="tabWa">3. WhatsApp</button>
+      </div>
+
+      <!-- Tab 1: Perfis OAB -->
+      <div class="tab-panel active" id="tabProfiles">
+        <div class="field">
+          <label>Nome do Advogado(a)</label>
+          <input type="text" id="newProfileName" class="input" placeholder="Ex: Dra. Daniela Baddini" />
+        </div>
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 7;">
+            <label>Número OAB</label>
+            <input type="text" id="newProfileOab" class="input" placeholder="Ex: 180166" />
+          </div>
+          <div class="field" style="grid-column: span 5;">
+            <label>Seccional (UF)</label>
+            <select id="newProfileUf">
+              <option value="SP" selected>SP</option><option value="RJ">RJ</option><option value="MG">MG</option>
+              <option value="RS">RS</option><option value="PR">PR</option><option value="SC">SC</option>
+              <option value="BA">BA</option><option value="DF">DF</option><option value="GO">GO</option>
+              <option value="PE">PE</option><option value="CE">CE</option><option value="ES">ES</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-navy" id="btnAddProfile">+ Adicionar Perfil OAB</button>
+        <div id="profilesListModal" style="display:flex; flex-direction:column; gap:8px; margin-top:6px;"></div>
+      </div>
+
+      <!-- Tab 2: Motor IA -->
+      <div class="tab-panel" id="tabAi">
+        <div class="field">
+          <label>Provedor de Inteligência Artificial</label>
+          <select id="aiProvider">
+            <option value="local">Resumo Jurídico Local (Gratuito / Sem Chave)</option>
+            <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+            <option value="openai">OpenAI (gpt-4o-mini)</option>
+            <option value="groq">Groq (llama-3.3-70b-versatile)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Chave de API (API Key)</label>
+          <input type="password" id="aiApiKey" class="input" placeholder="Cole sua API Key aqui..." />
+        </div>
+        <button class="btn btn-rust" id="btnSaveAi">Salvar Configuração de IA</button>
+      </div>
+
+      <!-- Tab 3: WhatsApp -->
+      <div class="tab-panel" id="tabWa">
+        <div class="field">
+          <label>Nome do Destinatário</label>
+          <input type="text" id="waName" class="input" placeholder="Ex: Meu WhatsApp / Sócia" />
+        </div>
+        <div class="field">
+          <label>Telefone com DDI e DDD (somente números)</label>
+          <input type="tel" id="waPhone" class="input" placeholder="Ex: 5513999999999" />
+        </div>
+        <button class="btn btn-wa" id="btnAddWa">+ Adicionar Destinatário</button>
+        <div id="waListModal" style="display:flex; flex-direction:column; gap:8px; margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
-    (function () {
-      'use strict';
+    const WORKER_URL = 'https://djen-monitor.danibaddiniadv.workers.dev/';
+    const STORAGE_KEY = 'djen_hub_v2';
 
-      const ESTADOS_BR = [
-        'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO',
-        'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI',
-        'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'
-      ];
+    const defaultState = {
+      darkMode: false,
+      profiles: [],
+      activeProfileId: null,
+      aiProvider: 'local',
+      aiApiKey: '',
+      waRecipients: [],
+      deadlines: [],
+      publications: []
+    };
 
-      const AI_PROVIDERS = {
-        gemini: {
-          label: 'Google Gemini',
-          models: ['gemini-3.7-flash', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-pro'],
-          help: 'Obtenha sua chave gratuita ou paga em <strong>aistudio.google.com/apikey</strong> (começa com <code>AIza...</code>).'
-        },
-        openai: {
-          label: 'OpenAI',
-          models: ['gpt-4o-mini', 'gpt-4o'],
-          help: 'Gere sua chave em <strong>platform.openai.com/api-keys</strong> (começa com <code>sk-...</code>).'
-        },
-        anthropic: {
-          label: 'Anthropic Claude',
-          models: ['claude-3-5-haiku-latest', 'claude-3-7-sonnet-latest'],
-          help: 'Crie sua chave em <strong>console.anthropic.com/settings/keys</strong> (começa com <code>sk-ant-...</code>).'
-        },
-        groq: {
-          label: 'Groq Cloud',
-          models: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
-          help: 'Crie sua chave gratuita em <strong>console.groq.com/keys</strong> (começa com <code>gsk_...</code>).'
-        },
-        custom: {
-          label: 'Custom API',
-          models: ['custom-model'],
-          help: 'Compatível com OpenRouter, DeepSeek ou servidores <code>/v1/chat/completions</code>.'
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    // Datas iniciais (últimos 7 dias)
+    function initDates() {
+      const today = new Date();
+      const past = new Date();
+      past.setDate(today.getDate() - 7);
+      document.getElementById('inputDateEnd').value = today.toISOString().split('T')[0];
+      document.getElementById('inputDateStart').value = past.toISOString().split('T')[0];
+    }
+
+    // Tema Escuro
+    function applyTheme() {
+      document.body.classList.toggle('dark-mode', !!state.darkMode);
+    }
+
+    document.getElementById('btnDarkMode').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+    });
+
+    // Modal Setup
+    const modal = document.getElementById('modalSetup');
+    document.getElementById('btnOpenSetup').addEventListener('click', () => {
+      renderModalLists();
+      modal.classList.add('open');
+    });
+    document.getElementById('btnCloseSetup').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Perfis OAB
+    function renderProfiles() {
+      const bar = document.getElementById('profileBar');
+      const headerName = document.getElementById('headerLawyerName');
+      bar.innerHTML = '';
+
+      if (!state.profiles.length) {
+        bar.innerHTML = '<span style="font-size:12px; color:var(--text-muted);">Nenhum perfil salvo. Clique em <strong>⚙️ Setup</strong> para cadastrar sua OAB.</span>';
+        headerName.textContent = 'Configure sua OAB em Setup';
+        return;
+      }
+
+      state.profiles.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'profile-pill' + (p.id === state.activeProfileId ? ' active' : '');
+        btn.textContent = `${p.name} • OAB/${p.uf} ${p.oab}`;
+        btn.onclick = () => selectProfile(p.id);
+        bar.appendChild(btn);
+
+        if (p.id === state.activeProfileId) {
+          headerName.textContent = `${p.name} • OAB/${p.uf} ${p.oab}`;
+          document.getElementById('inputOab').value = p.oab;
+          document.getElementById('inputUf').value = p.uf;
         }
-      };
+      });
+    }
 
-      const STORAGE_KEYS = {
-        THEME: 'djen_v4_theme',
-        PROFILES: 'djen_v4_profiles',
-        ACTIVE_PROFILE: 'djen_v4_active_profile',
-        AI_CONFIG: 'djen_v4_ai_config',
-        WHATSAPP_LIST: 'djen_v4_whatsapp_list',
-        DEADLINE_ALERTS: 'djen_v4_deadline_alerts',
-        ALERT_PREFS: 'djen_v4_alert_prefs'
-      };
+    function selectProfile(id) {
+      state.activeProfileId = id;
+      saveState();
+      renderProfiles();
+    }
 
-      // Estado em Memória
-      let profiles = [];
-      let activeProfileId = null;
-      let aiConfig = {
-        provider: 'gemini',
-        model: 'gemini-3.7-flash',
-        apiKey: '',
-        customEndpoint: '',
-        customModelName: ''
-      };
-      let whatsappContacts = [];
-      let deadlineAlerts = [];
-      let alertPrefs = { leadDays: 2, soundEnabled: true };
-      let currentPublications = [];
-      let activeFilter = 'all';
-      let currentDispatchText = '';
+    document.getElementById('btnAddProfile').addEventListener('click', () => {
+      const name = document.getElementById('newProfileName').value.trim() || 'Advogado(a)';
+      const oab = document.getElementById('newProfileOab').value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+      const uf = document.getElementById('newProfileUf').value;
 
-      // Elementos DOM
-      const htmlEl = document.documentElement;
-      const inputOab = document.getElementById('inputOab');
-      const selectUf = document.getElementById('selectUf');
-      const inputDataInicio = document.getElementById('inputDataInicio');
-      const inputDataFim = document.getElementById('inputDataFim');
-      const searchForm = document.getElementById('searchForm');
-      const btnSubmit = document.getElementById('btnSubmit');
-
-      // =====================================================================
-      // INICIALIZAÇÃO
-      // =====================================================================
-      function init() {
-        populateStatesDropdowns();
-        loadStateFromStorage();
-        setDefaultDates(7);
-        renderSavedProfilesBar();
-        renderProfilesManageList();
-        syncAiFormUI();
-        renderWhatsappList();
-        renderDeadlineRadar();
-        updateDashboardIndicators();
-        bindAllEvents();
-
-        // Carrega demonstração inicial imediata para visualização completa
-        loadInitialDemoView();
+      if (!oab) {
+        showToast('Digite o número da OAB.');
+        return;
       }
 
-      function populateStatesDropdowns() {
-        const optionsHtml = ESTADOS_BR.map(uf =>
-          `<option value="${uf}" ${uf === 'SP' ? 'selected' : ''}>${uf}</option>`
-        ).join('');
-        selectUf.innerHTML = optionsHtml;
-        document.getElementById('newProfileUf').innerHTML = optionsHtml;
+      const id = 'p' + Date.now();
+      state.profiles.push({ id, name, oab, uf });
+      state.activeProfileId = id;
+      document.getElementById('newProfileName').value = '';
+      document.getElementById('newProfileOab').value = '';
+      saveState();
+      renderProfiles();
+      renderModalLists();
+      showToast(`Perfil ${name} (${oab}/${uf}) cadastrado!`);
+    });
+
+    function removeProfile(id) {
+      state.profiles = state.profiles.filter(p => p.id !== id);
+      if (state.activeProfileId === id) {
+        state.activeProfileId = state.profiles[0]?.id || null;
+      }
+      saveState();
+      renderProfiles();
+      renderModalLists();
+    }
+
+    // IA Config
+    document.getElementById('btnSaveAi').addEventListener('click', () => {
+      state.aiProvider = document.getElementById('aiProvider').value;
+      state.aiApiKey = document.getElementById('aiApiKey').value.trim();
+      saveState();
+      updateAiBadge();
+      showToast('Configuração de IA salva!');
+    });
+
+    function updateAiBadge() {
+      const badge = document.getElementById('aiStatusBadge');
+      document.getElementById('aiProvider').value = state.aiProvider;
+      document.getElementById('aiApiKey').value = state.aiApiKey;
+      if (state.aiProvider === 'local' || !state.aiApiKey) {
+        badge.textContent = 'IA: Resumo Local';
+      } else {
+        badge.textContent = `IA: ${state.aiProvider.toUpperCase()} Ativa`;
+      }
+    }
+
+    // WhatsApp Recipients
+    document.getElementById('btnAddWa').addEventListener('click', () => {
+      const name = document.getElementById('waName').value.trim() || 'Contato';
+      const phone = document.getElementById('waPhone').value.replace(/\D/g, '');
+      if (phone.length < 10) {
+        showToast('Informe DDI + DDD + Número (ex: 5513999999999).');
+        return;
+      }
+      state.waRecipients.push({ id: 'w' + Date.now(), name, phone });
+      document.getElementById('waName').value = '';
+      document.getElementById('waPhone').value = '';
+      saveState();
+      renderModalLists();
+      showToast('Destinatário WhatsApp adicionado!');
+    });
+
+    function removeWa(id) {
+      state.waRecipients = state.waRecipients.filter(w => w.id !== id);
+      saveState();
+      renderModalLists();
+    }
+
+    function renderModalLists() {
+      const pList = document.getElementById('profilesListModal');
+      pList.innerHTML = state.profiles.map(p => `
+        <div class="list-row">
+          <span><strong>${p.name}</strong> • OAB/${p.uf} ${p.oab}</span>
+          <button class="btn btn-ghost btn-sm" onclick="removeProfile('${p.id}')">Excluir</button>
+        </div>
+      `).join('');
+
+      const wList = document.getElementById('waListModal');
+      wList.innerHTML = state.waRecipients.map(w => `
+        <div class="list-row">
+          <span><strong>${w.name}</strong> • +${w.phone}</span>
+          <button class="btn btn-ghost btn-sm" onclick="removeWa('${w.id}')">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    // Análise Jurídica (Local ou API Externa)
+    async function analyzePublication(texto, tipo) {
+      const clean = (texto || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      const lower = clean.toLowerCase();
+
+      // Análise heurística local rápida
+      let ato = tipo || 'Intimação Judicial';
+      let providencia = 'Manifestação nos autos / Ciência da decisão';
+      let dias = 15;
+
+      if (lower.includes('sentença') || lower.includes('julgo procedente') || lower.includes('julgo improcedente')) {
+        ato = 'Sentença';
+        providencia = 'Apelação (15 dias úteis - art. 1.009 CPC) ou Embargos de Declaração (5 dias úteis - art. 1.022 CPC)';
+        dias = 15;
+      } else if (lower.includes('tutela') || lower.includes('liminar') || lower.includes('interlocutória') || lower.includes('indefiro')) {
+        ato = 'Decisão Interlocutória';
+        providencia = 'Agravo de Instrumento (15 dias úteis - art. 1.015 CPC) ou Embargos de Declaração (5 dias úteis)';
+        dias = 15;
+      } else if (lower.includes('contrarrazões') || lower.includes('contraminuta')) {
+        ato = 'Intimação para Resposta Recursal';
+        providencia = 'Apresentar Contrarrazões / Contraminuta (15 dias úteis)';
+        dias = 15;
+      } else if (lower.includes('manifeste-se') || lower.includes('especifiquem provas') || lower.includes('5 dias') || lower.includes('cinco dias')) {
+        ato = 'Despacho / Intimação para Manifestação';
+        providencia = 'Petição de Manifestação / Especificação de Provas (5 dias úteis)';
+        dias = 5;
       }
 
-      function loadStateFromStorage() {
-        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
-        applyTheme(savedTheme);
+      const resumoLocal = clean.length > 260 ? clean.slice(0, 260) + '...' : clean;
 
-        // Perfis OAB
-        try {
-          const rawProfiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILES) || 'null');
-          profiles = (Array.isArray(rawProfiles) && rawProfiles.length > 0)
-            ? rawProfiles
-            : [
-                { id: 'prof-1', name: 'Dr. Titular • Cível', oab: '180166', uf: 'SP' },
-                { id: 'prof-2', name: 'Sócia Trabalhista', oab: '312490', uf: 'SP' }
-              ];
-        } catch (e) {
-          profiles = [{ id: 'prof-1', name: 'Perfil Principal', oab: '180166', uf: 'SP' }];
-        }
-        saveProfiles();
-
-        activeProfileId = localStorage.getItem(STORAGE_KEYS.ACTIVE_PROFILE) || profiles[0].id;
-        const activeProf = profiles.find(p => p.id === activeProfileId) || profiles[0];
-        activeProfileId = activeProf.id;
-        inputOab.value = activeProf.oab;
-        selectUf.value = activeProf.uf;
-
-        // Provedor IA
-        try {
-          const savedAi = JSON.parse(localStorage.getItem(STORAGE_KEYS.AI_CONFIG) || 'null');
-          if (savedAi && savedAi.provider) aiConfig = { ...aiConfig, ...savedAi };
-        } catch (e) {}
-
-        // Destinatários WhatsApp
-        try {
-          const savedWa = JSON.parse(localStorage.getItem(STORAGE_KEYS.WHATSAPP_LIST) || 'null');
-          whatsappContacts = (Array.isArray(savedWa) && savedWa.length > 0)
-            ? savedWa
-            : [
-                { id: 'wa-1', label: 'Meu WhatsApp', phone: '+55 13 99999-0001', active: true },
-                { id: 'wa-2', label: 'Controladoria Prazos', phone: '+55 11 98888-0002', active: true }
-              ];
-        } catch (e) {
-          whatsappContacts = [];
-        }
-        saveWhatsappList();
-
-        // Preferências de Alerta
-        try {
-          const savedPrefs = JSON.parse(localStorage.getItem(STORAGE_KEYS.ALERT_PREFS) || 'null');
-          if (savedPrefs) alertPrefs = { ...alertPrefs, ...savedPrefs };
-        } catch (e) {}
-
-        document.getElementById('selectAlertLeadDays').value = String(alertPrefs.leadDays);
-        updateAlertSoundButtonUI();
-
-        // Alertas de Prazos Salvos no Radar
-        try {
-          const savedAlerts = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEADLINE_ALERTS) || 'null');
-          if (Array.isArray(savedAlerts)) {
-            deadlineAlerts = savedAlerts;
-          } else {
-            // Pré-popula 1 alerta exemplo no Radar
-            const sampleDue = addBusinessDaysISO(formatDateISO(new Date()), 3);
-            deadlineAlerts = [
-              {
-                id: 'al-demo-1',
-                processo: '1048291-44.2024.8.26.0100',
-                tribunal: 'TJSP',
-                descricao: 'Contrarrazões de Apelação (15 dias úteis)',
-                providenciasCabiveis: 'Protocolar Contrarrazões de Apelação refutando o mérito recursal. Recurso aplicável: Contrarrazões (Art. 1.010, § 1º, CPC) — Prazo: 15 dias úteis.',
-                dueDateISO: sampleDue,
-                leadDays: alertPrefs.leadDays
-              }
-            ];
-            saveDeadlineAlerts();
-          }
-        } catch (e) {
-          deadlineAlerts = [];
-        }
+      if (state.aiProvider === 'local' || !state.aiApiKey) {
+        return { ato, resumo: resumoLocal, providencia, dias };
       }
 
-      // =====================================================================
-      // UTILITÁRIOS DE DATA E DIAS ÚTEIS
-      // =====================================================================
-      function formatDateISO(dateObj) {
-        const y = dateObj.getFullYear();
-        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-        const d = String(dateObj.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
+      const prompt = `Analise esta intimação judicial brasileira e responda APENAS em JSON válido com as chaves "ato", "resumo", "providencia", "dias" (número inteiro de dias úteis):
+Texto: "${clean.slice(0, 3500)}"`;
 
-      function formatDateBR(isoStr) {
-        if (!isoStr) return '--/--/----';
-        const parts = isoStr.split('T')[0].split('-');
-        if (parts.length !== 3) return isoStr;
-        return `${parts[2]}/${parts[1]}/${parts[0]}`;
-      }
-
-      function addBusinessDaysISO(startISO, businessDays) {
-        const parts = (startISO || formatDateISO(new Date())).split('-').map(Number);
-        const date = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
-        let added = 0;
-        const total = Math.max(0, Number(businessDays) || 0);
-        while (added < total) {
-          date.setDate(date.getDate() + 1);
-          const day = date.getDay();
-          if (day !== 0 && day !== 6) {
-            added++;
-          }
-        }
-        return formatDateISO(date);
-      }
-
-      function getCountdownBadgeText(dueISO) {
-        if (!dueISO) return 'Sem data';
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const parts = dueISO.split('-').map(Number);
-        const due = new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0);
-        const diffDays = Math.round((due - today) / (1000 * 60 * 60 * 24));
-        if (diffDays < 0) return `Vencido há ${Math.abs(diffDays)}d`;
-        if (diffDays === 0) return 'VENCE HOJE';
-        if (diffDays === 1) return 'AMANHÃ';
-        return `Em ${diffDays} dias`;
-      }
-
-      function setDefaultDates(daysBack) {
-        const end = new Date();
-        const start = new Date();
-        start.setDate(end.getDate() - Number(daysBack || 0));
-        inputDataInicio.value = formatDateISO(start);
-        inputDataFim.value = formatDateISO(end);
-      }
-
-      function formatOabNumber(raw) {
-        const digits = String(raw || '').replace(/\D/g, '');
-        return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function showToast(msg) {
-        const box = document.getElementById('toastBox');
-        const label = document.getElementById('toastMessage');
-        if (!box || !label) return;
-        label.textContent = msg;
-        box.classList.remove('hidden');
-        clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
-      }
-
-      // =====================================================================
-      // PERSISTÊNCIA E TEMA (MODO CLARO IVORY / MODO ESCURO NAVY)
-      // =====================================================================
-      function applyTheme(theme) {
-        const isDark = theme === 'dark';
-        htmlEl.classList.toggle('dark', isDark);
-        document.getElementById('iconMoon').classList.toggle('hidden', isDark);
-        document.getElementById('iconSun').classList.toggle('hidden', !isDark);
-        localStorage.setItem(STORAGE_KEYS.THEME, theme);
-      }
-
-      function saveProfiles() {
-        localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(profiles));
-      }
-
-      function saveWhatsappList() {
-        localStorage.setItem(STORAGE_KEYS.WHATSAPP_LIST, JSON.stringify(whatsappContacts));
-      }
-
-      function saveDeadlineAlerts() {
-        localStorage.setItem(STORAGE_KEYS.DEADLINE_ALERTS, JSON.stringify(deadlineAlerts));
-      }
-
-      function saveAlertPrefs() {
-        localStorage.setItem(STORAGE_KEYS.ALERT_PREFS, JSON.stringify(alertPrefs));
-      }
-
-      function updateAlertSoundButtonUI() {
-        const btn = document.getElementById('btnToggleAlertSound');
-        const icon = document.getElementById('alertSoundIcon');
-        const lbl = document.getElementById('alertSoundLabel');
-        if (!btn) return;
-        if (alertPrefs.soundEnabled) {
-          btn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-display font-extrabold bg-[#682527] text-[#FAF6EE] flex items-center gap-1 cursor-pointer transition';
-          icon.textContent = '🔔';
-          lbl.textContent = 'Alertas Ativos';
-        } else {
-          btn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-display font-extrabold neu-well opacity-75 flex items-center gap-1 cursor-pointer transition';
-          icon.textContent = '🔕';
-          lbl.textContent = 'Silenciado';
-        }
-      }
-
-      // =====================================================================
-      // PERFIS OAB, PROVEDORES DE IA & DESTINATÁRIOS WHATSAPP
-      // =====================================================================
-      function renderSavedProfilesBar() {
-        const bar = document.getElementById('savedProfilesBar');
-        bar.innerHTML = profiles.map(p => {
-          const isActive = p.id === activeProfileId;
-          return `
-            <button
-              type="button"
-              data-select-profile="${p.id}"
-              class="shrink-0 px-3 py-1.5 rounded-xl font-display text-[11px] flex items-center gap-1.5 transition cursor-pointer ${
-                isActive
-                  ? 'pill-navy font-extrabold shadow-xs'
-                  : 'neu-well font-bold opacity-80 hover:opacity-100'
-              }"
-            >
-              <span>⚖️ ${escapeHtml(p.name)}</span>
-              <span class="font-mono text-[10px] opacity-80">(${escapeHtml(p.oab)}/${escapeHtml(p.uf)})</span>
-            </button>
-          `;
-        }).join('');
-
-        bar.querySelectorAll('[data-select-profile]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const prof = profiles.find(p => p.id === btn.dataset.selectProfile);
-            if (!prof) return;
-            activeProfileId = prof.id;
-            localStorage.setItem(STORAGE_KEYS.ACTIVE_PROFILE, activeProfileId);
-            inputOab.value = prof.oab;
-            selectUf.value = prof.uf;
-            renderSavedProfilesBar();
-            updateDashboardIndicators();
-            showToast(`Perfil ativo: ${prof.name}`);
-          });
-        });
-      }
-
-      function renderProfilesManageList() {
-        const list = document.getElementById('profilesManageList');
-        list.innerHTML = profiles.map(p => `
-          <div class="neu-well rounded-xl p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-display font-extrabold text-xs truncate">${escapeHtml(p.name)}</p>
-              <p class="font-mono text-[11px] opacity-75">OAB/${escapeHtml(p.uf)} ${escapeHtml(p.oab)}</p>
-            </div>
-            ${profiles.length > 1 ? `
-              <button type="button" data-del-profile="${p.id}" class="px-2.5 py-1 rounded-lg bg-[#682527]/15 text-[#682527] dark:text-[#E28A8C] font-display font-bold text-[10px] cursor-pointer">
-                Remover
-              </button>
-            ` : '<span class="text-[10px] opacity-50 font-display font-bold">Principal</span>'}
-          </div>
-        `).join('');
-
-        list.querySelectorAll('[data-del-profile]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            profiles = profiles.filter(p => p.id !== btn.dataset.delProfile);
-            if (activeProfileId === btn.dataset.delProfile) {
-              activeProfileId = profiles[0].id;
-              inputOab.value = profiles[0].oab;
-              selectUf.value = profiles[0].uf;
-            }
-            saveProfiles();
-            renderSavedProfilesBar();
-            renderProfilesManageList();
-            updateDashboardIndicators();
-            showToast('Perfil removido');
-          });
-        });
-      }
-
-      function syncAiFormUI() {
-        const provSel = document.getElementById('selectAiProvider');
-        const modelSel = document.getElementById('selectAiModel');
-        const keyInp = document.getElementById('inputAiApiKey');
-        const customWrap = document.getElementById('customEndpointWrapper');
-        const helpBox = document.getElementById('providerHelpBox');
-
-        provSel.value = aiConfig.provider;
-        const meta = AI_PROVIDERS[aiConfig.provider] || AI_PROVIDERS.gemini;
-        modelSel.innerHTML = meta.models.map(m =>
-          `<option value="${m}" ${m === aiConfig.model ? 'selected' : ''}>${m}</option>`
-        ).join('');
-
-        customWrap.classList.toggle('hidden', aiConfig.provider !== 'custom');
-        document.getElementById('inputCustomEndpoint').value = aiConfig.customEndpoint || '';
-        document.getElementById('inputCustomModelName').value = aiConfig.customModelName || '';
-        keyInp.value = aiConfig.apiKey || '';
-        helpBox.innerHTML = meta.help;
-      }
-
-      function renderWhatsappList() {
-        const list = document.getElementById('whatsappRecipientsList');
-        list.innerHTML = whatsappContacts.map(c => `
-          <div class="neu-well rounded-xl p-3 flex items-center justify-between gap-2">
-            <label class="flex items-center gap-2.5 min-w-0 cursor-pointer">
-              <input type="checkbox" data-toggle-wa="${c.id}" ${c.active ? 'checked' : ''} class="accent-[#515F4E] w-4 h-4 rounded" />
-              <div class="min-w-0">
-                <p class="font-display font-extrabold text-xs truncate">${escapeHtml(c.label)}</p>
-                <p class="font-mono text-[11px] opacity-75 truncate">${escapeHtml(c.phone)}</p>
-              </div>
-            </label>
-            <button type="button" data-del-wa="${c.id}" class="px-2.5 py-1 rounded-lg bg-[#682527]/15 text-[#682527] dark:text-[#E28A8C] font-display font-bold text-[10px] cursor-pointer">
-              Excluir
-            </button>
-          </div>
-        `).join('');
-
-        list.querySelectorAll('[data-toggle-wa]').forEach(chk => {
-          chk.addEventListener('change', () => {
-            const target = whatsappContacts.find(c => c.id === chk.dataset.toggleWa);
-            if (target) target.active = chk.checked;
-            saveWhatsappList();
-            updateDashboardIndicators();
-          });
-        });
-
-        list.querySelectorAll('[data-del-wa]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            whatsappContacts = whatsappContacts.filter(c => c.id !== btn.dataset.delWa);
-            saveWhatsappList();
-            renderWhatsappList();
-            updateDashboardIndicators();
-            showToast('Contato removido');
-          });
-        });
-      }
-
-      function updateDashboardIndicators() {
-        const activeProf = profiles.find(p => p.id === activeProfileId);
-        const headerLawyerEl = document.getElementById('headerLawyerName');
-        if (headerLawyerEl) {
-          headerLawyerEl.textContent = activeProf
-            ? `${activeProf.name} • OAB/${activeProf.uf} ${activeProf.oab}`
-            : `OAB/${selectUf.value} ${inputOab.value}`;
-        }
-
-        const meta = AI_PROVIDERS[aiConfig.provider] || AI_PROVIDERS.gemini;
-        document.getElementById('badgeProviderName').textContent = meta.label.replace('Google ', '').replace(' Cloud', '');
-        document.getElementById('badgeModelName').textContent = aiConfig.provider === 'custom'
-          ? (aiConfig.customModelName || 'custom-model')
-          : aiConfig.model;
-
-        const keyStatus = document.getElementById('badgeKeyStatus');
-        if (aiConfig.apiKey && aiConfig.apiKey.trim().length > 8) {
-          keyStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#515F4E] inline-block dot-live"></span><span>Chave API Conectada</span>`;
-        } else {
-          keyStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#B06841] inline-block dot-live"></span><span>Modo Demonstração</span>`;
-        }
-
-        const activeWa = whatsappContacts.filter(c => c.active);
-        document.getElementById('statWhatsappCount').textContent = String(activeWa.length);
-        document.getElementById('batchCountBadge').textContent = String(activeWa.length);
-        document.getElementById('statWhatsappPreview').textContent = activeWa.length > 0
-          ? activeWa.map(c => c.label).join(', ')
-          : 'Nenhum número ativo';
-      }
-
-      // =====================================================================
-      // RADAR DE PRAZOS MONITORADOS
-      // =====================================================================
-      function renderDeadlineRadar() {
-        const listEl = document.getElementById('deadlineRadarList');
-        const badgeEl = document.getElementById('radarCountBadge');
-
-        deadlineAlerts.sort((a, b) => (a.dueDateISO || '').localeCompare(b.dueDateISO || ''));
-        badgeEl.textContent = `${deadlineAlerts.length} ativo${deadlineAlerts.length === 1 ? '' : 's'}`;
-
-        if (deadlineAlerts.length === 0) {
-          listEl.innerHTML = `
-            <div class="rounded-2xl bg-black/15 border border-white/10 p-3 text-center text-[11px] text-[#FAF6EE]/80">
-              Nenhum prazo ativo no radar. Clique em <strong>"🔔 Ativar Alerta"</strong> em qualquer publicação abaixo.
-            </div>
-          `;
-          return;
-        }
-
-        listEl.innerHTML = deadlineAlerts.map(item => {
-          const countdown = getCountdownBadgeText(item.dueDateISO);
-          const providenciaTexto = item.providenciasCabiveis || item.descricao || '';
-          return `
-            <div class="rounded-2xl bg-black/20 border border-white/15 p-3 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="px-2 py-0.5 rounded-md bg-[#FAF6EE] text-[#682527] font-display font-extrabold text-[9px] uppercase tracking-wider shrink-0">
-                    ${countdown}
-                  </span>
-                  <span class="font-mono font-bold text-[11px] text-[#FAF6EE] truncate">
-                    ${escapeHtml(item.processo)}
-                  </span>
-                </div>
-
-                <div class="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    data-edit-alert="${item.id}"
-                    title="Editar Providências e Recursos"
-                    class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-display font-bold text-[#FAF6EE] cursor-pointer"
-                  >
-                    Editar
-                  </button>
-                  <button
-                    type="button"
-                    data-remove-alert="${item.id}"
-                    title="Concluir / Remover alerta"
-                    class="px-2 py-1 rounded-lg bg-[#FAF6EE] text-[#682527] hover:brightness-95 text-[10px] font-display font-extrabold cursor-pointer"
-                  >
-                    Concluir
-                  </button>
-                </div>
-              </div>
-
-              <div class="text-[11px] text-[#FAF6EE]/95 leading-snug">
-                <span class="font-display font-bold text-[#FAF6EE]/75 uppercase text-[9px] tracking-wider block">
-                  Providências Cabíveis &amp; Recursos (Fatal: ${formatDateBR(item.dueDateISO)})
-                </span>
-                <p id="radar-text-${item.id}" class="mt-0.5">${escapeHtml(providenciaTexto)}</p>
-              </div>
-
-              <!-- Editor rápido inline no Radar -->
-              <div id="radar-edit-box-${item.id}" class="hidden space-y-1.5 pt-1">
-                <textarea
-                  id="radar-textarea-${item.id}"
-                  rows="2"
-                  class="w-full rounded-xl p-2 text-[11px] bg-black/30 text-[#FAF6EE] border border-white/25 focus:outline-none"
-                >${escapeHtml(providenciaTexto)}</textarea>
-                <div class="flex justify-end gap-1.5">
-                  <button
-                    type="button"
-                    data-save-alert-edit="${item.id}"
-                    class="px-3 py-1 rounded-lg bg-[#515F4E] text-[#FAF6EE] font-display font-extrabold text-[10px] cursor-pointer"
-                  >
-                    Salvar Providência
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        listEl.querySelectorAll('[data-edit-alert]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const box = document.getElementById(`radar-edit-box-${btn.dataset.editAlert}`);
-            if (box) box.classList.toggle('hidden');
-          });
-        });
-
-        listEl.querySelectorAll('[data-save-alert-edit]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const id = btn.dataset.saveAlertEdit;
-            const ta = document.getElementById(`radar-textarea-${id}`);
-            const target = deadlineAlerts.find(a => a.id === id);
-            if (target && ta) {
-              target.providenciasCabiveis = ta.value.trim();
-              target.descricao = target.providenciasCabiveis;
-              saveDeadlineAlerts();
-              renderDeadlineRadar();
-              showToast('Providência atualizada no Radar!');
-            }
-          });
-        });
-
-        listEl.querySelectorAll('[data-remove-alert]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            deadlineAlerts = deadlineAlerts.filter(a => a.id !== btn.dataset.removeAlert);
-            saveDeadlineAlerts();
-            renderDeadlineRadar();
-            showToast('Prazo concluído e removido do Radar!');
-          });
-        });
-      }      
-
-      function triggerBrowserNotification(alertEntry) {
-        if (!alertPrefs.soundEnabled) return;
-        if ('Notification' in window && Notification.permission === 'granted') {
-          try {
-            new Notification(`⏳ Alerta DJEN • ${alertEntry.tribunal}`, {
-              body: `Proc. ${alertEntry.processo} — Fatal: ${formatDateBR(alertEntry.dueDateISO)} | ${alertEntry.providenciasCabiveis || alertEntry.descricao}`
-            });
-          } catch (e) {}
-        }
-      }
-
-      function downloadCalendarICS({ processo, tribunal, descricao, providenciasCabiveis, dueDateISO }) {
-        if (!dueDateISO) {
-          showToast('Selecione uma data fatal para agendar');
-          return;
-        }
-        const cleanDate = dueDateISO.replace(/-/g, '');
-        const leadDays = Number(document.getElementById('selectAlertLeadDays').value || 2);
-        const detalhes = (providenciasCabiveis || descricao || '').replace(/\r?\n/g, ' | ');
-        const icsContent = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//DJEN Monitor//Hub Juridico//PT-BR',
-          'BEGIN:VEVENT',
-          `UID:djen-${cleanDate}-${processo.replace(/\D/g, '')}@djenmonitor`,
-          `DTSTAMP:${cleanDate}T090000Z`,
-          `DTSTART;VALUE=DATE:${cleanDate}`,
-          `SUMMARY:PRAZO FATAL (${tribunal}) - Proc. ${processo}`,
-          `DESCRIPTION:Providencias Cabiveis & Recursos: ${detalhes} | Lembrete configurado para ${leadDays} dia(s) antes.`,
-          'BEGIN:VALARM',
-          'ACTION:DISPLAY',
-          `DESCRIPTION:Prazo Processual DJEN - ${processo} (${detalhes.slice(0, 80)})`,
-          `TRIGGER:-P${leadDays}D`,
-          'END:VALARM',
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-
-        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Prazo-DJEN-${processo.replace(/[^\d]/g, '')}.ics`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Arquivo de agenda (.ics) baixado!');
-      }
-
-      // =====================================================================
-      // CHAMADA À IA MULTI-PROVEDOR & CONSULTA AO DJEN (CNJ)
-      // =====================================================================
-      async function callSelectedAIProvider(prompt, cfg) {
-        const key = (cfg.apiKey || '').trim();
-        if (!key) throw new Error('Chave API não informada');
-
-        if (cfg.provider === 'gemini') {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent?key=${encodeURIComponent(key)}`;
-          const res = await fetch(url, {
+      try {
+        if (state.aiProvider === 'gemini') {
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${state.aiApiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
           });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error?.message || `Erro HTTP ${res.status}`);
-          return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        }
-
-        if (cfg.provider === 'anthropic') {
-          const res = await fetch('https://api.anthropic.com/v1/messages', {
+          const j = await r.json();
+          const rawText = j.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+          if (jsonMatch) return { ...{ ato, resumo: resumoLocal, providencia, dias }, ...JSON.parse(jsonMatch[0]) };
+        } else if (state.aiProvider === 'openai' || state.aiProvider === 'groq') {
+          const endpoint = state.aiProvider === 'openai'
+            ? 'https://api.openai.com/v1/chat/completions'
+            : 'https://api.groq.com/openai/v1/chat/completions';
+          const model = state.aiProvider === 'openai' ? 'gpt-4o-mini' : 'llama-3.3-70b-versatile';
+          const r = await fetch(endpoint, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-api-key': key,
-              'anthropic-version': '2023-06-01',
-              'anthropic-dangerous-direct-browser-access': 'true'
-            },
-            body: JSON.stringify({
-              model: cfg.model,
-              max_tokens: 2048,
-              messages: [{ role: 'user', content: prompt }]
-            })
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.aiApiKey}` },
+            body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], temperature: 0.2 })
           });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error?.message || `Erro HTTP ${res.status}`);
-          return data.content?.[0]?.text || '';
+          const j = await r.json();
+          const rawText = j.choices?.[0]?.message?.content || '';
+          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+          if (jsonMatch) return { ...{ ato, resumo: resumoLocal, providencia, dias }, ...JSON.parse(jsonMatch[0]) };
         }
+      } catch (err) {
+        console.warn('Fallback para análise local:', err);
+      }
 
-        const endpoint = cfg.provider === 'groq'
-          ? 'https://api.groq.com/openai/v1/chat/completions'
-          : cfg.provider === 'custom'
-            ? (cfg.customEndpoint || '').trim()
-            : 'https://api.openai.com/v1/chat/completions';
+      return { ato, resumo: resumoLocal, providencia, dias };
+    }
 
-        const modelName = cfg.provider === 'custom'
-          ? (cfg.customModelName || 'custom-model').trim()
-          : cfg.model;
+    // Cálculo de Dias Úteis
+    function addBusinessDays(dateStr, days) {
+      const base = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
+      let added = 0;
+      const cur = new Date(base);
+      while (added < days) {
+        cur.setDate(cur.getDate() + 1);
+        const day = cur.getDay();
+        if (day !== 0 && day !== 6) added++;
+      }
+      return cur.toISOString().split('T')[0];
+    }
 
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${key}`
-          },
-          body: JSON.stringify({
-            model: modelName,
-            temperature: 0.2,
-            messages: [{ role: 'user', content: prompt }]
-          })
-        });
+    // Consulta DJEN via Worker Brasil
+    document.getElementById('btnSearch').addEventListener('click', async () => {
+      const oab = document.getElementById('inputOab').value.trim().replace(/\D/g, '');
+      const uf = document.getElementById('inputUf').value;
+      const dtIni = document.getElementById('inputDateStart').value;
+      const dtFim = document.getElementById('inputDateEnd').value;
+
+      if (!oab) {
+        showToast('Informe o número da OAB para consultar.');
+        return;
+      }
+
+      const btn = document.getElementById('btnSearch');
+      const banner = document.getElementById('demoBanner');
+      btn.disabled = true;
+      btn.textContent = '⏳ Consultando CNJ...';
+      banner.style.display = 'none';
+
+      const params = new URLSearchParams({ numeroOab: oab, ufOab: uf, itensPorPagina: '25' });
+      if (dtIni) params.append('dataDisponibilizacaoInicio', dtIni);
+      if (dtFim) params.append('dataDisponibilizacaoFim', dtFim);
+
+      try {
+        const res = await fetch(`${WORKER_URL}?${params.toString()}`);
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || `Erro HTTP ${res.status}`);
-        return data.choices?.[0]?.message?.content || '';
-      }
 
-      async function summarizeWithConfiguredAI(items) {
-        const compactItems = items.map((item, idx) => ({
-          id: idx,
-          tribunal: item.siglaTribunal || 'DJEN',
-          processo: item.numeroprocessocommascara || item.numero_processo || 'Não informado',
-          texto: (item.texto || '').slice(0, 3000)
-        }));
-
-        const prompt = `Você é um advogado sênior especialista em Direito Processual Brasileiro (CPC, CLT, CPP e Juizados).
-Analise as publicações do DJEN abaixo e retorne APENAS um array JSON válido (sem markdown) com objetos contendo:
-- "id" (número)
-- "partes" (string)
-- "ato" (string: natureza da decisão/despacho)
-- "providencia" (string: ação prática recomendada)
-- "recursosCabiveis" (string: indicação detalhada dos recursos ou manifestações cabíveis com artigo de lei e prazo de interposição, ex: "Embargos de Declaração (5 dias úteis - art. 1.023 CPC) ou Agravo de Instrumento (15 dias úteis - art. 1.015 CPC)")
-- "prazo" (string: resumo do prazo, ex: "15 dias úteis")
-- "diasUteis" (número inteiro, 0 se não houver prazo)
-- "temPrazo" (boolean)
-
-Publicações:
-${JSON.stringify(compactItems)}`;
-
-        const rawReply = await callSelectedAIProvider(prompt, aiConfig);
-        const cleaned = rawReply.replace(/```json/gi, '').replace(/```/g, '').trim();
-        const parsed = JSON.parse(cleaned);
-
-        return items.map((item, idx) => {
-          const ai = parsed.find(s => s.id === idx) || parsed[idx] || {};
-          const pubDateISO = (item.data_disponibilizacao || formatDateISO(new Date())).split('T')[0];
-          const diasUteis = Number(ai.diasUteis) || 15;
-          const temPrazo = typeof ai.temPrazo === 'boolean' ? ai.temPrazo : true;
-          const providenciaBase = ai.providencia || 'Analisar teor integral e protocolar manifestação';
-          const recursosBase = ai.recursosCabiveis || (temPrazo ? 'Manifestação / Embargos de Declaração (5 dias úteis - Art. 1.023 CPC)' : 'Ciência (sem necessidade de recurso)');
-
-          return {
-            id: idx + 1,
-            tribunal: item.siglaTribunal || 'TJSP',
-            orgao: item.nomeOrgao || 'Vara Judicial',
-            pubDateISO,
-            dataDisponibilizacao: formatDateBR(pubDateISO),
-            processo: item.numeroprocessocommascara || item.numero_processo || '0000000-00.0000.8.26.0000',
-            textoIntegral: item.texto || '',
-            diasPrazo: temPrazo ? diasUteis : 0,
-            dueDateISO: temPrazo ? addBusinessDaysISO(pubDateISO, diasUteis) : '',
-            providenciasCabiveis: `${providenciaBase}. Recurso/Medida: ${recursosBase}`,
-            resumo: {
-              partes: ai.partes || 'Não especificado',
-              ato: ai.ato || 'Publicação oficial DJEN',
-              providencia: providenciaBase,
-              recursosCabiveis: recursosBase,
-              prazo: ai.prazo || 'Verificar prazo legal',
-              temPrazo
-            }
-          };
-        });
-      }
-
-      function summarizeLocally(items) {
-        return items.map((item, idx) => {
-          const pubDateISO = (item.data_disponibilizacao || formatDateISO(new Date())).split('T')[0];
-
-          if (item._mockResumo) {
-            const dias = item._mockDias || 0;
-            return {
-              id: idx + 1,
-              tribunal: item.siglaTribunal,
-              orgao: item.nomeOrgao,
-              pubDateISO,
-              dataDisponibilizacao: formatDateBR(pubDateISO),
-              processo: item.numeroprocessocommascara,
-              textoIntegral: item.texto,
-              diasPrazo: dias,
-              dueDateISO: dias > 0 ? addBusinessDaysISO(pubDateISO, dias) : '',
-              providenciasCabiveis: `${item._mockResumo.providencia} | ${item._mockResumo.recursosCabiveis}`,
-              resumo: item._mockResumo
-            };
-          }
-
-          const texto = item.texto || '';
-          const prazoMatch = texto.match(/prazo\s+de\s+(\d+)\s*(?:dias)?/i);
-          const dias = prazoMatch ? Number(prazoMatch[1]) : 15;
-          const temPrazo = Boolean(prazoMatch) || /intim[ae]-se|contrarraz[õo]es|manifeste-se|impugna[çc][ãa]o|senten[çc]a|decis[ãa]o/i.test(texto);
-
-          let sugestaoRecurso = 'Ciência nos autos (sem prazo recursal aberto)';
-          if (/senten[çc]a/i.test(texto)) {
-            sugestaoRecurso = 'Embargos de Declaração (5 dias úteis - Art. 1.023 CPC) ou Apelação (15 dias úteis - Art. 1.009 CPC)';
-          } else if (/tutela|liminar|interlocut[óo]ria/i.test(texto)) {
-            sugestaoRecurso = 'Embargos de Declaração (5 dias úteis) ou Agravo de Instrumento (15 dias úteis - Art. 1.015 CPC)';
-          } else if (/contrarraz[õo]es/i.test(texto)) {
-            sugestaoRecurso = 'Contrarrazões de Recurso (15 dias úteis - Art. 1.010, § 1º, CPC)';
-          } else if (/c[áa]lculos|liquida[çc][ãa]o/i.test(texto)) {
-            sugestaoRecurso = 'Impugnação aos Cálculos de Liquidação (8 dias úteis - Art. 879, § 2º, CLT)';
-          } else if (temPrazo) {
-            sugestaoRecurso = `Manifestação processual tempestiva (${dias} dias úteis)`;
-          }
-
-          const providenciaBase = temPrazo
-            ? 'Analisar despacho e protocolar peça tempestiva.'
-            : 'Tomar ciência e registrar andamento.';
-
-          return {
-            id: idx + 1,
-            tribunal: item.siglaTribunal || 'CNJ / DJEN',
-            orgao: item.nomeOrgao || 'Órgão Julgador',
-            pubDateISO,
-            dataDisponibilizacao: formatDateBR(pubDateISO),
-            processo: item.numeroprocessocommascara || item.numero_processo || 'Processo não informado',
-            textoIntegral: texto,
-            diasPrazo: temPrazo ? dias : 0,
-            dueDateISO: temPrazo ? addBusinessDaysISO(pubDateISO, dias) : '',
-            providenciasCabiveis: `${providenciaBase} | ${sugestaoRecurso}`,
-            resumo: {
-              partes: 'Consulte o cabeçalho do teor integral',
-              ato: 'Publicação oficial disponibilizada no Diário de Justiça Eletrônico Nacional.',
-              providencia: providenciaBase,
-              recursosCabiveis: sugestaoRecurso,
-              prazo: prazoMatch ? `${dias} dias úteis` : (temPrazo ? 'Prazo legal a conferir (15 dias úteis CPC)' : 'Sem prazo fatal • Ciência'),
-              temPrazo
-            }
-          };
-        });
-      }
-
-      function getSimulatedPublications(oab, uf, dataRef) {
-        const refDate = dataRef || formatDateISO(new Date());
-        return [
-          {
-            siglaTribunal: uf === 'SP' ? 'TJSP' : `TJ${uf}`,
-            nomeOrgao: '4ª Vara Cível • Foro Central',
-            data_disponibilizacao: refDate,
-            numeroprocessocommascara: '1048291-44.2024.8.26.0100',
-            texto: `PROCESSO Nº 1048291-44.2024.8.26.0100 - PROCEDIMENTO COMUM CÍVEL. REQUERENTE: CONSTRUTORA HORIZONTE LTDA. REQUERIDO: BANCO MERIDIONAL S/A. ADVOGADO(A): OAB/${uf} ${oab}. DESPACHO: "Vistos. Recebo o recurso de apelação interposto pela parte ré em seu duplo efeito (art. 1.012 do CPC). Intime-se o apelado para apresentar contrarrazões no prazo legal de 15 (quinze) dias úteis."`,
-            _mockDias: 15,
-            _mockResumo: {
-              partes: 'Construtora Horizonte Ltda. (Apelado) x Banco Meridional S/A (Apelante)',
-              ato: 'Recebimento de recurso de apelação em duplo efeito e abertura de vista ao apelado.',
-              providencia: 'Elaborar e protocolar Contrarrazões de Apelação refutando as razões do Banco.',
-              recursosCabiveis: 'Contrarrazões de Apelação (15 dias úteis - Art. 1.010, § 1º, CPC) | Eventual Recurso Adesivo (15 dias úteis - Art. 997, § 2º, CPC).',
-              prazo: '15 dias úteis (Art. 1.010, § 1º, CPC)',
-              temPrazo: true
-            }
-          },
-          {
-            siglaTribunal: uf === 'SP' ? 'TRT-2' : `TRT-${uf}`,
-            nomeOrgao: '12ª Vara do Trabalho',
-            data_disponibilizacao: refDate,
-            numeroprocessocommascara: '0001492-88.2023.5.02.0012',
-            texto: `PROCESSO Nº 0001492-88.2023.5.02.0012 - RECLAMAÇÃO TRABALHISTA. RECLAMANTE: MARIANA COSTA SILVA. RECLAMADA: LOGÍSTICA EXPRESSA BRASIL LTDA. ADVOGADO(A): OAB/${uf} ${oab}. INTIMAÇÃO: "Ficam as partes intimadas para ciência dos cálculos de liquidação apresentados pela Contadoria Judicial no valor líquido de R$ 48.720,15, podendo apresentar impugnação fundamentada no prazo comum de 8 (oito) dias, sob pena de preclusão (art. 879, § 2º, CLT)."`,
-            _mockDias: 8,
-            _mockResumo: {
-              partes: 'Mariana Costa Silva (Reclamante) x Logística Expressa Brasil Ltda. (Reclamada)',
-              ato: 'Vista dos cálculos da Contadoria Judicial (R$ 48.720,15).',
-              providencia: 'Conferir planilha contábil, reflexos e juros; protocolar manifestação concordando ou impugnando.',
-              recursosCabiveis: 'Impugnação aos Cálculos de Liquidação (8 dias úteis - Art. 879, § 2º, CLT) ou Petição de Concordância/Homologação.',
-              prazo: '8 dias úteis (Art. 879, § 2º, CLT)',
-              temPrazo: true
-            }
-          },
-          {
-            siglaTribunal: 'JEF / TRF-3',
-            nomeOrgao: '2ª Vara Gabinete Previdenciária',
-            data_disponibilizacao: refDate,
-            numeroprocessocommascara: '5008912-19.2025.4.03.6301',
-            texto: `PROCESSO Nº 5008912-19.2025.4.03.6301 - JUIZADO ESPECIAL FEDERAL. AUTOR: CARLOS EDUARDO MENDES. RÉU: INSS. ADVOGADO(A): OAB/${uf} ${oab}. SENTENÇA: "Ante o exposto, JULGO PROCEDENTE o pedido inicial para condenar o INSS a conceder o benefício de aposentadoria por tempo de contribuição desde a DER (14/03/2025), bem como pagar as parcelas vencidas. Publique-se."`,
-            _mockDias: 0,
-            _mockResumo: {
-              partes: 'Carlos Eduardo Mendes (Autor) x INSS (Réu)',
-              ato: 'Sentença de total procedência concedendo aposentadoria desde a DER.',
-              providencia: 'Verificar existência de omissão/erro material; aguardar trânsito em julgado para RPV.',
-              recursosCabiveis: 'Embargos de Declaração se houver omissão (5 dias úteis - Art. 48 Lei 9.099/95) | Recurso Inominado (10 dias úteis - apenas em caso de sucumbência parcial).',
-              prazo: 'Sem prazo fatal (Sentença favorável • Ciência)',
-              temPrazo: false
-            }
-          }
-        ];
-      }
-
-      async function handleSearchSubmit(e) {
-        if (e) e.preventDefault();
-        const oab = inputOab.value.replace(/\D/g, '');
-        const uf = selectUf.value;
-        const inicio = inputDataInicio.value;
-        const fim = inputDataFim.value;
-
-        if (!oab) {
-          showToast('Informe o número da OAB');
-          return;
+        if (!res.ok || data.error) {
+          throw new Error(data.error || `Erro HTTP ${res.status}`);
         }
 
-        btnSubmit.disabled = true;
-        document.getElementById('loadingBox').classList.remove('hidden');
-        document.getElementById('resultsContainer').classList.add('hidden');
-        document.getElementById('demoBanner').classList.add('hidden');
-
-        try {
-          document.getElementById('loadingStepText').textContent = `Consultando DJEN para OAB/${uf} ${formatOabNumber(oab)}...`;
-          const params = new URLSearchParams({
-            numeroOab: oab,
-            ufOab: uf,
-            dataDisponibilizacaoInicio: inicio,
-            dataDisponibilizacaoFim: fim,
-            itensPorPagina: '25'
+        const items = data.items || [];
+        const processed = [];
+        for (const item of items) {
+          const ai = await analyzePublication(item.texto, item.tipoComunicacao);
+          const dataDisp = (item.data_disponibilizacao || dtFim || new Date().toISOString().split('T')[0]).slice(0, 10);
+          processed.push({
+            id: String(item.id || Math.random()),
+            processo: item.numero_processo || item.numeroprocessocommascara || 'Processo não informado',
+            tribunal: item.siglaTribunal || 'DJEN',
+            orgao: item.nomeOrgao || '',
+            dataDisp,
+            texto: (item.texto || '').replace(/<[^>]*>/g, ' ').trim(),
+            ato: ai.ato,
+            resumo: ai.resumo,
+            providencia: ai.providencia,
+            dias: Number(ai.dias) || 15,
+            prazoFatal: addBusinessDays(dataDisp, Number(ai.dias) || 15)
           });
-
-          // Chama a rota Serverless /api/djen na Vercel (contorna CORS do CNJ)
-          let res;
-          try {
-            res = const res = await fetch(\https://djen-monitor.danibaddiniadv.workers.dev/?${params.toString()}`);`
-            if (res.status === 404) throw new Error('Rota /api/djen não encontrada neste servidor');
-          } catch (_) {
-            // Fallback: consulta direta à API pública do CNJ caso esteja rodando sem backend Vercel
-            res = await fetch(`https://comunicaapi.pje.jus.br/api/v1/comunicacao?${params.toString()}`, {
-              headers: { 'Accept': 'application/json' }
-            });
-          }
-
-          if (!res.ok) {
-            let errDetail = `HTTP ${res.status}`;
-            try {
-              const errJson = await res.json();
-              if (errJson.error) errDetail = errJson.error;
-            } catch (_) {}
-            throw new Error(errDetail);
-          }
-
-          const data = await res.json();
-          const rawItems = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
-
-          if (rawItems.length === 0) {
-            currentPublications = [];
-            renderResultsView(inicio, fim);
-            showToast('Nenhuma publicação encontrada no período');
-            return;
-          }
-
-          if (aiConfig.apiKey && aiConfig.apiKey.trim().length > 8) {
-            document.getElementById('loadingStepText').textContent = `Resumindo ${rawItems.length} publicação(ões) com IA...`;
-            try {
-              currentPublications = await summarizeWithConfiguredAI(rawItems);
-            } catch (aiErr) {
-              currentPublications = summarizeLocally(rawItems);
-              showToast('Fallback local aplicado: ' + aiErr.message);
-            }
-          } else {
-            currentPublications = summarizeLocally(rawItems);
-          }
-
-          renderResultsView(inicio, fim);
-        } catch (err) {
-          const mockItems = getSimulatedPublications(oab, uf, fim);
-          if (aiConfig.apiKey && aiConfig.apiKey.trim().length > 8) {
-            try {
-              currentPublications = await summarizeWithConfiguredAI(mockItems);
-            } catch (_) {
-              currentPublications = summarizeLocally(mockItems);
-            }
-          } else {
-            currentPublications = summarizeLocally(mockItems);
-          }
-          document.getElementById('demoBanner').classList.remove('hidden');
-          document.getElementById('demoBannerReason').textContent = `Não foi possível acessar o CNJ diretamente (${err.message}). Para consultas reais, publique a pasta com o arquivo api/djen.js na Vercel.`;
-          renderResultsView(inicio, fim);
-        } finally {
-          btnSubmit.disabled = false;
-          document.getElementById('loadingBox').classList.add('hidden');
         }
-      }
 
-      function loadInitialDemoView() {
-        const mockItems = getSimulatedPublications(inputOab.value || '180166', selectUf.value || 'SP', inputDataFim.value);
-        currentPublications = summarizeLocally(mockItems);
-        document.getElementById('demoBanner').classList.remove('hidden');
-        renderResultsView(inputDataInicio.value, inputDataFim.value);
-      }
-
-      function renderResultsView(inicio, fim) {
-        const container = document.getElementById('resultsContainer');
-        container.classList.remove('hidden');
-
-        const urgentes = currentPublications.filter(p => p.resumo.temPrazo).length;
-        const ciencia = currentPublications.length - urgentes;
-
-        document.getElementById('statPrazos').textContent = String(urgentes);
-        document.getElementById('statTotalText').textContent = `de ${currentPublications.length} publicações`;
-        document.getElementById('resultPeriodBadge').textContent = `${formatDateBR(inicio)} • ${formatDateBR(fim)}`;
-        document.getElementById('tabCountAll').textContent = String(currentPublications.length);
-        document.getElementById('tabCountUrgent').textContent = String(urgentes);
-        document.getElementById('tabCountInfo').textContent = String(ciencia);
-
+        state.publications = processed;
+        saveState();
         renderPublications();
+        showToast(`${processed.length} publicações carregadas do CNJ!`);
+      } catch (err) {
+        banner.style.display = 'block';
+        banner.innerHTML = `<strong>Aviso de Conexão CNJ:</strong> ${err.message}. Verifique se o Worker <code>${WORKER_URL}</code> está ativo.`;
+        showToast('Falha na consulta ao CNJ.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔎 Consultar & Resumir DJEN';
+      }
+    });
+
+    function renderPublications() {
+      const list = document.getElementById('pubList');
+      document.getElementById('resultsCount').textContent = `${state.publications.length} publicações`;
+
+      if (!state.publications.length) {
+        list.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Nenhuma intimação encontrada para o período e OAB informados.</p>';
+        return;
       }
 
-      // =====================================================================
-      // RENDERIZAÇÃO DOS CARDS DE PUBLICAÇÃO + PROVIDÊNCIAS CABÍVEIS & RECURSOS
-      // =====================================================================
-      function buildSingleWhatsappMessage(pub) {
-        const fatalLine = pub.dueDateISO ? `\n🗓️ *Data Fatal Estimada:* ${formatDateBR(pub.dueDateISO)}` : '';
-        const provEditada = (pub.providenciasCabiveis || '').trim();
-        return (
-          `⚖️ *RESUMO DJEN (${pub.tribunal})*\n` +
-          `📅 *Disponibilização:* ${pub.dataDisponibilizacao}\n` +
-          `📂 *Processo:* ${pub.processo}\n\n` +
-          `👥 *Partes:* ${pub.resumo.partes}\n` +
-          `📌 *Ato/Despacho:* ${pub.resumo.ato}\n` +
-          `⏳ *Prazo:* ${pub.resumo.prazo}${fatalLine}\n\n` +
-          `🛡️ *Providências Cabíveis & Recursos:*\n${provEditada}`
-        );
-      }
-
-      function renderPublications() {
-        const listEl = document.getElementById('publicationsList');
-        const filtered = currentPublications.filter(pub => {
-          if (activeFilter === 'with-deadline') return pub.resumo.temPrazo;
-          if (activeFilter === 'no-deadline') return !pub.resumo.temPrazo;
-          return true;
-        });
-
-        if (filtered.length === 0) {
-          listEl.innerHTML = `
-            <div class="bento-card p-6 text-center text-xs opacity-75">
-              Nenhuma publicação encontrada neste filtro.
+      list.innerHTML = state.publications.map((p, idx) => `
+        <article class="pub-card">
+          <div class="pub-header">
+            <div>
+              <div class="pub-proc">${p.processo}</div>
+              <div class="pub-meta">${p.tribunal} • ${p.orgao} • Disp.: ${p.dataDisp.split('-').reverse().join('/')}</div>
             </div>
-          `;
-          return;
-        }
+            <span class="badge rust">${p.ato}</span>
+          </div>
 
-        listEl.innerHTML = filtered.map(pub => {
-          const isAlerted = deadlineAlerts.some(a => a.processo === pub.processo);
+          <div class="ai-box">
+            <strong>🧠 Síntese da Intimação:</strong><br/>
+            ${p.resumo}
+          </div>
+
+          <div class="prov-box">
+            <label style="font-size:11px; font-weight:800; color:var(--accent-burgundy); text-transform:uppercase;">
+              ⚖️ Providências Cabíveis & Recursos (Sugestão IA / Editável)
+            </label>
+            <div class="chip-row">
+              <span class="chip" onclick="appendProv(${idx}, 'Manifestação (5d)')">+ Manifestação (5d)</span>
+              <span class="chip" onclick="appendProv(${idx}, 'Embargos de Declaração (5d)')">+ Embargos (5d)</span>
+              <span class="chip" onclick="appendProv(${idx}, 'Agravo de Instrumento (15d)')">+ Agravo Inst. (15d)</span>
+              <span class="chip" onclick="appendProv(${idx}, 'Apelação (15d)')">+ Apelação (15d)</span>
+              <span class="chip" onclick="appendProv(${idx}, 'Contrarrazões (15d)')">+ Contrarrazões (15d)</span>
+            </div>
+            <textarea rows="2" class="input" id="prov_${idx}" onchange="updateProv(${idx}, this.value)">${p.providencia}</textarea>
+
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:4px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-size:12px; font-weight:700;">Prazo Fatal:</span>
+                <input type="date" class="input" style="padding:7px 10px; width:auto;" id="fatal_${idx}" value="${p.prazoFatal}" onchange="updateFatal(${idx}, this.value)" />
+              </div>
+              <button class="btn btn-burgundy btn-sm" onclick="activateAlert(${idx})">🔔 Ativar Alerta no Radar</button>
+              <button class="btn btn-ghost btn-sm" onclick="downloadIcs(${idx})">📅 Agenda (.ics)</button>
+              <button class="btn btn-wa btn-sm" onclick="sendSingleWa(${idx})">📲 WhatsApp</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function appendProv(idx, text) {
+      const el = document.getElementById(`prov_${idx}`);
+      el.value = el.value ? `${el.value} | ${text}` : text;
+      state.publications[idx].providencia = el.value;
+      saveState();
+    }
+
+    function updateProv(idx, val) {
+      state.publications[idx].providencia = val;
+      saveState();
+    }
+
+    function updateFatal(idx, val) {
+      state.publications[idx].prazoFatal = val;
+      saveState();
+    }
+
+    // Radar de Prazos
+    function activateAlert(idx) {
+      const pub = state.publications[idx];
+      const lead = Number(document.getElementById('alertLeadDays').value || 2);
+      const exists = state.deadlines.findIndex(d => d.processo === pub.processo && d.prazoFatal === pub.prazoFatal);
+      const item = {
+        id: 'd' + Date.now(),
+        processo: pub.processo,
+        tribunal: pub.tribunal,
+        ato: pub.ato,
+        providencia: pub.providencia,
+        prazoFatal: pub.prazoFatal,
+        leadDays: lead
+      };
+      if (exists >= 0) state.deadlines[exists] = item;
+      else state.deadlines.push(item);
+
+      saveState();
+      renderDeadlines();
+      showToast('Prazo salvo no Radar de Prazos!');
+    }
+
+    function removeDeadline(id) {
+      state.deadlines = state.deadlines.filter(d => d.id !== id);
+      saveState();
+      renderDeadlines();
+    }
+
+    function renderDeadlines() {
+      const list = document.getElementById('deadlineList');
+      document.getElementById('deadlineCount').textContent = `${state.deadlines.length} ativos`;
+
+      if (!state.deadlines.length) {
+        list.innerHTML = '<p style="font-size:12px; color:var(--text-muted);">Nenhum prazo monitorado ainda.</p>';
+        return;
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      list.innerHTML = state.deadlines
+        .sort((a, b) => a.prazoFatal.localeCompare(b.prazoFatal))
+        .map(d => {
+          const target = new Date(d.prazoFatal + 'T00:00:00');
+          const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+          const label = diff < 0 ? 'Vencido' : diff === 0 ? 'Vence HOJE' : `Faltam ${diff}d`;
           return `
-            <article class="bento-card p-4 space-y-3 border-l-4 ${pub.resumo.temPrazo ? 'border-l-[#682527]' : 'border-l-[#515F4E]'}">
-              <!-- Cabeçalho do Processo -->
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2 py-0.5 rounded-md pill-navy font-display font-extrabold text-[10px]">
-                      ${escapeHtml(pub.tribunal)}
-                    </span>
-                    <span class="text-[11px] opacity-75 font-medium truncate">
-                      ${escapeHtml(pub.orgao)}
-                    </span>
-                  </div>
-                  <p class="font-mono font-bold text-xs mt-1.5 tracking-tight">
-                    ${escapeHtml(pub.processo)}
-                  </p>
-                </div>
-
-                <div class="text-right shrink-0">
-                  <span class="inline-block px-2.5 py-1 rounded-xl font-display font-extrabold text-[10px] ${
-                    pub.resumo.temPrazo
-                      ? 'bg-[#682527] text-[#FAF6EE]'
-                      : 'bg-[#515F4E] text-[#FAF6EE]'
-                  }">
-                    ${pub.resumo.temPrazo ? '⏳ Com Prazo' : '✓ Ciência'}
-                  </span>
-                  <p class="font-mono text-[10px] opacity-65 mt-1">${escapeHtml(pub.dataDisponibilizacao)}</p>
-                </div>
+            <div class="deadline-item">
+              <div class="deadline-top">
+                <strong style="font-size:12px; color:var(--accent-rust);">${d.processo}</strong>
+                <span class="deadline-days">${label}</span>
               </div>
-
-              <!-- Painel de Cálculo de Prazo & Alerta -->
-              <div class="rounded-2xl p-3 bg-[#EFE8DA]/75 dark:bg-[#131F2C]/80 border border-[#1E2F42]/10 space-y-2.5">
-                <div class="grid grid-cols-12 gap-2">
-                  <div class="col-span-6">
-                    <label class="block text-[9px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                      Regra de Prazo
-                    </label>
-                    <select data-rule-pub="${pub.id}" class="pub-deadline-rule neu-well w-full px-2.5 py-1.5 font-display font-bold text-[11px] cursor-pointer">
-                      <option value="5" ${pub.diasPrazo === 5 ? 'selected' : ''}>5 dias úteis</option>
-                      <option value="8" ${pub.diasPrazo === 8 ? 'selected' : ''}>8 dias úteis (CLT)</option>
-                      <option value="10" ${pub.diasPrazo === 10 ? 'selected' : ''}>10 dias úteis</option>
-                      <option value="15" ${pub.diasPrazo === 15 ? 'selected' : ''}>15 dias úteis (CPC)</option>
-                      <option value="custom" ${![5, 8, 10, 15].includes(pub.diasPrazo) ? 'selected' : ''}>Data Manual</option>
-                    </select>
-                  </div>
-
-                  <div class="col-span-6">
-                    <label class="block text-[9px] font-display font-extrabold uppercase tracking-wider opacity-70 mb-1">
-                      Data Fatal
-                    </label>
-                    <input
-                      type="date"
-                      data-due-pub="${pub.id}"
-                      value="${escapeHtml(pub.dueDateISO)}"
-                      class="pub-due-date neu-well w-full px-2.5 py-1.5 font-mono text-[11px] font-bold"
-                    />
-                  </div>
-                </div>
-
-                <!-- Botões: Ativar Alerta no Radar + Baixar Calendário (.ics) -->
-                <div class="grid grid-cols-12 gap-2">
-                  <button
-                    type="button"
-                    data-activate-alert="${pub.id}"
-                    class="btn-activate-alert col-span-7 py-2 px-2.5 rounded-xl font-display font-extrabold text-[11px] flex items-center justify-center gap-1.5 cursor-pointer transition ${
-                      isAlerted
-                        ? 'bg-[#515F4E] text-[#FAF6EE]'
-                        : 'bg-[#682527] text-[#FAF6EE] hover:brightness-110'
-                    }"
-                  >
-                    <span>${isAlerted ? '✓ No Radar de Prazos' : '🔔 Ativar Alerta'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    data-ics-pub="${pub.id}"
-                    class="btn-download-ics col-span-5 neu-well py-2 px-2.5 font-display font-extrabold text-[11px] flex items-center justify-center gap-1 hover:opacity-100 cursor-pointer"
-                  >
-                    <span>📅 Agenda (.ics)</span>
-                  </button>
-                </div>
+              <div style="font-size:11px; color:var(--text-muted);">
+                Fatal: <strong>${d.prazoFatal.split('-').reverse().join('/')}</strong> • ${d.ato}
               </div>
-
-              <!-- CAMPO EDITÁVEL: PROVIDÊNCIAS CABÍVEIS & RECURSOS (SUGESTÃO IA) -->
-              <div class="rounded-2xl p-3 bg-[#9C5438]/[0.07] dark:bg-[#B06841]/10 border border-[#9C5438]/25 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <label for="prov-input-${pub.id}" class="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76] flex items-center gap-1">
-                    <span>🛡️ Providências Cabíveis &amp; Recursos (IA)</span>
-                  </label>
-                  <span class="text-[9px] font-display font-bold opacity-65">Editável</span>
-                </div>
-
-                <textarea
-                  id="prov-input-${pub.id}"
-                  data-prov-pub="${pub.id}"
-                  rows="3"
-                  placeholder="Descreva a manifestação, recurso cabível e prazo de interposição..."
-                  class="pub-providencia-input neu-well w-full p-2.5 text-xs leading-relaxed font-medium resize-y"
-                >${escapeHtml(pub.providenciasCabiveis)}</textarea>
-
-                <!-- Atalhos rápidos para inserir medidas/recursos comuns -->
-                <div class="flex items-center gap-1.5 overflow-x-auto clean-scroll pb-0.5">
-                  <span class="text-[9px] font-display font-bold uppercase opacity-60 shrink-0">Inserir:</span>
-                  <button type="button" data-quick-prov="${pub.id}" data-text="Manifestação tempestiva nos autos (5 dias úteis)." class="quick-prov-chip shrink-0 px-2 py-0.5 rounded-md neu-well text-[10px] font-display font-bold hover:opacity-100 cursor-pointer">+ Manifestação</button>
-                  <button type="button" data-quick-prov="${pub.id}" data-text="Embargos de Declaração (5 dias úteis - Art. 1.023 CPC)." class="quick-prov-chip shrink-0 px-2 py-0.5 rounded-md neu-well text-[10px] font-display font-bold hover:opacity-100 cursor-pointer">+ Embargos (5d)</button>
-                  <button type="button" data-quick-prov="${pub.id}" data-text="Agravo de Instrumento (15 dias úteis - Art. 1.015 CPC)." class="quick-prov-chip shrink-0 px-2 py-0.5 rounded-md neu-well text-[10px] font-display font-bold hover:opacity-100 cursor-pointer">+ Agravo (15d)</button>
-                  <button type="button" data-quick-prov="${pub.id}" data-text="Apelação / Contrarrazões (15 dias úteis - Art. 1.009 CPC)." class="quick-prov-chip shrink-0 px-2 py-0.5 rounded-md neu-well text-[10px] font-display font-bold hover:opacity-100 cursor-pointer">+ Apelação (15d)</button>
-                </div>
+              <div style="font-size:12px;">⚖️ ${d.providencia}</div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button class="btn btn-ghost btn-sm" onclick="removeDeadline('${d.id}')">Concluir / Remover</button>
               </div>
-
-              <!-- Tópicos Estruturados pela IA -->
-              <div class="space-y-2 text-xs leading-relaxed">
-                <div>
-                  <span class="font-display font-extrabold text-[10px] uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76] block">Partes</span>
-                  <p class="font-medium">${escapeHtml(pub.resumo.partes)}</p>
-                </div>
-                <div>
-                  <span class="font-display font-extrabold text-[10px] uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76] block">Ato / Despacho</span>
-                  <p class="opacity-90">${escapeHtml(pub.resumo.ato)}</p>
-                </div>
-                <div>
-                  <span class="font-display font-extrabold text-[10px] uppercase tracking-wider text-[#9C5438] dark:text-[#E29A76] block">Sugestão IA de Recursos &amp; Fundamentação</span>
-                  <p class="font-semibold">${escapeHtml(pub.resumo.recursosCabiveis)}</p>
-                </div>
-              </div>
-
-              <!-- Acordeão Teor Integral -->
-              <div class="pt-1 border-t border-[#1E2F42]/10 dark:border-white/10">
-                <button
-                  type="button"
-                  class="btn-toggle-full w-full flex items-center justify-between py-1 text-[11px] font-display font-bold opacity-75 hover:opacity-100 transition cursor-pointer"
-                >
-                  <span>Expandir teor integral da intimação</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m6 9 6 6 6-6"/>
-                  </svg>
-                </button>
-                <div class="hidden mt-2 neu-well rounded-2xl p-3 text-[11px] leading-relaxed opacity-85 whitespace-pre-line">
-                  ${escapeHtml(pub.textoIntegral)}
-                </div>
-              </div>
-
-              <!-- Barra de Ações: Copiar Resumo + Enviar WhatsApp -->
-              <div class="grid grid-cols-12 gap-2 pt-1">
-                <button
-                  type="button"
-                  data-copy-pub="${pub.id}"
-                  class="btn-copy-single col-span-5 neu-well py-2.5 px-3 font-display font-extrabold text-[11px] flex items-center justify-center gap-1.5 hover:opacity-100 transition cursor-pointer"
-                >
-                  <span>Copiar Resumo</span>
-                </button>
-
-                <button
-                  type="button"
-                  data-wa-pub="${pub.id}"
-                  class="btn-open-single-dispatch col-span-7 tile-sage !rounded-xl py-2.5 px-3 font-display font-extrabold text-[11px] flex items-center justify-center gap-1.5 hover:brightness-105 active:scale-95 transition cursor-pointer"
-                >
-                  <span>📲 Enviar WhatsApp</span>
-                </button>
-              </div>
-            </article>
+            </div>
           `;
         }).join('');
+    }
 
-        // Eventos do campo editável de Providências Cabíveis & Recursos
-        listEl.querySelectorAll('.pub-providencia-input').forEach(ta => {
-          ta.addEventListener('input', () => {
-            const pubId = Number(ta.dataset.provPub);
-            const pub = currentPublications.find(p => p.id === pubId);
-            if (pub) pub.providenciasCabiveis = ta.value;
-          });
-        });
+    // Exportar Calendário (.ics)
+    function downloadIcs(idx) {
+      const pub = state.publications[idx];
+      const dt = pub.prazoFatal.replace(/-/g, '');
+      const desc = `Ato: ${pub.ato}\\nProvidências: ${pub.providencia}\\nResumo: ${pub.resumo}`.replace(/\n/g, '\\n');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//DJEN Monitor//PT-BR',
+        'BEGIN:VEVENT',
+        `UID:${Date.now()}@djenmonitor`,
+        `DTSTAMP:${dt}T090000Z`,
+        `DTSTART;VALUE=DATE:${dt}`,
+        `SUMMARY:PRAZO FATAL - ${pub.processo} (${pub.tribunal})`,
+        `DESCRIPTION:${desc}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
 
-        listEl.querySelectorAll('.quick-prov-chip').forEach(chip => {
-          chip.addEventListener('click', () => {
-            const pubId = Number(chip.dataset.quickProv);
-            const pub = currentPublications.find(p => p.id === pubId);
-            const ta = document.getElementById(`prov-input-${pubId}`);
-            if (!pub || !ta) return;
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `prazo-${pub.processo.replace(/\D/g, '')}.ics`;
+      a.click();
+    }
 
-            const snippet = chip.dataset.text;
-            const current = ta.value.trim();
-            ta.value = current ? `${current}\n• ${snippet}` : snippet;
-            pub.providenciasCabiveis = ta.value;
-            showToast('Medida adicionada às providências!');
-          });
-        });
+    // WhatsApp
+    function openWhatsApp(text) {
+      const phone = state.waRecipients[0]?.phone || '';
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
 
-        // Eventos dos Controles de Prazo em cada card
-        listEl.querySelectorAll('.pub-deadline-rule').forEach(sel => {
-          sel.addEventListener('change', () => {
-            const pubId = Number(sel.dataset.rulePub);
-            const pub = currentPublications.find(p => p.id === pubId);
-            if (!pub) return;
+    function sendSingleWa(idx) {
+      const p = state.publications[idx];
+      const msg = `*⚖️ INTIMAÇÃO DJEN • ${p.tribunal}*\n*Processo:* ${p.processo}\n*Ato:* ${p.ato}\n*Prazo Fatal:* ${p.prazoFatal.split('-').reverse().join('/')}\n*Providência Cabível:* ${p.providencia}\n\n*Resumo:* ${p.resumo}`;
+      openWhatsApp(msg);
+    }
 
-            if (sel.value !== 'custom') {
-              const days = Number(sel.value);
-              pub.diasPrazo = days;
-              pub.dueDateISO = addBusinessDaysISO(pub.pubDateISO, days);
-              const dateInput = listEl.querySelector(`.pub-due-date[data-due-pub="${pubId}"]`);
-              if (dateInput) dateInput.value = pub.dueDateISO;
-            }
-          });
-        });
-
-        listEl.querySelectorAll('.pub-due-date').forEach(inp => {
-          inp.addEventListener('change', () => {
-            const pubId = Number(inp.dataset.duePub);
-            const pub = currentPublications.find(p => p.id === pubId);
-            if (!pub) return;
-            pub.dueDateISO = inp.value;
-            const ruleSel = listEl.querySelector(`.pub-deadline-rule[data-rule-pub="${pubId}"]`);
-            if (ruleSel) ruleSel.value = 'custom';
-          });
-        });
-
-        listEl.querySelectorAll('.btn-activate-alert').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const pubId = Number(btn.dataset.activateAlert);
-            const pub = currentPublications.find(p => p.id === pubId);
-            if (!pub) return;
-            addOrUpdateDeadlineAlert({
-              processo: pub.processo,
-              tribunal: pub.tribunal,
-              descricao: pub.resumo.providencia,
-              providenciasCabiveis: pub.providenciasCabiveis,
-              dueDateISO: pub.dueDateISO
-            });
-            renderPublications();
-          });
-        });
-
-        listEl.querySelectorAll('.btn-download-ics').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const pubId = Number(btn.dataset.icsPub);
-            const pub = currentPublications.find(p => p.id === pubId);
-            if (!pub) return;
-            downloadCalendarICS({
-              processo: pub.processo,
-              tribunal: pub.tribunal,
-              descricao: pub.resumo.providencia,
-              providenciasCabiveis: pub.providenciasCabiveis,
-              dueDateISO: pub.dueDateISO
-            });
-          });
-        });
-
-        listEl.querySelectorAll('.btn-toggle-full').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const box = btn.nextElementSibling;
-            const svg = btn.querySelector('svg');
-            if (box) box.classList.toggle('hidden');
-            if (svg) svg.classList.toggle('rotate-180');
-          });
-        });
-
-        listEl.querySelectorAll('.btn-copy-single').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const pub = currentPublications.find(p => p.id === Number(btn.dataset.copyPub));
-            if (pub) copyTextToClipboard(buildSingleWhatsappMessage(pub));
-          });
-        });
-
-        listEl.querySelectorAll('.btn-open-single-dispatch').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const pub = currentPublications.find(p => p.id === Number(btn.dataset.waPub));
-            if (pub) openWhatsappDispatchModal(`Proc. ${pub.processo}`, buildSingleWhatsappMessage(pub));
-          });
-        });
+    document.getElementById('btnSendAllWa').addEventListener('click', () => {
+      if (!state.publications.length) {
+        showToast('Consulte as intimações antes de gerar o boletim.');
+        return;
       }
+      const header = `*📋 BOLETIM JURÍDICO DJEN (${state.publications.length} intimações)*\n\n`;
+      const body = state.publications.map((p, i) =>
+        `*${i + 1}. ${p.processo}* (${p.tribunal})\n• Ato: ${p.ato}\n• Fatal: ${p.prazoFatal.split('-').reverse().join('/')}\n• Providência: ${p.providencia}`
+      ).join('\n\n');
+      openWhatsApp(header + body);
+    });
 
-      // =====================================================================
-      // DISPARO WHATSAPP & CLIPBOARD SEGURO
-      // =====================================================================
-      function copyTextToClipboard(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Copiado para a área de transferência!');
-        } catch (err) {
-          showToast('Não foi possível copiar automaticamente');
-        }
-        document.body.removeChild(ta);
-      }
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
 
-      function buildConsolidatedReport() {
-        const oab = inputOab.value.trim();
-        const uf = selectUf.value;
-        const activeProf = profiles.find(p => p.id === activeProfileId);
-        const headerTitle = activeProf ? activeProf.name : `OAB/${uf} ${formatOabNumber(oab)}`;
-
-        return `⚖️ *BOLETIM DJEN — ${headerTitle} (OAB/${uf} ${formatOabNumber(oab)})*\n` +
-          `📅 *Período:* ${formatDateBR(inputDataInicio.value)} a ${formatDateBR(inputDataFim.value)}\n\n` +
-          currentPublications.map((p, i) => {
-            const fatalStr = p.dueDateISO ? ` | Fatal: ${formatDateBR(p.dueDateISO)}` : '';
-            const provStr = (p.providenciasCabiveis || p.resumo.providencia || '').trim();
-            return `*${i + 1}. [${p.tribunal}] Proc. ${p.processo}*\n` +
-              `• Partes: ${p.resumo.partes}\n` +
-              `• Ato: ${p.resumo.ato}\n` +
-              `• Prazo: ${p.resumo.prazo}${fatalStr}\n` +
-              `• 🛡️ Providências & Recursos: ${provStr}`;
-          }).join('\n\n');
-      }
-
-      function openWhatsappDispatchModal(title, messageText) {
-        currentDispatchText = messageText;
-        document.getElementById('dispatchModalTitle').textContent = title;
-        document.getElementById('dispatchMessagePreview').textContent = messageText;
-
-        const container = document.getElementById('dispatchRecipientsButtons');
-        const activeWa = whatsappContacts.filter(c => c.active);
-
-        if (activeWa.length === 0) {
-          container.innerHTML = `
-            <div class="neu-well rounded-xl p-3 text-center text-xs space-y-2">
-              <p class="opacity-80">Nenhum destinatário ativo cadastrado.</p>
-              <a
-                href="https://wa.me/?text=${encodeURIComponent(messageText)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="tile-sage !rounded-xl inline-block px-4 py-2 font-display font-extrabold text-xs"
-              >
-                Abrir WhatsApp e Escolher Contato
-              </a>
-            </div>
-          `;
-        } else {
-          container.innerHTML = activeWa.map(c => {
-            const cleanDigits = c.phone.replace(/\D/g, '');
-            const waUrl = `https://wa.me/${cleanDigits}?text=${encodeURIComponent(messageText)}`;
-            return `
-              <a
-                href="${waUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="tile-sage !rounded-xl p-3 flex items-center justify-between hover:brightness-105 transition"
-              >
-                <div>
-                  <p class="font-display font-extrabold text-xs">${escapeHtml(c.label)}</p>
-                  <p class="font-mono text-[10px] opacity-85">${escapeHtml(c.phone)}</p>
-                </div>
-                <span class="font-display font-extrabold text-xs bg-black/20 px-2.5 py-1 rounded-lg">
-                  Enviar ↗
-                </span>
-              </a>
-            `;
-          }).join('');
-        }
-
-        document.getElementById('modalWhatsappDispatch').classList.remove('hidden');
-      }
-
-      // =====================================================================
-      // VINCULAÇÃO DE EVENTOS DA INTERFACE
-      // =====================================================================
-      function bindAllEvents() {
-        document.getElementById('btnToggleTheme').addEventListener('click', () => {
-          const isDark = htmlEl.classList.contains('dark');
-          applyTheme(isDark ? 'light' : 'dark');
-        });
-
-        document.getElementById('btnOpenConfigHub').addEventListener('click', () => {
-          document.getElementById('modalConfigHub').classList.remove('hidden');
-        });
-
-        document.getElementById('btnOpenInstall').addEventListener('click', () => {
-          document.getElementById('modalInstall').classList.remove('hidden');
-        });
-
-        document.getElementById('btnOpenVisualStudio').addEventListener('click', () => {
-          renderBentoBlocksManager();
-          document.getElementById('modalVisualStudio').classList.remove('hidden');
-        });
-
-        // Abas da Tela Completa de Edição
-        document.querySelectorAll('.editor-tab').forEach(tabBtn => {
-          tabBtn.addEventListener('click', () => {
-            document.querySelectorAll('.editor-tab').forEach(b => {
-              b.className = 'editor-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer';
-            });
-            tabBtn.className = 'editor-tab py-2 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer';
-            document.querySelectorAll('.editor-panel').forEach(p => p.classList.add('hidden'));
-            const target = document.getElementById(tabBtn.dataset.editorTab);
-            if (target) target.classList.remove('hidden');
-          });
-        });
-
-        // Gerenciador de Ordem e Visibilidade dos Quadros Bento
-        function renderBentoBlocksManager() {
-          const stream = document.getElementById('bentoMainStream');
-          const manager = document.getElementById('bentoBlocksManager');
-          if (!stream || !manager) return;
-
-          const blocks = Array.from(stream.querySelectorAll('[data-bento-block]'));
-          manager.innerHTML = blocks.map((el, idx) => {
-            const key = el.dataset.bentoBlock;
-            const title = el.dataset.blockTitle || key;
-            const isHiddenByUser = el.dataset.userHidden === 'true';
-            return `
-              <div class="neu-well rounded-xl p-2.5 flex items-center justify-between gap-2">
-                <label class="flex items-center gap-2 cursor-pointer min-w-0">
-                  <input type="checkbox" data-toggle-block="${key}" ${!isHiddenByUser ? 'checked' : ''} class="accent-[#9C5438] w-4 h-4 rounded" />
-                  <span class="font-display font-extrabold text-xs truncate">${escapeHtml(title)}</span>
-                </label>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" data-move-block="${key}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-[#FAF6EE] dark:bg-[#1E2F42] font-bold text-xs disabled:opacity-30 cursor-pointer">↑</button>
-                  <button type="button" data-move-block="${key}" data-dir="1" ${idx === blocks.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-[#FAF6EE] dark:bg-[#1E2F42] font-bold text-xs disabled:opacity-30 cursor-pointer">↓</button>
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          manager.querySelectorAll('[data-toggle-block]').forEach(chk => {
-            chk.addEventListener('change', () => {
-              const blockEl = stream.querySelector(`[data-bento-block="${chk.dataset.toggleBlock}"]`);
-              if (!blockEl) return;
-              blockEl.dataset.userHidden = chk.checked ? 'false' : 'true';
-              if (chk.checked) {
-                blockEl.style.display = '';
-              } else {
-                blockEl.style.display = 'none';
-              }
-              saveLayoutPreferences();
-            });
-          });
-
-          manager.querySelectorAll('[data-move-block]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const blockEl = stream.querySelector(`[data-bento-block="${btn.dataset.moveBlock}"]`);
-              const dir = Number(btn.dataset.dir);
-              if (!blockEl) return;
-              if (dir === -1 && blockEl.previousElementSibling) {
-                stream.insertBefore(blockEl, blockEl.previousElementSibling);
-              } else if (dir === 1 && blockEl.nextElementSibling) {
-                stream.insertBefore(blockEl.nextElementSibling, blockEl);
-              }
-              saveLayoutPreferences();
-              renderBentoBlocksManager();
-            });
-          });
-        }
-
-        function saveLayoutPreferences() {
-          const stream = document.getElementById('bentoMainStream');
-          if (!stream) return;
-          const blocks = Array.from(stream.querySelectorAll('[data-bento-block]')).map(el => ({
-            key: el.dataset.bentoBlock,
-            hidden: el.dataset.userHidden === 'true'
-          }));
-          const texts = {
-            brand: document.getElementById('editBrandTitle')?.value || 'DJEN Monitor',
-            search: document.getElementById('editSearchTitle')?.value || 'Pesquisa DJEN & Alerta de Prazos',
-            submit: document.getElementById('editSubmitLabel')?.value || 'Consultar & Resumir DJEN',
-            radar: document.getElementById('editRadarTitle')?.value || 'Radar de Prazos Monitorados'
-          };
-          localStorage.setItem('djen_layout_prefs', JSON.stringify({ blocks, texts }));
-        }
-
-        function applySavedLayoutPreferences() {
-          try {
-            const prefs = JSON.parse(localStorage.getItem('djen_layout_prefs') || 'null');
-            if (!prefs) return;
-            const stream = document.getElementById('bentoMainStream');
-            if (stream && Array.isArray(prefs.blocks)) {
-              prefs.blocks.forEach(item => {
-                const el = stream.querySelector(`[data-bento-block="${item.key}"]`);
-                if (el) {
-                  el.dataset.userHidden = item.hidden ? 'true' : 'false';
-                  if (item.hidden) el.style.display = 'none';
-                  stream.appendChild(el);
-                }
-              });
-            }
-            if (prefs.texts) {
-              const h1 = document.querySelector('header h1');
-              if (h1 && prefs.texts.brand) { h1.textContent = prefs.texts.brand; document.getElementById('editBrandTitle').value = prefs.texts.brand; }
-              if (prefs.texts.search) { document.getElementById('searchCardTitle').textContent = prefs.texts.search; document.getElementById('editSearchTitle').value = prefs.texts.search; }
-              if (prefs.texts.submit) { document.getElementById('submitBtnLabel').textContent = prefs.texts.submit; document.getElementById('editSubmitLabel').value = prefs.texts.submit; }
-              if (prefs.texts.radar) { document.getElementById('radarCardTitle').textContent = prefs.texts.radar; document.getElementById('editRadarTitle').value = prefs.texts.radar; }
-            }
-          } catch (e) {}
-        }
-
-        document.getElementById('editBrandTitle').addEventListener('input', (e) => {
-          const h1 = document.querySelector('header h1');
-          if (h1) h1.textContent = e.target.value;
-          saveLayoutPreferences();
-        });
-        document.getElementById('editSearchTitle').addEventListener('input', (e) => {
-          document.getElementById('searchCardTitle').textContent = e.target.value;
-          saveLayoutPreferences();
-        });
-        document.getElementById('editSubmitLabel').addEventListener('input', (e) => {
-          document.getElementById('submitBtnLabel').textContent = e.target.value;
-          saveLayoutPreferences();
-        });
-        document.getElementById('editRadarTitle').addEventListener('input', (e) => {
-          document.getElementById('radarCardTitle').textContent = e.target.value;
-          saveLayoutPreferences();
-        });
-
-        document.getElementById('rangeBentoGap').addEventListener('input', (e) => {
-          const val = e.target.value + 'px';
-          document.getElementById('labelBentoGap').textContent = val;
-          document.documentElement.style.setProperty('--gap-bento', val);
-        });
-
-        document.getElementById('rangeFontScale').addEventListener('input', (e) => {
-          document.getElementById('labelFontScale').textContent = e.target.value + '%';
-          document.documentElement.style.fontSize = (16 * (Number(e.target.value) / 100)) + 'px';
-        });
-
-        applySavedLayoutPreferences();
-
-        // Controles ao vivo do Estúdio Visual
-        const VISUAL_PRESETS = {
-          ivory: { '--bg-base': '#F7F2E8', '--bg-card': '#FAF6EE', '--bg-surface': '#EFE8DA', '--bg-well': '#E8DFCE', '--accent-primary': '#9C5438', '--accent-secondary': '#B06841', '--navy': '#1E2F42', '--burgundy': '#682527', '--sage': '#515F4E', '--text-main': '#1E2F42' },
-          navy: { '--bg-base': '#EDF2F7', '--bg-card': '#F8FAFC', '--bg-surface': '#E2E8F0', '--bg-well': '#D8E1EB', '--accent-primary': '#1E2F42', '--accent-secondary': '#334E68', '--navy': '#102A43', '--burgundy': '#742A2A', '--sage': '#3B5249', '--text-main': '#102A43' },
-          sage: { '--bg-base': '#F2F5EF', '--bg-card': '#FAFBF8', '--bg-surface': '#E5EAE0', '--bg-well': '#DCE2D5', '--accent-primary': '#515F4E', '--accent-secondary': '#9C5438', '--navy': '#243328', '--burgundy': '#682527', '--sage': '#515F4E', '--text-main': '#1F2922' },
-          burgundy: { '--bg-base': '#F8F1EE', '--bg-card': '#FCF8F6', '--bg-surface': '#EFE3DE', '--bg-well': '#E6D6CF', '--accent-primary': '#682527', '--accent-secondary': '#9C5438', '--navy': '#1E2F42', '--burgundy': '#682527', '--sage': '#515F4E', '--text-main': '#23191A' }
-        };
-
-        document.querySelectorAll('.theme-preset-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            applyTheme('light');
-            const vars = VISUAL_PRESETS[btn.dataset.themePreset] || VISUAL_PRESETS.ivory;
-            Object.entries(vars).forEach(([k, v]) => {
-              document.documentElement.style.setProperty(k, v);
-              const picker = document.querySelector(`input[data-css-var="${k}"]`);
-              if (picker) picker.value = v;
-            });
-            localStorage.setItem('djen_custom_vars', JSON.stringify(vars));
-            showToast('Paleta aplicada!');
-          });
-        });
-
-        document.querySelectorAll('input[data-css-var]').forEach(inp => {
-          inp.addEventListener('input', () => {
-            document.documentElement.style.setProperty(inp.dataset.cssVar, inp.value);
-            const saved = JSON.parse(localStorage.getItem('djen_custom_vars') || '{}');
-            saved[inp.dataset.cssVar] = inp.value;
-            localStorage.setItem('djen_custom_vars', JSON.stringify(saved));
-          });
-        });
-
-        document.getElementById('selectVisualFontPair').addEventListener('change', (e) => {
-          const pairs = {
-            jakarta: ["'Plus Jakarta Sans', sans-serif", "'Inter', sans-serif"],
-            playfair: ["'Playfair Display', serif", "'Inter', sans-serif"],
-            space: ["'Space Grotesk', sans-serif", "'DM Sans', sans-serif"],
-            montserrat: ["'Montserrat', sans-serif", "'Inter', sans-serif"]
-          };
-          const [disp, body] = pairs[e.target.value] || pairs.jakarta;
-          document.documentElement.style.setProperty('--font-display', disp);
-          document.documentElement.style.setProperty('--font-body', body);
-        });
-
-        document.getElementById('rangeBentoRadius').addEventListener('input', (e) => {
-          const val = e.target.value + 'px';
-          document.getElementById('labelBentoRadius').textContent = val;
-          document.documentElement.style.setProperty('--radius-bento', val);
-        });
-
-        document.getElementById('btnResetVisualTheme').addEventListener('click', () => {
-          localStorage.removeItem('djen_custom_vars');
-          localStorage.removeItem('djen_layout_prefs');
-          document.documentElement.removeAttribute('style');
-          document.getElementById('rangeBentoRadius').value = '22';
-          document.getElementById('labelBentoRadius').textContent = '22px';
-          document.getElementById('rangeBentoGap').value = '14';
-          document.getElementById('labelBentoGap').textContent = '14px';
-          document.getElementById('rangeFontScale').value = '100';
-          document.getElementById('labelFontScale').textContent = '100%';
-          document.querySelectorAll('[data-bento-block]').forEach(el => {
-            el.dataset.userHidden = 'false';
-            el.style.display = '';
-          });
-          renderBentoBlocksManager();
-          showToast('Layout e cores padrão restaurados!');
-        });
-
-        document.getElementById('btnCopyThemeCss').addEventListener('click', () => {
-          const cs = getComputedStyle(document.documentElement);
-          const snippet = `:root {\n  --bg-base: ${cs.getPropertyValue('--bg-base').trim()};\n  --bg-card: ${cs.getPropertyValue('--bg-card').trim()};\n  --accent-primary: ${cs.getPropertyValue('--accent-primary').trim()};\n  --navy: ${cs.getPropertyValue('--navy').trim()};\n  --burgundy: ${cs.getPropertyValue('--burgundy').trim()};\n  --sage: ${cs.getPropertyValue('--sage').trim()};\n  --radius-bento: ${cs.getPropertyValue('--radius-bento').trim()};\n}`;
-          copyTextToClipboard(snippet);
-        });
-
-        try {
-          const savedVars = JSON.parse(localStorage.getItem('djen_custom_vars') || 'null');
-          if (savedVars) {
-            Object.entries(savedVars).forEach(([k, v]) => {
-              document.documentElement.style.setProperty(k, v);
-              const picker = document.querySelector(`input[data-css-var="${k}"]`);
-              if (picker) picker.value = v;
-            });
-          }
-        } catch (e) {}
-
-        document.querySelectorAll('.close-modal').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.getElementById('modalConfigHub').classList.add('hidden');
-            document.getElementById('modalWhatsappDispatch').classList.add('hidden');
-            document.getElementById('modalInstall').classList.add('hidden');
-            document.getElementById('modalVisualStudio').classList.add('hidden');
-          });
-        });
-
-        document.querySelectorAll('.hub-tab').forEach(tabBtn => {
-          tabBtn.addEventListener('click', () => {
-            document.querySelectorAll('.hub-tab').forEach(b => {
-              b.className = 'hub-tab py-2 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer';
-            });
-            tabBtn.className = 'hub-tab py-2 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer';
-
-            document.querySelectorAll('.hub-panel').forEach(p => p.classList.add('hidden'));
-            const target = document.getElementById(tabBtn.dataset.tab);
-            if (target) target.classList.remove('hidden');
-          });
-        });
-
-        document.querySelectorAll('.quick-tab-trigger').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.getElementById('modalWhatsappDispatch').classList.add('hidden');
-            document.getElementById('modalConfigHub').classList.remove('hidden');
-            const targetTab = btn.dataset.openTab;
-            const tabBtn = document.querySelector(`.hub-tab[data-tab="${targetTab}"]`);
-            if (tabBtn) tabBtn.click();
-          });
-        });
-
-        document.querySelectorAll('.period-chip').forEach(chip => {
-          chip.addEventListener('click', () => {
-            document.querySelectorAll('.period-chip').forEach(c => {
-              c.className = 'period-chip text-[10px] font-display font-bold px-2 py-1 rounded-lg neu-well opacity-80 hover:opacity-100 cursor-pointer';
-            });
-            chip.className = 'period-chip text-[10px] font-display font-extrabold px-2 py-1 rounded-lg pill-navy cursor-pointer';
-            setDefaultDates(Number(chip.dataset.days || 0));
-          });
-        });
-
-        document.getElementById('btnToggleAlertSound').addEventListener('click', () => {
-          alertPrefs.soundEnabled = !alertPrefs.soundEnabled;
-          saveAlertPrefs();
-          updateAlertSoundButtonUI();
-          showToast(alertPrefs.soundEnabled ? 'Alertas ativados' : 'Alertas silenciados');
-        });
-
-        document.getElementById('selectAlertLeadDays').addEventListener('change', (e) => {
-          alertPrefs.leadDays = Number(e.target.value);
-          saveAlertPrefs();
-          showToast(`Aviso ajustado para ${alertPrefs.leadDays} dia(s) antes`);
-        });
-
-        document.getElementById('btnRequestPushPermission').addEventListener('click', async () => {
-          if (!('Notification' in window)) {
-            showToast('Notificações nativas indisponíveis neste navegador');
-            return;
-          }
-          const perm = await Notification.requestPermission();
-          showToast(perm === 'granted' ? 'Notificações Push autorizadas!' : 'Permissão negada no navegador');
-        });
-
-        // Perfis OAB
-        document.getElementById('btnAddProfile').addEventListener('click', () => {
-          const name = document.getElementById('newProfileName').value.trim();
-          const oab = document.getElementById('newProfileOab').value.replace(/\D/g, '');
-          const uf = document.getElementById('newProfileUf').value;
-          if (!name || !oab) {
-            showToast('Preencha nome e OAB');
-            return;
-          }
-          const newProf = { id: 'prof-' + Date.now(), name, oab, uf };
-          profiles.push(newProf);
-          activeProfileId = newProf.id;
-          inputOab.value = oab;
-          selectUf.value = uf;
-          saveProfiles();
-          localStorage.setItem(STORAGE_KEYS.ACTIVE_PROFILE, activeProfileId);
-          document.getElementById('newProfileName').value = '';
-          document.getElementById('newProfileOab').value = '';
-          renderSavedProfilesBar();
-          renderProfilesManageList();
-          updateDashboardIndicators();
-          showToast('Perfil OAB salvo!');
-        });
-
-        // Provedor IA
-        document.getElementById('selectAiProvider').addEventListener('change', (e) => {
-          aiConfig.provider = e.target.value;
-          const meta = AI_PROVIDERS[aiConfig.provider] || AI_PROVIDERS.gemini;
-          aiConfig.model = meta.models[0];
-          syncAiFormUI();
-        });
-
-        document.getElementById('btnSaveAiConfig').addEventListener('click', () => {
-          aiConfig.provider = document.getElementById('selectAiProvider').value;
-          aiConfig.model = document.getElementById('selectAiModel').value;
-          aiConfig.apiKey = document.getElementById('inputAiApiKey').value.trim();
-          aiConfig.customEndpoint = document.getElementById('inputCustomEndpoint').value.trim();
-          aiConfig.customModelName = document.getElementById('inputCustomModelName').value.trim();
-          localStorage.setItem(STORAGE_KEYS.AI_CONFIG, JSON.stringify(aiConfig));
-          updateDashboardIndicators();
-          showToast('Configurações de IA salvas!');
-        });
-
-        document.getElementById('btnTestAiConnection').addEventListener('click', async () => {
-          const feedback = document.getElementById('connectionTestFeedback');
-          const tempCfg = {
-            provider: document.getElementById('selectAiProvider').value,
-            model: document.getElementById('selectAiModel').value,
-            apiKey: document.getElementById('inputAiApiKey').value.trim(),
-            customEndpoint: document.getElementById('inputCustomEndpoint').value.trim(),
-            customModelName: document.getElementById('inputCustomModelName').value.trim()
-          };
-          feedback.classList.remove('hidden');
-          feedback.className = 'rounded-xl p-3 text-xs font-medium neu-well';
-          feedback.textContent = 'Testando conexão com o provedor...';
-
-          try {
-            const reply = await callSelectedAIProvider('Responda apenas: OK.', tempCfg);
-            feedback.className = 'rounded-xl p-3 text-xs font-bold bg-[#515F4E] text-[#FAF6EE]';
-            feedback.textContent = `✓ Conexão bem-sucedida! Resposta: ${reply.slice(0, 40)}`;
-          } catch (err) {
-            feedback.className = 'rounded-xl p-3 text-xs font-bold bg-[#682527] text-[#FAF6EE]';
-            feedback.textContent = `✕ Falha: ${err.message}`;
-          }
-        });
-
-        // Destinatários WhatsApp
-        document.getElementById('btnAddWhatsapp').addEventListener('click', () => {
-          const label = document.getElementById('newWaLabel').value.trim();
-          const phone = document.getElementById('newWaPhone').value.trim();
-          if (!label || phone.replace(/\D/g, '').length < 10) {
-            showToast('Informe rótulo e número com DDI+DDD');
-            return;
-          }
-          whatsappContacts.push({ id: 'wa-' + Date.now(), label, phone, active: true });
-          saveWhatsappList();
-          document.getElementById('newWaLabel').value = '';
-          document.getElementById('newWaPhone').value = '';
-          renderWhatsappList();
-          updateDashboardIndicators();
-          showToast('Número WhatsApp adicionado!');
-        });
-
-        // Filtros e Boletim
-        document.querySelectorAll('.filter-tab').forEach(tab => {
-          tab.addEventListener('click', () => {
-            document.querySelectorAll('.filter-tab').forEach(t => {
-              t.className = 'filter-tab py-1.5 text-[11px] font-display font-bold rounded-xl opacity-75 hover:opacity-100 transition cursor-pointer';
-            });
-            tab.className = 'filter-tab py-1.5 text-[11px] font-display font-extrabold rounded-xl pill-navy transition cursor-pointer';
-            activeFilter = tab.dataset.filter;
-            renderPublications();
-          });
-        });
-
-        document.getElementById('btnCopyAllSummary').addEventListener('click', () => {
-          copyTextToClipboard(buildConsolidatedReport());
-        });
-
-        document.getElementById('btnOpenBatchWhatsapp').addEventListener('click', () => {
-          openWhatsappDispatchModal('Boletim Consolidado DJEN', buildConsolidatedReport());
-        });
-
-        document.getElementById('btnCopyDispatchPreview').addEventListener('click', () => {
-          copyTextToClipboard(currentDispatchText);
-        });
-
-        searchForm.addEventListener('submit', handleSearchSubmit);
-      }
-
-      // Registro do Service Worker para instalação PWA no Android e iPhone
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => {});
-        });
-      }
-
-      init();
-    })();
+    // Inicialização
+    initDates();
+    applyTheme();
+    renderProfiles();
+    updateAiBadge();
+    renderDeadlines();
+    renderPublications();
   </script>
 </body>
 </html>
