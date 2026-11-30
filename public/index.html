@@ -1640,36 +1640,7 @@
             showToast('Prazo concluído e removido do Radar!');
           });
         });
-      }
-
-      function addOrUpdateDeadlineAlert({ processo, tribunal, descricao, providenciasCabiveis, dueDateISO }) {
-        if (!dueDateISO) {
-          showToast('Defina a data fatal antes de ativar o alerta');
-          return;
-        }
-        const existingIdx = deadlineAlerts.findIndex(a => a.processo === processo);
-        const finalProvidencia = (providenciasCabiveis || descricao || '').trim();
-        const entry = {
-          id: existingIdx >= 0 ? deadlineAlerts[existingIdx].id : 'al-' + Date.now(),
-          processo,
-          tribunal,
-          descricao: finalProvidencia,
-          providenciasCabiveis: finalProvidencia,
-          dueDateISO,
-          leadDays: Number(document.getElementById('selectAlertLeadDays').value || 2)
-        };
-
-        if (existingIdx >= 0) {
-          deadlineAlerts[existingIdx] = entry;
-        } else {
-          deadlineAlerts.push(entry);
-        }
-
-        saveDeadlineAlerts();
-        renderDeadlineRadar();
-        triggerBrowserNotification(entry);
-        showToast(`Alerta ativado para ${formatDateBR(dueDateISO)}!`);
-      }
+      }      
 
       function triggerBrowserNotification(alertEntry) {
         if (!alertPrefs.soundEnabled) return;
