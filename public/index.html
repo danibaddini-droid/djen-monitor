@@ -139,4 +139,812 @@
     /* Profile Pills */
     .profile-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .profile-pill {
-      padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 7
+      padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: var(--bg-input); color: var(--text-muted); border: 1px solid var(--border-subtle);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .profile-pill.active { background: var(--accent-navy); color: #FAF6EE; border-color: var(--accent-navy); }
+
+    /* Radar Card */
+    .radar-card { border-left: 5px solid var(--accent-burgundy); }
+    .deadline-list { display: flex; flex-direction: column; gap: 10px; }
+    .deadline-item {
+      background: var(--bg-input); border-radius: 16px; padding: 12px 14px;
+      border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px;
+    }
+    .deadline-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .deadline-days {
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px;
+      background: var(--accent-burgundy); color: #FAF6EE; white-space: nowrap;
+    }
+
+    /* Results */
+    .banner-demo {
+      background: rgba(156, 84, 56, 0.13); border: 1px solid rgba(156, 84, 56, 0.35);
+      color: var(--text-main); padding: 12px 14px; border-radius: 14px; font-size: 12px;
+      margin-bottom: 14px; display: none; line-height: 1.45;
+    }
+    .pub-list { display: flex; flex-direction: column; gap: 14px; }
+    .pub-card {
+      background: var(--bg-input); border-radius: 18px; padding: 16px;
+      border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px;
+    }
+    .pub-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+    .pub-proc { font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--accent-rust); }
+    .pub-meta { font-size: 12px; color: var(--text-muted); }
+    .ai-box {
+      background: var(--bg-card); border-radius: 14px; padding: 13px;
+      border-left: 4px solid var(--accent-sage); font-size: 13px; line-height: 1.55;
+    }
+    .prov-box {
+      background: var(--bg-card); border-radius: 14px; padding: 13px;
+      border-left: 4px solid var(--accent-burgundy); display: flex; flex-direction: column; gap: 8px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 99px;
+      background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-main);
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent-burgundy); }
+    .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 15, 25, 0.65); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+      border-radius: 24px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 16px;
+    }
+    .tabs { display: flex; gap: 6px; background: var(--bg-input); padding: 5px; border-radius: 14px; }
+    .tab-btn {
+      flex: 1; padding: 9px; border: none; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: transparent; color: var(--text-muted); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--bg-card); color: var(--text-main); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .tab-panel { display: none; flex-direction: column; gap: 12px; }
+    .tab-panel.active { display: flex; }
+
+    .list-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--bg-input); padding: 10px 13px; border-radius: 12px; font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--accent-navy); color: #FAF6EE; padding: 12px 20px; border-radius: 99px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease; z-index: 200; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">§</div>
+        <div class="brand-text">
+          <h1>DJEN Monitor</h1>
+          <p id="headerLawyerName">Nenhum perfil selecionado</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnDarkMode" title="Alternar Tema">🌓</button>
+        <button class="icon-btn primary" id="btnOpenSetup">⚙️ Setup</button>
+      </div>
+    </header>
+
+    <!-- Bento Grid -->
+    <main class="bento-grid">
+      <!-- Status & Perfis -->
+      <section class="bento-card col-12">
+        <div class="card-header">
+          <div class="card-title">👩‍⚖️ Perfis OAB Monitorados</div>
+          <span class="badge sage" id="aiStatusBadge">IA: Resumo Local</span>
+        </div>
+        <div class="profile-bar" id="profileBar"></div>
+      </section>
+
+      <!-- Pesquisa DJEN -->
+      <section class="bento-card col-8">
+        <div class="card-header">
+          <div class="card-title">🔍 Consulta Diário de Justiça (CNJ)</div>
+          <span class="badge rust">Túnel Brasil Ativo</span>
+        </div>
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 5;">
+            <label>Inscrição OAB</label>
+            <input type="text" id="inputOab" class="input" placeholder="Ex: 180166" />
+          </div>
+          <div class="field" style="grid-column: span 3;">
+            <label>UF</label>
+            <select id="inputUf">
+              <option value="SP" selected>SP</option><option value="RJ">RJ</option><option value="MG">MG</option>
+              <option value="RS">RS</option><option value="PR">PR</option><option value="SC">SC</option>
+              <option value="BA">BA</option><option value="DF">DF</option><option value="GO">GO</option>
+              <option value="PE">PE</option><option value="CE">CE</option><option value="ES">ES</option>
+              <option value="MT">MT</option><option value="MS">MS</option><option value="PA">PA</option>
+              <option value="AM">AM</option><option value="MA">MA</option><option value="PB">PB</option>
+              <option value="RN">RN</option><option value="AL">AL</option><option value="SE">SE</option>
+              <option value="PI">PI</option><option value="TO">TO</option><option value="RO">RO</option>
+              <option value="AC">AC</option><option value="AP">AP</option><option value="RR">RR</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 4;">
+            <label>Antecedência Alerta</label>
+            <select id="alertLeadDays">
+              <option value="0">No dia fatal</option>
+              <option value="1">1 dia antes</option>
+              <option value="2" selected>2 dias antes</option>
+              <option value="3">3 dias antes</option>
+              <option value="5">5 dias antes</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 6;">
+            <label>Data Início</label>
+            <input type="date" id="inputDateStart" class="input" />
+          </div>
+          <div class="field" style="grid-column: span 6;">
+            <label>Data Fim</label>
+            <input type="date" id="inputDateEnd" class="input" />
+          </div>
+          <div class="col-12" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+            <button class="btn btn-rust" id="btnSearch" style="flex:1;">🔎 Consultar & Resumir DJEN</button>
+            <button class="btn btn-wa" id="btnSendAllWa">📲 Boletim WhatsApp</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Radar de Prazos -->
+      <section class="bento-card col-4 radar-card">
+        <div class="card-header">
+          <div class="card-title">⏳ Radar de Prazos</div>
+          <span class="badge burgundy" id="deadlineCount">0 ativos</span>
+        </div>
+        <div class="deadline-list" id="deadlineList">
+          <p style="font-size:12px; color:var(--text-muted);">Nenhum prazo monitorado ainda. Ative um alerta nas intimações abaixo.</p>
+        </div>
+      </section>
+
+      <!-- Resultados -->
+      <section class="bento-card col-12">
+        <div class="card-header">
+          <div class="card-title">📄 Intimações & Providências Cabíveis</div>
+          <span class="badge" id="resultsCount">0 publicações</span>
+        </div>
+        <div class="banner-demo" id="demoBanner"></div>
+        <div class="pub-list" id="pubList">
+          <p style="font-size:13px; color:var(--text-muted);">Preencha sua OAB/UF e clique em <strong>Consultar & Resumir DJEN</strong> para carregar as publicações.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Setup Multi-Usuário -->
+  <div class="modal-backdrop" id="modalSetup">
+    <div class="modal">
+      <div class="card-header" style="margin-bottom:0;">
+        <div class="card-title">⚙️ Central de Configuração</div>
+        <button class="icon-btn" id="btnCloseSetup">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabProfiles">1. Perfis OAB</button>
+        <button class="tab-btn" data-tab="tabAi">2. Motor IA</button>
+        <button class="tab-btn" data-tab="tabWa">3. WhatsApp</button>
+      </div>
+
+      <!-- Tab 1: Perfis OAB -->
+      <div class="tab-panel active" id="tabProfiles">
+        <div class="field">
+          <label>Nome do Advogado(a)</label>
+          <input type="text" id="newProfileName" class="input" placeholder="Ex: Dra. Daniela Baddini" />
+        </div>
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 7;">
+            <label>Número OAB</label>
+            <input type="text" id="newProfileOab" class="input" placeholder="Ex: 180166" />
+          </div>
+          <div class="field" style="grid-column: span 5;">
+            <label>Seccional (UF)</label>
+            <select id="newProfileUf">
+              <option value="SP" selected>SP</option><option value="RJ">RJ</option><option value="MG">MG</option>
+              <option value="RS">RS</option><option value="PR">PR</option><option value="SC">SC</option>
+              <option value="BA">BA</option><option value="DF">DF</option><option value="GO">GO</option>
+              <option value="PE">PE</option><option value="CE">CE</option><option value="ES">ES</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-navy" id="btnAddProfile">+ Adicionar Perfil OAB</button>
+        <div id="profilesListModal" style="display:flex; flex-direction:column; gap:8px; margin-top:6px;"></div>
+      </div>
+
+      <!-- Tab 2: Motor IA -->
+      <div class="tab-panel" id="tabAi">
+        <div class="field">
+          <label>Provedor de Inteligência Artificial</label>
+          <select id="aiProvider">
+            <option value="local">Resumo Jurídico Local (Gratuito / Sem Chave)</option>
+            <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+            <option value="openai">OpenAI (gpt-4o-mini)</option>
+            <option value="groq">Groq (llama-3.3-70b-versatile)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Chave de API (API Key)</label>
+          <input type="password" id="aiApiKey" class="input" placeholder="Cole sua API Key aqui..." />
+        </div>
+        <button class="btn btn-rust" id="btnSaveAi">Salvar Configuração de IA</button>
+      </div>
+
+      <!-- Tab 3: WhatsApp -->
+      <div class="tab-panel" id="tabWa">
+        <div class="field">
+          <label>Nome do Destinatário</label>
+          <input type="text" id="waName" class="input" placeholder="Ex: Meu WhatsApp / Sócia" />
+        </div>
+        <div class="field">
+          <label>Telefone com DDI e DDD (somente números)</label>
+          <input type="tel" id="waPhone" class="input" placeholder="Ex: 5513999999999" />
+        </div>
+        <button class="btn btn-wa" id="btnAddWa">+ Adicionar Destinatário</button>
+        <div id="waListModal" style="display:flex; flex-direction:column; gap:8px; margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WORKER_URL = 'https://bcbf0386fa3664.app.lhr.life';
+    const STORAGE_KEY = 'djen_hub_v2';
+
+    const defaultState = {
+      darkMode: false,
+      profiles: [],
+      activeProfileId: null,
+      aiProvider: 'local',
+      aiApiKey: '',
+      waRecipients: [],
+      deadlines: [],
+      publications: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    // Datas iniciais (últimos 7 dias)
+    function initDates() {
+      const today = new Date();
+      const past = new Date();
+      past.setDate(today.getDate() - 7);
+      document.getElementById('inputDateEnd').value = today.toISOString().split('T')[0];
+      document.getElementById('inputDateStart').value = past.toISOString().split('T')[0];
+    }
+
+    // Tema Escuro
+    function applyTheme() {
+      document.body.classList.toggle('dark-mode', !!state.darkMode);
+    }
+
+    document.getElementById('btnDarkMode').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+    });
+
+    // Modal Setup
+    const modal = document.getElementById('modalSetup');
+    document.getElementById('btnOpenSetup').addEventListener('click', () => {
+      renderModalLists();
+      modal.classList.add('open');
+    });
+    document.getElementById('btnCloseSetup').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Perfis OAB
+    function renderProfiles() {
+      const bar = document.getElementById('profileBar');
+      const headerName = document.getElementById('headerLawyerName');
+      bar.innerHTML = '';
+
+      if (!state.profiles.length) {
+        bar.innerHTML = '<span style="font-size:12px; color:var(--text-muted);">Nenhum perfil salvo. Clique em <strong>⚙️ Setup</strong> para cadastrar sua OAB.</span>';
+        headerName.textContent = 'Configure sua OAB em Setup';
+        return;
+      }
+
+      state.profiles.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'profile-pill' + (p.id === state.activeProfileId ? ' active' : '');
+        btn.textContent = `${p.name} • OAB/${p.uf} ${p.oab}`;
+        btn.onclick = () => selectProfile(p.id);
+        bar.appendChild(btn);
+
+        if (p.id === state.activeProfileId) {
+          headerName.textContent = `${p.name} • OAB/${p.uf} ${p.oab}`;
+          document.getElementById('inputOab').value = p.oab;
+          document.getElementById('inputUf').value = p.uf;
+        }
+      });
+    }
+
+    function selectProfile(id) {
+      state.activeProfileId = id;
+      saveState();
+      renderProfiles();
+    }
+
+    document.getElementById('btnAddProfile').addEventListener('click', () => {
+      const name = document.getElementById('newProfileName').value.trim() || 'Advogado(a)';
+      const oab = document.getElementById('newProfileOab').value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+      const uf = document.getElementById('newProfileUf').value;
+
+      if (!oab) {
+        showToast('Digite o número da OAB.');
+        return;
+      }
+
+      const id = 'p' + Date.now();
+      state.profiles.push({ id, name, oab, uf });
+      state.activeProfileId = id;
+      document.getElementById('newProfileName').value = '';
+      document.getElementById('newProfileOab').value = '';
+      saveState();
+      renderProfiles();
+      renderModalLists();
+      showToast(`Perfil ${name} (${oab}/${uf}) cadastrado!`);
+    });
+
+    function removeProfile(id) {
+      state.profiles = state.profiles.filter(p => p.id !== id);
+      if (state.activeProfileId === id) {
+        state.activeProfileId = state.profiles[0]?.id || null;
+      }
+      saveState();
+      renderProfiles();
+      renderModalLists();
+    }
+
+    // IA Config
+    document.getElementById('btnSaveAi').addEventListener('click', () => {
+      state.aiProvider = document.getElementById('aiProvider').value;
+      state.aiApiKey = document.getElementById('aiApiKey').value.trim();
+      saveState();
+      updateAiBadge();
+      showToast('Configuração de IA salva!');
+    });
+
+    function updateAiBadge() {
+      const badge = document.getElementById('aiStatusBadge');
+      document.getElementById('aiProvider').value = state.aiProvider;
+      document.getElementById('aiApiKey').value = state.aiApiKey;
+      if (state.aiProvider === 'local' || !state.aiApiKey) {
+        badge.textContent = 'IA: Resumo Local';
+      } else {
+        badge.textContent = `IA: ${state.aiProvider.toUpperCase()} Ativa`;
+      }
+    }
+
+    // WhatsApp Recipients
+    document.getElementById('btnAddWa').addEventListener('click', () => {
+      const name = document.getElementById('waName').value.trim() || 'Contato';
+      const phone = document.getElementById('waPhone').value.replace(/\D/g, '');
+      if (phone.length < 10) {
+        showToast('Informe DDI + DDD + Número (ex: 5513999999999).');
+        return;
+      }
+      state.waRecipients.push({ id: 'w' + Date.now(), name, phone });
+      document.getElementById('waName').value = '';
+      document.getElementById('waPhone').value = '';
+      saveState();
+      renderModalLists();
+      showToast('Destinatário WhatsApp adicionado!');
+    });
+
+    function removeWa(id) {
+      state.waRecipients = state.waRecipients.filter(w => w.id !== id);
+      saveState();
+      renderModalLists();
+    }
+
+    function renderModalLists() {
+      const pList = document.getElementById('profilesListModal');
+      pList.innerHTML = state.profiles.map(p => `
+        <div class="list-row">
+          <span><strong>${p.name}</strong> • OAB/${p.uf} ${p.oab}</span>
+          <button class="btn btn-ghost btn-sm" onclick="removeProfile('${p.id}')">Excluir</button>
+        </div>
+      `).join('');
+
+      const wList = document.getElementById('waListModal');
+      wList.innerHTML = state.waRecipients.map(w => `
+        <div class="list-row">
+          <span><strong>${w.name}</strong> • +${w.phone}</span>
+          <button class="btn btn-ghost btn-sm" onclick="removeWa('${w.id}')">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    // Análise Jurídica (Local ou API Externa)
+    async function analyzePublication(texto, tipo) {
+      const clean = (texto || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      const lower = clean.toLowerCase();
+
+      // Análise heurística local rápida
+      let ato = tipo || 'Intimação Judicial';
+      let providencia = 'Manifestação nos autos / Ciência da decisão';
+      let dias = 15;
+
+      if (lower.includes('sentença') || lower.includes('julgo procedente') || lower.includes('julgo improcedente')) {
+        ato = 'Sentença';
+        providencia = 'Apelação (15 dias úteis - art. 1.009 CPC) ou Embargos de Declaração (5 dias úteis - art. 1.022 CPC)';
+        dias = 15;
+      } else if (lower.includes('tutela') || lower.includes('liminar') || lower.includes('interlocutória') || lower.includes('indefiro')) {
+        ato = 'Decisão Interlocutória';
+        providencia = 'Agravo de Instrumento (15 dias úteis - art. 1.015 CPC) ou Embargos de Declaração (5 dias úteis)';
+        dias = 15;
+      } else if (lower.includes('contrarrazões') || lower.includes('contraminuta')) {
+        ato = 'Intimação para Resposta Recursal';
+        providencia = 'Apresentar Contrarrazões / Contraminuta (15 dias úteis)';
+        dias = 15;
+      } else if (lower.includes('manifeste-se') || lower.includes('especifiquem provas') || lower.includes('5 dias') || lower.includes('cinco dias')) {
+        ato = 'Despacho / Intimação para Manifestação';
+        providencia = 'Petição de Manifestação / Especificação de Provas (5 dias úteis)';
+        dias = 5;
+      }
+
+      const resumoLocal = clean.length > 260 ? clean.slice(0, 260) + '...' : clean;
+
+      if (state.aiProvider === 'local' || !state.aiApiKey) {
+        return { ato, resumo: resumoLocal, providencia, dias };
+      }
+
+      const prompt = `Analise esta intimação judicial brasileira e responda APENAS em JSON válido com as chaves "ato", "resumo", "providencia", "dias" (número inteiro de dias úteis):
+Texto: "${clean.slice(0, 3500)}"`;
+
+      try {
+        if (state.aiProvider === 'gemini') {
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${state.aiApiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const j = await r.json();
+          const rawText = j.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+          if (jsonMatch) return { ...{ ato, resumo: resumoLocal, providencia, dias }, ...JSON.parse(jsonMatch[0]) };
+        } else if (state.aiProvider === 'openai' || state.aiProvider === 'groq') {
+          const endpoint = state.aiProvider === 'openai'
+            ? 'https://api.openai.com/v1/chat/completions'
+            : 'https://api.groq.com/openai/v1/chat/completions';
+          const model = state.aiProvider === 'openai' ? 'gpt-4o-mini' : 'llama-3.3-70b-versatile';
+          const r = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.aiApiKey}` },
+            body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], temperature: 0.2 })
+          });
+          const j = await r.json();
+          const rawText = j.choices?.[0]?.message?.content || '';
+          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+          if (jsonMatch) return { ...{ ato, resumo: resumoLocal, providencia, dias }, ...JSON.parse(jsonMatch[0]) };
+        }
+      } catch (err) {
+        console.warn('Fallback para análise local:', err);
+      }
+
+      return { ato, resumo: resumoLocal, providencia, dias };
+    }
+
+    // Cálculo de Dias Úteis
+    function addBusinessDays(dateStr, days) {
+      const base = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
+      let added = 0;
+      const cur = new Date(base);
+      while (added < days) {
+        cur.setDate(cur.getDate() + 1);
+        const day = cur.getDay();
+        if (day !== 0 && day !== 6) added++;
+      }
+      return cur.toISOString().split('T')[0];
+    }
+
+    // Consulta DJEN via Worker Brasil
+    document.getElementById('btnSearch').addEventListener('click', async () => {
+      const oab = document.getElementById('inputOab').value.trim().replace(/\D/g, '');
+      const uf = document.getElementById('inputUf').value;
+      const dtIni = document.getElementById('inputDateStart').value;
+      const dtFim = document.getElementById('inputDateEnd').value;
+
+      if (!oab) {
+        showToast('Informe o número da OAB para consultar.');
+        return;
+      }
+
+      const btn = document.getElementById('btnSearch');
+      const banner = document.getElementById('demoBanner');
+      btn.disabled = true;
+      btn.textContent = '⏳ Consultando CNJ...';
+      banner.style.display = 'none';
+
+      const params = new URLSearchParams({ numeroOab: oab, ufOab: uf, itensPorPagina: '25' });
+      if (dtIni) params.append('dataDisponibilizacaoInicio', dtIni);
+      if (dtFim) params.append('dataDisponibilizacaoFim', dtFim);
+
+      try {
+        const res = await fetch(`${WORKER_URL}?${params.toString()}`);
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          throw new Error(data.error || `Erro HTTP ${res.status}`);
+        }
+
+        const items = data.items || [];
+        const processed = [];
+        for (const item of items) {
+          const ai = await analyzePublication(item.texto, item.tipoComunicacao);
+          const dataDisp = (item.data_disponibilizacao || dtFim || new Date().toISOString().split('T')[0]).slice(0, 10);
+          processed.push({
+            id: String(item.id || Math.random()),
+            processo: item.numero_processo || item.numeroprocessocommascara || 'Processo não informado',
+            tribunal: item.siglaTribunal || 'DJEN',
+            orgao: item.nomeOrgao || '',
+            dataDisp,
+            texto: (item.texto || '').replace(/<[^>]*>/g, ' ').trim(),
+            ato: ai.ato,
+            resumo: ai.resumo,
+            providencia: ai.providencia,
+            dias: Number(ai.dias) || 15,
+            prazoFatal: addBusinessDays(dataDisp, Number(ai.dias) || 15)
+          });
+        }
+
+        state.publications = processed;
+        saveState();
+        renderPublications();
+        showToast(`${processed.length} publicações carregadas do CNJ!`);
+      } catch (err) {
+        banner.style.display = 'block';
+        banner.innerHTML = `<strong>Aviso de Conexão CNJ:</strong> ${err.message}. Verifique se o Worker <code>${WORKER_URL}</code> está ativo.`;
+        showToast('Falha na consulta ao CNJ.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔎 Consultar & Resumir DJEN';
+      }
+    });
+
+    function renderPublications() {
+      const list = document.getElementById('pubList');
+      document.getElementById('resultsCount').textContent = `${state.publications.length} publicações`;
+
+      if (!state.publications.length) {
+        list.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Nenhuma intimação encontrada para o período e OAB informados.</p>';
+        return;
+      }
+
+      list.innerHTML = state.publications.map((p, idx) => `
+        <article class="pub-card">
+          <div class="pub-header">
+            <div>
+              <div class="pub-proc">${p.processo}</div>
+              <div class="pub-meta">${p.tribunal} • ${p.orgao} • Disp.: ${p.dataDisp.split('-').reverse().join('/')}</div>
+            </div>
+            <span class="badge rust">${p.ato}</span>
+          </div>
+
+          <div class="ai-box">
+            <strong>🧠 Síntese da Intimação:</strong><br/>
+            ${p.resumo}
+          </div>
+
+          <div class="prov-box">
+            <label style="font-size:11px; font-weight:800; color:var(--accent-burgundy); text-transform:uppercase;">
+              ⚖️ Providências Cabíveis & Recursos (Sugestão IA / Editável)
+            </label>
+            <div class="chip-row">
+              <span class="chip" onclick="appendProv(${idx}, 'Manifestação (5d)')">+ Manifestação (5d)</span>
+              <span class="chip" onclick="appendProv(${idx}, 'Embargos de Declaração (5d)')">+ Embargos (5d)</span>
+              <span class="chip" onclick="appendProv(${idx}, 'Agravo de Instrumento (15d)')">+ Agravo Inst. (15d)</span>
+              <span class="chip" onclick="appendProv(${idx}, 'Apelação (15d)')">+ Apelação (15d)</span>
+              <span class="chip" onclick="appendProv(${idx}, 'Contrarrazões (15d)')">+ Contrarrazões (15d)</span>
+            </div>
+            <textarea rows="2" class="input" id="prov_${idx}" onchange="updateProv(${idx}, this.value)">${p.providencia}</textarea>
+
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:4px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-size:12px; font-weight:700;">Prazo Fatal:</span>
+                <input type="date" class="input" style="padding:7px 10px; width:auto;" id="fatal_${idx}" value="${p.prazoFatal}" onchange="updateFatal(${idx}, this.value)" />
+              </div>
+              <button class="btn btn-burgundy btn-sm" onclick="activateAlert(${idx})">🔔 Ativar Alerta no Radar</button>
+              <button class="btn btn-ghost btn-sm" onclick="downloadIcs(${idx})">📅 Agenda (.ics)</button>
+              <button class="btn btn-wa btn-sm" onclick="sendSingleWa(${idx})">📲 WhatsApp</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function appendProv(idx, text) {
+      const el = document.getElementById(`prov_${idx}`);
+      el.value = el.value ? `${el.value} | ${text}` : text;
+      state.publications[idx].providencia = el.value;
+      saveState();
+    }
+
+    function updateProv(idx, val) {
+      state.publications[idx].providencia = val;
+      saveState();
+    }
+
+    function updateFatal(idx, val) {
+      state.publications[idx].prazoFatal = val;
+      saveState();
+    }
+
+    // Radar de Prazos
+    function activateAlert(idx) {
+      const pub = state.publications[idx];
+      const lead = Number(document.getElementById('alertLeadDays').value || 2);
+      const exists = state.deadlines.findIndex(d => d.processo === pub.processo && d.prazoFatal === pub.prazoFatal);
+      const item = {
+        id: 'd' + Date.now(),
+        processo: pub.processo,
+        tribunal: pub.tribunal,
+        ato: pub.ato,
+        providencia: pub.providencia,
+        prazoFatal: pub.prazoFatal,
+        leadDays: lead
+      };
+      if (exists >= 0) state.deadlines[exists] = item;
+      else state.deadlines.push(item);
+
+      saveState();
+      renderDeadlines();
+      showToast('Prazo salvo no Radar de Prazos!');
+    }
+
+    function removeDeadline(id) {
+      state.deadlines = state.deadlines.filter(d => d.id !== id);
+      saveState();
+      renderDeadlines();
+    }
+
+    function renderDeadlines() {
+      const list = document.getElementById('deadlineList');
+      document.getElementById('deadlineCount').textContent = `${state.deadlines.length} ativos`;
+
+      if (!state.deadlines.length) {
+        list.innerHTML = '<p style="font-size:12px; color:var(--text-muted);">Nenhum prazo monitorado ainda.</p>';
+        return;
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      list.innerHTML = state.deadlines
+        .sort((a, b) => a.prazoFatal.localeCompare(b.prazoFatal))
+        .map(d => {
+          const target = new Date(d.prazoFatal + 'T00:00:00');
+          const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+          const label = diff < 0 ? 'Vencido' : diff === 0 ? 'Vence HOJE' : `Faltam ${diff}d`;
+          return `
+            <div class="deadline-item">
+              <div class="deadline-top">
+                <strong style="font-size:12px; color:var(--accent-rust);">${d.processo}</strong>
+                <span class="deadline-days">${label}</span>
+              </div>
+              <div style="font-size:11px; color:var(--text-muted);">
+                Fatal: <strong>${d.prazoFatal.split('-').reverse().join('/')}</strong> • ${d.ato}
+              </div>
+              <div style="font-size:12px;">⚖️ ${d.providencia}</div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button class="btn btn-ghost btn-sm" onclick="removeDeadline('${d.id}')">Concluir / Remover</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+
+    // Exportar Calendário (.ics)
+    function downloadIcs(idx) {
+      const pub = state.publications[idx];
+      const dt = pub.prazoFatal.replace(/-/g, '');
+      const desc = `Ato: ${pub.ato}\\nProvidências: ${pub.providencia}\\nResumo: ${pub.resumo}`.replace(/\n/g, '\\n');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//DJEN Monitor//PT-BR',
+        'BEGIN:VEVENT',
+        `UID:${Date.now()}@djenmonitor`,
+        `DTSTAMP:${dt}T090000Z`,
+        `DTSTART;VALUE=DATE:${dt}`,
+        `SUMMARY:PRAZO FATAL - ${pub.processo} (${pub.tribunal})`,
+        `DESCRIPTION:${desc}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `prazo-${pub.processo.replace(/\D/g, '')}.ics`;
+      a.click();
+    }
+
+    // WhatsApp
+    function openWhatsApp(text) {
+      const phone = state.waRecipients[0]?.phone || '';
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    function sendSingleWa(idx) {
+      const p = state.publications[idx];
+      const msg = `*⚖️ INTIMAÇÃO DJEN • ${p.tribunal}*\n*Processo:* ${p.processo}\n*Ato:* ${p.ato}\n*Prazo Fatal:* ${p.prazoFatal.split('-').reverse().join('/')}\n*Providência Cabível:* ${p.providencia}\n\n*Resumo:* ${p.resumo}`;
+      openWhatsApp(msg);
+    }
+
+    document.getElementById('btnSendAllWa').addEventListener('click', () => {
+      if (!state.publications.length) {
+        showToast('Consulte as intimações antes de gerar o boletim.');
+        return;
+      }
+      const header = `*📋 BOLETIM JURÍDICO DJEN (${state.publications.length} intimações)*\n\n`;
+      const body = state.publications.map((p, i) =>
+        `*${i + 1}. ${p.processo}* (${p.tribunal})\n• Ato: ${p.ato}\n• Fatal: ${p.prazoFatal.split('-').reverse().join('/')}\n• Providência: ${p.providencia}`
+      ).join('\n\n');
+      openWhatsApp(header + body);
+    });
+
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    // Inicialização
+    initDates();
+    applyTheme();
+    renderProfiles();
+    updateAiBadge();
+    renderDeadlines();
+    renderPublications();
+  </script>
+</body>
+</html>
